@@ -201,6 +201,27 @@ is **disproven for this kernel**. Consequences:
 - The next static step is to explain the crash from the TCP side
   (`tcp_input`/syncache on a converted listener), not from the socket union.
 
+### TCP-side trace (14.22 ELF, 2026-12-15)
+
+Using the symbol map (`syncache_expand 0xffffffff80549540`,
+`sonewconn 0xffffffff80710770`), the completion path was read around the
+`sonewconn` call at `0xffffffff80549cce`:
+
+- `sonewconn(listener, 0)` returns a fresh socket; the code takes
+  `newso->so_pcb` (`+0x18`) as the new `tcpcb` and initializes it from the
+  syncache entry.
+- Later the new tp inherits fields from the **listener's old tp**
+  (`listener->so_pcb`): `t_flags` merged at `+0x6c`, and a pointer at
+  `tp+0x120` is passed through `0xffffffff808415f0` and stored in the new
+  tp's `+0x120`.
+- That inheritance is the most interesting spot: a resource pointer moves
+  from the old connection's tp (still attached to the converted listener) to
+  the new connection's tp. If the reference handling is wrong there, the
+  new connection can use memory freed when the old tp later closes or its
+  timer fires - a UAF rather than a queue alias.
+- Next: identify `tp+0x120` and `0xffffffff808415f0` in the 14.22 symbol map
+  and read whether it takes a reference; then check the reverse on teardown.
+
 
 ## Honest odds
 
