@@ -132,9 +132,7 @@ These are not entries; they are what a write from Route A could unlock.
 4. **Only after a write lands:** verify with a read channel (caps bit 62 ->
    gated copyout), then go for `ucred`/filedesc.
 
-## Static session results (2026-12-15, PC only)
-
-Work done against the 13.60 live dump (`kernel-13.60-live.bin`, aligned with
+## Static session results (2026-12-15, PC only)Work done against the 13.60 live dump (`kernel-13.60-live.bin`, aligned with
 `tools/k1360_map.py`) and the 14.22 disassembly package
 (`C:\ps5-derive\archive\disasm-main (1).zip`):
 
@@ -172,6 +170,37 @@ same-port-reconnect crash needs a different explanation (the advisory's
 "socket union" could be another union entirely, e.g. protocol data). The
 `SO_RCVBUF`-dependent crash/survive flip is real evidence the regions
 interact somehow - but that is all it is so far.
+
+### Decisive follow-up: NO accept-queue/so_rcv union in this kernel (2026-12-15)
+
+Done after the upstream symbol maps became available locally
+(`kernel-recon/symbols_named_14.22.csv`, which names `sonewconn` at
+`0xffffffff80710770`). Disassembling the real `sonewconn` from the 14.22
+ELF gives:
+
+- two `knlist_init_mtx()` calls on the new socket at `+0x98` and `+0x1e0`,
+  exactly `0x148` apart - the sockbuf stride. A knlist sits `0x10` bytes
+  into its sockbuf's selinfo, so **`so_rcv = 0x88`** and `so_snd = 0x1d0`,
+  consistent with the measured `sb_mtx` anchors (`0xf0` / `0x238`) and one
+  selinfo size;
+- every stock 11.0 `struct socket` field is exactly +8 here (`so_head`
+  0x28->0x30, `so_proto` 0x20->0x28, `so_qlen` 0x60->0x68, `so_qlimit`
+  0x68->0x70), with `so_state` widened to a 4-byte field at 0x10. The
+  `0x20000` test in accept1 is `SS_ASYNC` (bit 17), not an unknown bit.
+
+So the accept queue (0x38-0x78) and `so_rcv` (0x88) are **separate memory**,
+as in stock 11.0. The union model - which came from modern FreeBSD source -
+is **disproven for this kernel**. Consequences:
+
+- The "aimed write through `tqh_last`" plan is dead; `tqh_last` is a normal,
+  valid queue field.
+- The same-port-reconnect crash is TCP-side state corruption (a live tcpcb
+  behind a socket converted to LISTEN), not accept-queue/sockbuf aliasing.
+- `SO_RCVBUF`'s effect on crash/survive is a TCP-window/timing effect, not a
+  direct field alias.
+- The next static step is to explain the crash from the TCP side
+  (`tcp_input`/syncache on a converted listener), not from the socket union.
+
 
 ## Honest odds
 
