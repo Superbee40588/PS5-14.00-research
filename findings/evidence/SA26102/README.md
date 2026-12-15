@@ -1,7 +1,18 @@
 # SA-26:102 evidence package
 
+**Status: documentarily complete - firmware attribution pending (2026-12-15).**
+
 Four **separate** records. Each carries its own grade; evidence from one firmware
 never upgrades another firmware's status.
+
+**Protections for this package:**
+- The original disassembly is never replaced with reconstructed or annotated output.
+  Annotations go in separate files.
+- The original binaries and their SHA-256 manifest ([`HASHES.txt`](HASHES.txt)) are immutable.
+- The 13.60 static finding and the 14.00 runtime crash stay distinct records.
+
+The next milestone is **independent review** of this package, not more speculative
+explanations.
 
 Grades: **[M]** measured, **[M-static]** measured from a committed binary,
 **[R]** reported, **[I]** inferred.
