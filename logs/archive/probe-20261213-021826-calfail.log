@@ -1,0 +1,22 @@
+[LOG] GET /document/en/ps5/src/main.js?v=1797146503462 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797146503527 200
+>> Matched Request - manuals.playstation.net.
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/native/boot.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/native/rop.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/native/call.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/native/arena.js?v=1797146503527 200
+[LOG] GET /document/en/ps5/src/userland.js?v=1797146503527 200
+[LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001009e6
+[LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[LOG] beacon LOG [+] trigger armed
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x000000100164c0d0
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[LOG] beacon CAL_TARGET page0=0x000000100164c000|slot=0|table=0x000000100164c0d0
+[LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1508|want=1546

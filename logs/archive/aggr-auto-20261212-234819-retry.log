@@ -1,0 +1,9 @@
+﻿[LOG] beacon CAL_ADD_ENTER set=0|table=0x00000010013200d0
+[LOG] beacon WINNER idx=10|table=0x000000100131f7b0|wrapper=0x00000010013aa9e0|tableOff=0x00000000000037b0|stringIdx=1540|dashIdx=1541
+[LOG] beacon CAL_ADD_EXIT tableNow=0x00000010013200d0|opBefore=0|opAfter=1|disarmed=1
+[LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1510|want=1540
+[LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon STRING_SCAN hits=1|idx=1510|off=28|val=0x00000010013aac40
+[LOG] beacon LOAD_ENTER arm=trigger
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10

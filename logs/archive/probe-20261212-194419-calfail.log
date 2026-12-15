@@ -1,0 +1,3 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000081e5d021e|stage=0x00000010002a9000
+[LOG] beacon PACKED_SELF_READ branch=dash|idx=1515|weakTarget=0x0000001001ae3920|backingTarget=0x00000010003e5ff8|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

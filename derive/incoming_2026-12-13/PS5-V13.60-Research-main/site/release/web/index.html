@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#102219">
+  <meta name="referrer" content="no-referrer">
+  <title>PS5 13.60 Research — Relapse &amp; Kernel Dumps</title>
+  <link rel="stylesheet" href="relapse/launch.css">
+  <link rel="stylesheet" href="research.css">
+  <script src="relapse/diagnostics.js"></script>
+  <script src="relapse/src/firmware.js"></script>
+  <script src="relapse/launch.js" defer></script>
+</head>
+<body>
+  <main>
+    <p class="eyebrow">PS5 RESEARCH · FIRMWARE 13.60</p>
+    <h1>One page. One run at a time.</h1>
+    <p class="lead">Relapse establishes the kernel exploit and starts elfldr. Choose whether to finish Relapse alone or save the syscall table during that same run.</p>
+
+    <section class="safety" aria-label="Important console safety notice">
+      <strong>Byepervisor / Rest Mode is paused for your console.</strong>
+      <p>Your launch PS5 has stayed on pulsing white and needed a forced restart after the HV step. Do not send Byepervisor or enter Rest Mode for this workflow until the wake issue is understood.</p>
+    </section>
+
+    <section class="flow card" aria-labelledby="flow-title">
+      <h2 id="flow-title">How the stages fit together</h2>
+      <ol class="steps">
+        <li><b>Relapse</b><span>Runs the WebKit and kernel chain; prepares kernel read/write and elfldr.</span></li>
+        <li><b>Optional dump</b><span>While that same run is alive, save the kernel base and syscall table.</span></li>
+        <li><b>Byepervisor</b><span>A later payload stage that relies on the loader and a Rest Mode resume. This step is paused here.</span></li>
+      </ol>
+      <p class="plain-note">Relapse and Byepervisor are not competing simultaneous exploits. Byepervisor is designed as a later stage in a chain, but completing Relapse does not prove Byepervisor or the hypervisor bypass succeeded.</p>
+    </section>
+
+    <section class="card controls" aria-labelledby="run-title">
+      <h2 id="run-title">Choose what this Relapse run does</h2>
+      <div id="firmware-status" class="notice" role="status" aria-live="polite">Checking firmware support…</div>
+      <label class="dump-choice"><input id="dump-mode" type="checkbox"><span><strong>Save the syscall table during this run</strong><small>Reads the kernel base and 32,592-byte sysent table in eight small chunks. This temporarily delays cleanup until you select “Finish and restore.”</small></span></label>
+      <button id="start-relapse">Start Relapse</button>
+      <noscript><p class="notice error">JavaScript must be enabled for Relapse.</p></noscript>
+
+      <section id="dump-controls" class="dump-controls" aria-label="Manual kernel dumps" hidden>
+        <h3>Syscall table dump</h3>
+        <p>Choose the kernel base first, then the syscall table. Keep the page open until the dump is done and cleanup has finished.</p>
+        <div class="dump-buttons">
+          <button id="dump-kernel-base" disabled>Save kernel base</button>
+          <button id="dump-sysent" disabled>Save syscall table</button>
+          <button id="finish-dumps" disabled>Finish and restore</button>
+        </div>
+        <progress id="dump-progress" max="8" value="0" aria-label="Kernel dump progress"></progress>
+        <p id="dump-progress-text" role="status" aria-live="polite">Waiting for Relapse kernel read/write.</p>
+        <div id="dump-results" class="dump-results" aria-live="polite"></div>
+      </section>
+    </section>
+
+    <section class="console-panel" aria-label="Relapse output">
+      <h2>Console output</h2>
+      <pre id="console" aria-live="polite">Relapse has not started.</pre>
+    </section>
+    <p id="diagnostics-status" class="diagnostics-status" role="status" aria-live="polite">Run messages and JavaScript errors are sent to this site’s server for troubleshooting. Memory addresses are removed.</p>
+
+    <section class="card next" aria-labelledby="after-title">
+      <h2 id="after-title">What Relapse can do</h2>
+      <p>A successful standard run reports that kernel exploit and payload loading completed, then restores its temporary exploit state. It leaves elfldr listening on port 9021. In dump mode, it saves the base and sysent table first, then restores state when you choose Finish and restore.</p>
+      <p>Neither result confirms a hypervisor bypass. Byepervisor notifications and Rest Mode behavior are a separate later stage; that action remains paused on this page.</p>
+    </section>
+
+    <footer>Upstream: <a href="https://github.com/ntfargo/Relapse-Exploit">Relapse</a> · <a href="https://github.com/PS5Dev/Byepervisor-Reborn">Byepervisor-Reborn</a></footer>
+  </main>
+  <script src="relapse/src/main.js"></script>
+  <script src="relapse/src/rop.js"></script>
+  <script src="relapse/src/utils/syscalls.js"></script>
+</body>
+</html>

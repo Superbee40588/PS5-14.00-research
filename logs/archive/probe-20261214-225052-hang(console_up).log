@@ -1,0 +1,4 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000080680c21e|stage=0x00000010002c7000
+[LOG] beacon READER_MODULE module=0x0000000803d54000
+[LOG] beacon RESOLVE faces=2
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

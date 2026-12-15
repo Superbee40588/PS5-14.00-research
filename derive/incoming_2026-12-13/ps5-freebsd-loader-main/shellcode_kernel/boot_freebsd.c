@@ -1,0 +1,178 @@
+#include "boot_freebsd.h"
+#include "../include/config.h"
+#include "../include/freebsd.h"
+#include "../shellcode_hv/shellcode_hv.h"
+#include "utils.h"
+
+int (*mp3_initialize)(int vmid) = NULL;
+int (*mp3_invoke)(int cmd_id, void *req, void *rsp) = NULL;
+
+uint64_t g_vbios;
+
+typedef struct {
+  uint64_t flags;
+  uint64_t addr;
+  uint64_t size;
+} __attribute__((packed)) SceSblHvShmTmrPtState;
+
+typedef uint64_t SceSblHvShmTmrIdBmp;
+typedef uint16_t SceSblHvShmTmrPtIdBmp;
+
+typedef struct {
+  uint32_t sig;
+  uint32_t ver;
+  SceSblHvShmTmrPtIdBmp tmrMapPts[64];
+  SceSblHvShmTmrIdBmp tmrOvlpIds[64];
+  SceSblHvShmTmrPtState tmrPtStates[64];
+  uint32_t nmiCounts[16];
+  uint8_t reserved[64];
+} __attribute__((packed)) SceSblHvShm;
+
+static struct freebsd_info info;
+
+static int mp3_req[1281], mp3_rsp[1282];
+
+static inline void stac(void) { __asm__ volatile("stac" : : : "cc"); }
+
+static inline void clac(void) { __asm__ volatile("clac" : : : "cc"); }
+
+static inline uint64_t vmmcall(uint64_t nr, uint64_t a0, uint64_t a1,
+                               uint64_t a2) {
+  uint64_t ret;
+  __asm__ volatile("vmmcall"
+                   : "=a"(ret)
+                   : "a"(nr), "b"(a0), "c"(a1), "d"(a2)
+                   : "memory");
+  return ret;
+}
+
+static uint64_t get_hv_shm(void) {
+  if (args.fw_version >= 0x0500 && args.fw_version < 0x0600) {
+    return 0x62a01000;
+  } else if (args.fw_version >= 0x0600 && args.fw_version < 0x0650) {
+    return 0x62a22000;
+  }
+  return -1;
+}
+
+static int mp3_set_hdcp_packet(int be, int mode) {
+  mp3_req[0] = be;
+  mp3_req[1] = mode;
+  return mp3_invoke(21, mp3_req, mp3_rsp);
+}
+
+static int mp3_enable_output(int be, int mode) {
+  mp3_req[0] = be;
+  mp3_req[1] = mode;
+  return mp3_invoke(22, mp3_req, mp3_rsp);
+}
+
+static void install_hv_code(void) {
+  // Install identity map for HV
+  uint64_t identity_cr3 = cave_hv_paging;
+  uint64_t identity_pml4_0 = identity_cr3 + 0x1003ULL;
+  uint64_t l40_l3_addr = PAGE_PA(identity_pml4_0); // addr PML4[0]
+
+  // Create the map in memory
+  for (uint64_t i = 0; i < 512; i++) {
+    *(uint64_t *)PHYS_TO_DMAP(identity_cr3 + i * 8) = 0;
+    *(uint64_t *)PHYS_TO_DMAP(l40_l3_addr + i * 8) = 0;
+  }
+  *(uint64_t *)PHYS_TO_DMAP(identity_cr3) = identity_pml4_0;
+
+  for (uint64_t gb = 0; gb < 5; gb++) {
+    *(uint64_t *)PHYS_TO_DMAP(l40_l3_addr + gb * 8) =
+        gb * 0x40000000ULL | 0x83ULL;
+  }
+
+  // Also map the expected PS5 VRAM aperture for HV-side screen markers.
+  for (uint64_t gb = 12; gb < 18; gb++) {
+    *(uint64_t *)PHYS_TO_DMAP(l40_l3_addr + gb * 8) =
+        gb * 0x40000000ULL | 0x83ULL;
+  }
+
+  // Install shellcode_hv
+  memcpy((void *)PHYS_TO_DMAP(cave_hv_code), shellcode_hv_bin,
+         shellcode_hv_bin_len);
+}
+
+void patch_hv(void) {
+  // Jump to shellcode final identity mapping
+  uint8_t shellcode_jmp[] = {0x48, 0xC7, 0xC0, 0xAA,
+                             0xAA, 0xAA, 0xAA, // mov rax, 0xAAAAAAAA
+                             0xFF, 0xE0};      // jmp rax
+
+  // Update code cave in hv 1:1 region
+  *(uint32_t *)(&shellcode_jmp[3]) = (uint32_t)args.hv_code_cave_pa;
+
+  // Just patch the VMEXIT handler directly, avoiding all checks
+  memcpy((void *)PHYS_TO_DMAP(args.hv_handle_vmexit_pa), shellcode_jmp,
+         sizeof(shellcode_jmp));
+
+  uint8_t shellcode_identity_and_jmp[] = {
+      0x48, 0xB8, 0xAA, 0xAA, 0xAA,
+      0xAA, 0xAA, 0xAA, 0xAA, 0xAA, // movabs rax, 0xAAAAAAAAAAAAAAAA
+      0x0F, 0x22, 0xD8,             // mov    cr3, rax
+      0x48, 0xB8, 0xAA, 0xAA, 0xAA,
+      0xAA, 0xAA, 0xAA, 0xAA, 0xAA, // movabs rax, 0xAAAAAAAAAAAAAAAA
+      0xFF, 0xE0                    // jmp    rax
+  };
+
+  // Update CR3 PA (from config)
+  *(uint64_t *)(&shellcode_identity_and_jmp[2]) = cave_hv_paging;
+  // Update HV shellcode cave
+  *(uint64_t *)(&shellcode_identity_and_jmp[15]) = cave_hv_code;
+
+  // Install shellcode to update CR3 and jump to main HV shellcode
+  memcpy((void *)PHYS_TO_DMAP(args.hv_code_cave_pa), shellcode_identity_and_jmp,
+         sizeof(shellcode_identity_and_jmp));
+}
+
+void boot_freebsd(void) {
+  if (shellcode_hv_bin_len > cave_hv_code_size) {
+    printf("HV shellcode too large\n");
+    while (1) {
+      halt();
+    }
+  }
+
+  patch_hv();
+
+  // Common bootloader code
+  install_hv_code();
+
+  memcpy((void *)PHYS_TO_DMAP(0xC0000), (void *)g_vbios, 0x10000);
+
+  // Initialize hdcp in mp3.
+  mp3_initialize(0);
+  mp3_set_hdcp_packet(0, 1);
+  mp3_enable_output(0, 1);
+
+  // Copy the staged FreeBSD kernel and kenv into contiguous HV memory.
+  memcpy(&info, (void *)args.freebsd_info_va, sizeof(struct freebsd_info));
+
+  info.n_tmrs = 0;
+  if (args.fw_version >= 0x0500 && args.fw_version < 0x0650) {
+    SceSblHvShm *shm = (SceSblHvShm *)PHYS_TO_DMAP(get_hv_shm());
+
+    for (int i = 0; i < 64; i++) {
+      if (shm->tmrPtStates[i].flags & 1) {
+        info.tmrs[info.n_tmrs].start = shm->tmrPtStates[i].addr;
+        info.tmrs[info.n_tmrs].end = shm->tmrPtStates[i].addr + shm->tmrPtStates[i].size;
+        printf("tmr: %lx-%lx\n", info.tmrs[info.n_tmrs].start, info.tmrs[info.n_tmrs].end);
+        info.n_tmrs++;
+      }
+    }
+  }
+
+  uintptr_t kernel = info.kernel;
+  uintptr_t env = info.env;
+
+  info.kernel = cave_freebsd_kernel;
+  info.env = cave_freebsd_kernel + ALIGN_UP(info.kernel_size, PAGE_SIZE);
+
+  memcpy((void *)PHYS_TO_DMAP(cave_freebsd_info), &info,
+         sizeof(struct freebsd_info));
+  memcpy((void *)PHYS_TO_DMAP(info.kernel), (void *)kernel, info.kernel_size);
+  memcpy((void *)PHYS_TO_DMAP(info.env), (void *)env, info.env_size + 1);
+}

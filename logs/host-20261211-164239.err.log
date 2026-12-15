@@ -1,0 +1,9 @@
+----------------------------------------
+Exception occurred during processing of request from ('192.0.2.10', 60734)
+Traceback (most recent call last):
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 697, in process_request_thread
+    self.finish_request(request, client_address)
+  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+    self.RequestHandlerClass(request, client_address, self)
+Exception in thread Thread-5982 (process_request_thread):
+objec

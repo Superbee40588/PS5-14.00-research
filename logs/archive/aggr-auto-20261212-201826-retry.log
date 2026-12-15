@@ -1,0 +1,27 @@
+﻿[LOG] beacon POC_T41 hex=0xffffffffffffffff|sval=0
+[LOG] beacon PROBE_CALL group=ms_syncinv2|i=0|slot=36|ret=0|hex=0xffffffffffffffff
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[LOG] GET /document/en/ps5/ 200
+[LOG] beacon POC_T49 hex=0xffffffffffffffff|sval=0
+[LOG] beacon KR_HEX @100=e036de010994ffffa0f3dea280ffffffb73d768dffffffff0000000000000000
+[LOG] beacon PROBE_CALL group=msA_f1|i=0|slot=48|ret=0|hex=0x0000000000000000
+[LOG] beacon POC_R3 hex=0x0000000000000000|sval=0
+[LOG] GET /document/en/ps5/src/main.js?v=1797124902287 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/native/boot.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/native/rop.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/native/call.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/native/arena.js?v=1797124902418 200
+[LOG] GET /document/en/ps5/src/userland.js?v=1797124902418 200
+[LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100ebe
+[LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+[LOG] beacon LOG [+] trigger armed

@@ -1,0 +1,35 @@
+﻿[LOG] beacon POC_T16 hex=0x0000000032000000|sval=838860800
+[LOG] beacon KR_REPLY slot=7|len=456
+[LOG] beacon KR_HEX @080=0000000000000000000000000000000000000000000000001002000000000000
+[LOG] beacon KR_HEX @180=50863bd7ffffffff00000000000000000004000000000000008ec703489affff
+[LOG] beacon VERDICT 401
+[LOG] beacon POC_R9 hex=0xffffffffffffffff|sval=0
+[LOG] beacon PROBE_CALL i=5|slot=21|ret=0|hex=0x0000000000000000
+[LOG] beacon POC_T19 hex=0x0000000000000000|sval=0
+[LOG] beacon KR_HEX @060=0000000000000000000000000000000010000000000000000100000000000000
+[LOG] beacon KR_KPTR @0x110=0xffffffffd7093db7
+[LOG] beacon POC_R5 hex=0x00000000000001f0|sval=496
+[LOG] beacon PROBE_CALL i=1|slot=17|ret=0|hex=0x0000000000000000
+[LOG] beacon POC_T21 hex=0x0000000000000000|sval=0
+[LOG] beacon KR_HEX @100=e002d601489affffa0f3bead80ffffffb73d09d7ffffffff0000000000000000
+[LOG] beacon LOG [+] pid = 401
+[LOG] beacon PROBE_CALL i=6|slot=22|ret=0|hex=0x0000000000000000
+[LOG] beacon KR_HEX @040=0000000000000000000000000000000000000000000000000000000000000000
+[LOG] beacon KR_KBASE guard=0xffffffffda20c310|kbase=0xffffffffd68c0000|64k=true
+[LOG] beacon PROBE_BUF name=child_tid|u0=0x18e47|hex=478e010000000000
+[LOG] beacon KR_HEX @140=08000000000000001834124a478346a70008d901489affff0004000000000000
+[LOG] beacon POC_R14 hex=0xffffffffffffffff|sval=0
+[LOG] beacon KR_KPTR @0x138=0xffffffffd8e2d910
+[LOG] beacon KR_HDR type=4|addrs=0x47|seq=0x1234|errno=0
+[LOG] beacon POC_T17 hex=0x0000000000000000|sval=0
+[LOG] beacon KR_HEX @0e0=00000300ffffffff1834124a478346a74063fe5f489affff1834124a478346a7
+[LOG] beacon POC_R12 hex=0xffffffffffffffff|sval=0
+[LOG] beacon POC_R6 hex=0x0000000000000000|sval=0
+>> DNS cfss.crs.playstation.net. from 192.0.2.10
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[LOG] GET /document/en/ps5/ 200
+[LOG] GET /document/en/ps5/src/main.js?v=1797138828803 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797138828864 200

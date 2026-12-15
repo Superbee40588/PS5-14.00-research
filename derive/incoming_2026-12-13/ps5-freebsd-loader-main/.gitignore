@@ -1,0 +1,8 @@
+bin/
+shellcode_kernel/shellcode_kernel.h
+shellcode_hv/shellcode_hv.h
+*.elf
+*.bin
+*.o
+__pycache__/
+*.pyc

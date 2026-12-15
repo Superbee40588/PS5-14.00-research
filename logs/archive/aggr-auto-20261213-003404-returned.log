@@ -1,0 +1,57 @@
+﻿[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef3ce678|result=0x0000007000000000|delta=0
+[LOG] beacon POC ret=0x0000000000000005
+[LOG] beacon POC_DUMP n=18
+[LOG] beacon POC_R0 hex=0x0000000000000070|sval=112
+[LOG] beacon POC_R1 hex=0x0000000000000005|sval=5
+[LOG] beacon POC_R3 hex=0x0000000000000000|sval=0
+[LOG] beacon POC_R7 hex=0x00000000000001c8|sval=456
+[LOG] beacon POC_R11 hex=0xffffffffffffffff|sval=0
+[LOG] beacon PROBE_CALL i=0|slot=16|ret=0|hex=0x0000000000000000
+[LOG] beacon PROBE_BUF name=m2_raw|u0=0xffffffff|hex=ffffffffffffffff
+[LOG] beacon PROBE_BUF name=tid_raw|u0=0x18d56|hex=568d010000000000
+[LOG] beacon KR_HDR type=4|addrs=0x47|seq=0x1234|errno=0
+[LOG] beacon KR_HEX @060=0000000000000000000000000000000000000000000000000100000000000000
+[LOG] beacon KR_HEX @0e0=00000300000000006e662aec05a29afea051fe5f64d8ffff6e662aec05a29afe
+[LOG] beacon KR_HEX @160=301b412164d8ffff301b412164d8ffff10c3349bffffffffd03599a580ffffff
+[LOG] beacon KR_KPTR @0x138=0xffffffff99f6d910
+[LOG] beacon VERDICT 112
+[LOG] beacon POC_R5 hex=0x00000000000001f0|sval=496
+[LOG] beacon POC_R10 hex=0xffffffffffffffff|sval=0
+[LOG] beacon PROBE_CALL i=1|slot=17|ret=0|hex=0x0000000000000000
+[LOG] beacon PROBE_BUF name=futex_raw|u0=0x0|hex=0000000000000000
+[LOG] beacon KR_REPLY slot=7|len=456
+[LOG] beacon KR_HEX @080=0000000000000000000000000000000000000000000000001002000000000000
+[LOG] beacon KR_HEX @120=01000000000000000000000000000000000000000000000010d9f699ffffffff
+[LOG] beacon KR_KPTR @0x110=0xffffffff981d3db7
+[LOG] beacon LOG [+] pid = 112
+[LOG] beacon POC_R8 hex=0xffffffffffffffff|sval=0
+[LOG] beacon POC_R14 hex=0xffffffffffffffff|sval=0
+[LOG] beacon PROBE_BUF name=fakefs_raw|u0=0x0|hex=0000000000000000
+[LOG] beacon KR_HEX @020=00000000000000000000000000000000dc050000000000000000000000000000
+[LOG] beacon KR_HEX @100=e036d60164d8ffffa03399a580ffffffb73d1d98ffffffff0000000000000000
+[LOG] beacon KR_KPTR @0x170=0xffffffff9b34c310
+[LOG] beacon POC_R4 hex=0xffffffffffffffff|sval=0
+[LOG] beacon POC_R13 hex=0xffffffffffffffff|sval=0
+[LOG] beacon POC_T16 hex=0x0000000000000000|sval=0
+[LOG] beacon KR_HEX @0a0=000000000000000010020000c0a8010100000000000000001002000000000000
+[LOG] beacon KR_HEX @1a0=6027560c64d8ffffa8cc744b64d8ffff0000000000000000f836d60164d8ffff
+[LOG] beacon POC_R6 hex=0x0000000000000000|sval=0
+[LOG] beacon PROBE_BUF name=m1_raw|u0=0xcafebabe|hex=bebafeca00000000
+[LOG] beacon KR_HEX @040=0000000000000000000000000000000000000000000000000000000000000000
+[LOG] beacon KR_KPTR @0x180=0xffffffff984f8650
+[LOG] beacon POC_R12 hex=0xffffffffffffffff|sval=0
+[LOG] beacon KR_HEX @000=c801050403000000430800004700000070000000341200000000000000000000
+[LOG] beacon KR_KBASE guard=0xffffffff9b34c310|kbase=0xffffffff97a00000|64k=true
+[LOG] beacon PROBE_BUF name=m3_raw|u0=0xdeadbeef|hex=efbeadde00000000
+[LOG] beacon KR_HEX @180=50864f98ffffffff000000000000000000040000000000000082247864d8ffff
+[LOG] beacon POC_T17 hex=0x0000000000000000|sval=0
+[LOG] beacon POC_R9 hex=0xffffffffffffffff|sval=0
+[LOG] beacon POC_R2 hex=0x0000000000000000|sval=0
+[LOG] beacon PROBE_BUF name=err|u0=0x0|hex=0000000000000000
+[LOG] beacon KR_HEX @140=08000000000000006e662aec05a29afe00885e6764d8ffff0004000000000000
+[LOG] beacon KR_HEX @0c0=0000000000000000ff1c00000000adde000001000000adde000002000000adde
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS uef.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10

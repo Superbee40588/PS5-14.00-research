@@ -1,0 +1,4 @@
+﻿[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=1506|baseline=1699|scanned=1700|unexpected=
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1506|want=1547
+[LOG] beacon CAL_TARGET page0=0x0000001001370000|slot=0|table=0x00000010013700d0

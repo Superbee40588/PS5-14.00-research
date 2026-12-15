@@ -1,0 +1,3 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000080fa8c21e|stage=0x00000010002c7000
+[LOG] beacon STAGE_LOCATED table=0x0000001001bf3170|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a61500|backing=0x00000010002c7000|signature=1
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

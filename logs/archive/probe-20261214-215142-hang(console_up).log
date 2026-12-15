@@ -1,0 +1,6 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000083174821e|stage=0x00000010002c7000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x00000008317481fb|stage=0x00000010002c7000
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x00000008317481fb|stage=0x00000010002c7000
+[LOG] beacon PROBE_ENTER name=tcp_accept_shutdown_listen|spec={"port": 33899, "uport": 33901, "stage": "finwait2child", "settle": 0.3, "wait": 0, "disconnect": "wr", "race2": true, "accept_at": 10, "rcvbuf_pre": 4096, "after": "accept"}
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a239d0|dashBase=0x0000001001a238e0
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

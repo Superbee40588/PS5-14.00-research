@@ -1,0 +1,5 @@
+[LOG] GET /document/en/ps5/src/main.js?v=1797280736700 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797280736827 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797280736827 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797280736827 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797280736827 200

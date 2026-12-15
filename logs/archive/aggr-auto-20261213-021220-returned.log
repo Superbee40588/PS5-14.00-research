@@ -1,0 +1,26 @@
+﻿[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon WINNER idx=40|table=0x0000001001a23710|wrapper=0x0000001001adf720|tableOff=0x0000000000003710|stringIdx=1512|dashIdx=1513
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a240d0
+[LOG] beacon NATIVE_ENTER face=0x00000010003e6a08|backing=0x0000001000382640
+[LOG] beacon READER client=0x00000010003e6a08|backing=0x0000001000382640|module=0x0000000834384000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef4ae678|result=0x0000018900000000|delta=0
+[LOG] beacon READER_IN face=0x00000010003e6a08|backing=0x0000001000382640
+[LOG] beacon ROUNDTRIP_GATE ap=0x00000008374c9ab0|slot2=0x0000000834b64b60|capture=0x0000000836e3c1fb|pivot=0x0000000836e3c21e|exact=1
+[LOG] beacon READER_BYTES len=32
+[LOG] beacon POC_R0 hex=0x0000000000000189|sval=393
+[LOG] beacon READER_MODULE module=0x0000000834384000
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000836e3c21e|stage=0x00000010002a9000
+[LOG] beacon VERDICT 393
+[LOG] beacon STAGE_LOCATED table=0x0000001001bfaea0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a6d980|backing=0x00000010002a9000|signature=1
+[LOG] beacon CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+[LOG] beacon SETTER_RETURN pass=0|returned=1
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x0000000836e3c1fb|stage=0x00000010002a9000
+[LOG] beacon READER_FIELDS ap=0x00000008375d1b28|backing=0x0000001000382640|promise=0x000000100199d4c0
+[LOG] beacon LOG [+] pid = 393
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x0000000836e3c1fb|stage=0x00000010002a9000
+[LOG] beacon POC_DUMP n=1
+[LOG] beacon STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a239e4|C1=0x0000001001a23a34|A1=0x0000001001a23a84|V2=0x0000001001a23ad4|C2=0x0000001001a23b24|A2=0x0000001001a23b74|emitBeacon=0x0000001001a2440c
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10

@@ -1,0 +1,21 @@
+{
+ "good": [
+  "aio_init",
+  "ipv6",
+  "mmap",
+  "namedobj",
+  "notify",
+  "sockpair",
+  "sysctl",
+  "thr_self"
+ ],
+ "kb": [],
+ "r": [
+  "pipe"
+ ],
+ "test": [
+  "pipe"
+ ],
+ "done": false,
+ "final": false
+}

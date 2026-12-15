@@ -1,0 +1,18 @@
+﻿[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[LOG] GET /document/en/ps5/src/poc/payload.js?v=1797123169034 200
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[LOG] beacon NATIVE_ENTER face=0x00000010003e6a08|backing=0x0000001000382640
+[LOG] beacon READER_IN face=0x00000010003e6a08|backing=0x0000001000382640
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon READER_FIELDS ap=0x0000000811ec1b28|backing=0x0000001000382640|promise=0x00000010019995c0
+[LOG] beacon LOG [-] verdict: STAGE_STOP|STRERROR_GOT
+[LOG] beacon VERDICT STAGE_STOP|STRERROR_GOT
+[LOG] beacon READER_BYTES len=32
+[LOG] beacon STAGE_LOCATED table=0x0000001001bcedb0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a65500|backing=0x00000010002a9000|signature=1
+[LOG] beacon READER_MODULE module=0x000000080ec74000
+[LOG] beacon READER client=0x00000010003e6a08|backing=0x0000001000382640|module=0x000000080ec74000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1b994|C1=0x0000001001a1b9e4|A1=0x0000001001a1ba34|V2=0x0000001001a1ba84|C2=0x0000001001a1bad4|A2=0x0000001001a1bb24|emitBeacon=0x0000001001a1c3bc
+>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10

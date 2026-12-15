@@ -1,0 +1,7 @@
+[LOG] GET /document/en/ps5/src/main.js?v=1797138828803 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797138828864 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797138828864 200
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

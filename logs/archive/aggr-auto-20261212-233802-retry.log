@@ -1,0 +1,15 @@
+﻿[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b660
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[LOG] beacon WINNER idx=40|table=0x0000001001a1b440|wrapper=0x0000001001adb870|tableOff=0x0000000000003440|stringIdx=1516|dashIdx=1517
+[LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=1516|baseline=1699|scanned=1700|unexpected=
+[LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
+[LOG] beacon STRING_SCAN hits=0
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
+[LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517

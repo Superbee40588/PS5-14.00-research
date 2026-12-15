@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="theme-color" content="#10141f">
+  <meta name="referrer" content="no-referrer">
+  <title>PS5 Research — Hypervisor stage paused</title>
+  <link rel="stylesheet" href="hv.css">
+</head>
+<body>
+  <main class="shell">
+    <a class="back-link" href="./">← Start page</a>
+    <p class="eyebrow">PS5 / RESEARCH / FIRMWARE 13.60</p>
+    <h1>Hypervisor stage</h1>
+    <p class="lead">This page is paused while its launch flow is reviewed.</p>
+    <div class="notice error" role="alert">
+      <strong>Do not send a payload or enter Rest Mode from this page.</strong>
+      Your reported attempts have left the console unable to wake normally.
+    </div>
+    <section class="panel">
+      <h2>Why it is paused</h2>
+      <p>The current HV page only transfers an ELF to a loader on port 9021. The server unlocks that transfer after a Relapse session; it does not launch an independent HV exploit.</p>
+      <p>That “run Relapse, then send HV” flow conflicts with your requirement to use only one. A standalone HV path has not been implemented or verified here.</p>
+    </section>
+    <section class="panel">
+      <h2>What to do on this page</h2>
+      <p>Nothing to send. The payload button and Rest Mode instructions have been removed until the HV path can be separated and reviewed.</p>
+      <a class="button secondary" href="./">Return to the start page</a>
+    </section>
+    <footer>
+      <p>Separate research pages: <a href="relapse/">Relapse 13.60</a> · <a href="https://github.com/PS5Dev/Byepervisor-Reborn">Byepervisor-Reborn source</a></p>
+    </footer>
+  </main>
+</body>
+</html>

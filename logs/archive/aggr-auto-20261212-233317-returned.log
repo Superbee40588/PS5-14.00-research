@@ -1,0 +1,6 @@
+﻿>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef5b6678|result=0x0000010f00000000|delta=0
+[LOG] beacon POC_R1 hex=0x0000000000000005|sval=5

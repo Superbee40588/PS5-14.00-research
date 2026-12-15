@@ -1,0 +1,27 @@
+﻿[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/native/boot.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/native/rop.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/native/call.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/native/arena.js?v=1797137348586 200
+[LOG] GET /document/en/ps5/src/userland.js?v=1797137348586 200
+[LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x0010047e
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[LOG] beacon WINNER idx=5|table=0x00000010013b7940|wrapper=0x00000010010360d0|tableOff=0x0000000000003940|stringIdx=1543|dashIdx=1544
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
+[LOG] beacon LOG [+] trigger armed
+[LOG] beacon CAL_TARGET page0=0x00000010013b8000|slot=0|table=0x00000010013b80d0
+[LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1507|want=1544
+[LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
+[LOG] beacon STRING_SCAN hits=0
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1507|want=1544
+[LOG] beacon CAL_ADD_EXIT tableNow=0x00000010013b80d0|opBefore=0|opAfter=1|disarmed=1
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x00000010013b6670|dashBase=0x00000010013b6580
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=1507|baseline=1699|scanned=1700|unexpected=
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x00000010013b80d0
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+[LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok

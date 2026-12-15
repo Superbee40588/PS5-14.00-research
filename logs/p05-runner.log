@@ -1,0 +1,94 @@
+2026-12-12 19:47:00 PROBE_RUNNER start (1 probes, cycles=3)
+2026-12-12 19:47:00 cycle 1: leading with P05_namedobj_double_delete (prior score=-1), then 0 more
+2026-12-12 19:47:00 === [cycle 1] probe P05_namedobj_double_delete (rank=100) ===
+2026-12-12 19:47:00 staged P05_namedobj_double_delete (probe=batch, reload=4500ms)
+2026-12-12 19:47:01 run P05_namedobj_double_delete attempt 1: waiting for console page load
+2026-12-12 19:47:01 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:47:04 calibration fail (1/8); page will reload and retry
+2026-12-12 19:47:04 staged P05_namedobj_double_delete (probe=batch, reload=4500ms)
+2026-12-12 19:47:04 run P05_namedobj_double_delete attempt 2: waiting for console page load
+2026-12-12 19:47:04 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:47:23 RETURNED P05_namedobj_double_delete: PROBE_BUF name=nm2|u0=0x626f6664|hex=64666f626a000000000000000000000000000000000000000000000000000000 | PROBE_CALL group=recreate|i=4|slot=22|ret=163|hex=0x00000000000000a3 | POC_T22 hex=0x00000000000000a3|sval=163 | PROBE_CALL group=recreate|i=0|slot=18|ret=159|hex=0x000000000000009f | POC_T20 hex=0x00000000000000a1|sval=161 | VERDICT 351 | POC_T18 hex=0x000000000000009f|sval=159 | PROBE_CALL group=recreate|i=5|slot=23|ret=164|hex=0x00000000000000a4 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-194723-returned.log
+2026-12-12 19:47:23 PROBE_RUNNER done (stopped early)
+PROBE                  OUTCOME          TRY    SCORE  SUMMARY
+----------------------------------------------------------------------------------------------------------------------
+P03_namedobj_oversize  calfail          1      71     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P03_namedobj_oversize  calfail          2      71     LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1510|w
+P03_namedobj_oversize  calfail          3      71     LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|w
+P03_namedobj_oversize  calfail          4      71     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P03_namedobj_oversize  returned         5      71     PROBE_CALL group=n19|i=0|slot=17|ret=160|hex=0x00000000000000a0 
+P12_sysctl_leaks       calfail          1      83     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P12_sysctl_leaks       calfail          2      83     LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1507|want=1548
+P12_sysctl_leaks       returned         3      83     POC_T18 hex=0x0000000000000000|sval=0 | PROBE_CALL group=hw_phys
+P17_setsockopt_optlen  calfail          1      78     LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
+P17_setsockopt_optlen  calfail          2      78     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P17_setsockopt_optlen  returned         3      78     PROBE_BUF name=rb50|u0=0xaaaaaaaa|hex=aaaaaaaaaaaaaaaaaaaaaaaaaa
+P13_getsockopt_ipv6    calfail          1      87     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P13_getsockopt_ipv6    calfail          2      87     LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1499|want=1544
+P13_getsockopt_ipv6    returned         3      87     POC_T20 hex=0x0000000000000000|sval=0 | PROBE_CALL group=opt52|i
+P08_ipmi_destroy_doubl calfail          1      0      VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1504|want=1542
+P08_ipmi_destroy_doubl calfail          2      0      LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+P08_ipmi_destroy_doubl calfail          3      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P08_ipmi_destroy_doubl calfail          4      0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          5      0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          6      0      VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
+P08_ipmi_destroy_doubl calfail          7      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P08_ipmi_destroy_doubl calfail          8      0      (no key beacons)
+P07_ipmi_double_discon calfail          1      0      (no key beacons)
+P07_ipmi_double_discon calfail          2      0      VERDICT STAGE_STOP|STRERROR_GOT
+P07_ipmi_double_discon calfail          3      0      VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1509|want=1541
+P07_ipmi_double_discon calfail          4      0      (no key beacons)
+P07_ipmi_double_discon calfail          5      0      (no key beacons)
+P07_ipmi_double_discon calfail          6      0      (no key beacons)
+P07_ipmi_double_discon calfail          7      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P07_ipmi_double_discon calfail          8      0      LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+P09_ipmi_teardown_orde calfail          1      0      VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+P09_ipmi_teardown_orde calfail          2      0      LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|w
+P09_ipmi_teardown_orde calfail          3      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P09_ipmi_teardown_orde calfail          4      0      (no key beacons)
+P18_ipmi_null_client_p calfail          1      45     (no key beacons)
+P18_ipmi_null_client_p calfail          2      45     (no key beacons)
+P18_ipmi_null_client_p calfail          3      45     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P18_ipmi_null_client_p calfail          4      45     VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+P18_ipmi_null_client_p calfail          5      45     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P18_ipmi_null_client_p calfail          6      45     (no key beacons)
+P18_ipmi_null_client_p calfail          7      45     (no key beacons)
+P18_ipmi_null_client_p calfail          8      45     (no key beacons)
+P18_ipmi_null_client_p calfail          9      45     (no key beacons)
+P18_ipmi_null_client_p calfail          1      45     (no key beacons)
+P18_ipmi_null_client_p calfail          2      45     (no key beacons)
+P18_ipmi_null_client_p calfail          3      45     (no key beacons)
+P18_ipmi_null_client_p calfail          4      45     (no key beacons)
+P18_ipmi_null_client_p calfail          5      45     (no key beacons)
+P18_ipmi_null_client_p calfail          6      45     (no key beacons)
+P18_ipmi_null_client_p calfail          7      45     VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+P18_ipmi_null_client_p calfail          8      45     (no key beacons)
+P18_ipmi_null_client_p calfail          9      45     VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+P18_ipmi_null_client_p calfail          10     45     (no key beacons)
+P18_ipmi_null_client_p calfail          11     45     (no key beacons)
+P18_ipmi_null_client_p calfail          12     45     (no key beacons)
+P18_ipmi_null_client_p hang(console_up) 13     45     (no key beacons)
+P18_ipmi_null_client_p calfail          14     45     (no key beacons)
+P18_ipmi_null_client_p calfail          15     45     (no key beacons)
+P18_ipmi_null_client_p calfail          16     45     (no key beacons)
+P18_ipmi_null_client_p calfail          17     45     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P18_ipmi_null_client_p calfail          18     45     (no key beacons)
+P18_ipmi_null_client_p calfail          19     45     (no key beacons)
+P08_ipmi_destroy_doubl calfail          1      0      LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+P08_ipmi_destroy_doubl calfail          2      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P08_ipmi_destroy_doubl calfail          3      0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          4      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P08_ipmi_destroy_doubl calfail          5      0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          6      0      LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P08_ipmi_destroy_doubl calfail          7      0      VERDICT STAGE_STOP|STRERROR_GOT
+P08_ipmi_destroy_doubl calfail          8      0      LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1507|want=1538
+P08_ipmi_destroy_doubl calfail          9      0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          10     0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          11     0      (no key beacons)
+P08_ipmi_destroy_doubl calfail          12     0      (no key beacons)
+P04_namedobj_create4   returned         1      66     PROBE_CALL group=create|i=3|slot=19|ret=162|hex=0x00000000000000
+P05_namedobj_double_de calfail          1      88     LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+P05_namedobj_double_de returned         2      88     PROBE_BUF name=nm2|u0=0x626f6664|hex=64666f626a00000000000000000
+----------------------------------------------------------------------------------------------------------------------
+totals: calfail=70, hang(console_up)=1, returned=6
+frontier (furthest so far): P05_namedobj_double_delete score=88

@@ -1,0 +1,2 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x00000008394f021e|stage=0x00000010002d5000
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=

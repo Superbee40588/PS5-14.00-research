@@ -1,0 +1,5 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x00000008231f021e|stage=0x00000010002c7000
+[LOG] beacon PROBE_SELECT name=tcp_accept_shutdown_listen|have=true
+[LOG] beacon READER_IN face=0x000000100010c848|backing=0x0000001000382640
+[LOG] beacon SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a24370|packedSource=0x0000001001a24410|allocBase=0x0000001001a239d0|graphBase=0x0000001001a239d0|postChecks=72
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

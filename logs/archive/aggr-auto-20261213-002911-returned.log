@@ -1,0 +1,24 @@
+﻿[LOG] beacon READER_IN face=0x00000010003e6a08|backing=0x0000001000382640
+[LOG] beacon READER_MODULE module=0x000000083c880000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x000000083f3381fb|stage=0x00000010002a9000
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000083f33821e|stage=0x00000010002a9000
+[LOG] beacon POC_DUMP n=1
+[LOG] beacon READER_FIELDS ap=0x000000083facdb28|backing=0x0000001000382640|promise=0x00000010019995c0
+[LOG] beacon PIVOT_POST pivot=0x00000007efb7a678|result=0x0000005f00000000|delta=0
+[LOG] beacon SETTER_RETURN pass=0|returned=1
+[LOG] beacon READER client=0x00000010003e6a08|backing=0x0000001000382640|module=0x000000083c880000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x000000083f3381fb|stage=0x00000010002a9000
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon POC_R0 hex=0x000000000000005f|sval=95
+[LOG] beacon STAGE_VALIDATE branch=dash|checks=72|V1=0x0000001001a1b994|C1=0x0000001001a1b9e4|A1=0x0000001001a1ba34|V2=0x0000001001a1ba84|C2=0x0000001001a1bad4|A2=0x0000001001a1bb24|emitBeacon=0x0000001001a1c3bc
+[LOG] beacon LOG [+] pid = 95
+[LOG] beacon ROUNDTRIP_GATE ap=0x000000083f9c5ab0|slot2=0x000000083d060b60|capture=0x000000083f3381fb|pivot=0x000000083f33821e|exact=1
+[LOG] beacon VERDICT 95
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon STAGE_LOCATED table=0x0000001001bdac70|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a65980|backing=0x00000010002a9000|signature=1
+[LOG] beacon READER_BYTES len=32
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10

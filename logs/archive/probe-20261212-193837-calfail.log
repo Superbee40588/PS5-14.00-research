@@ -1,0 +1,11 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000083f1ac21e|stage=0x00000010002a9000
+[LOG] beacon ROUNDTRIP_GATE ap=0x000000083f839ab0|slot2=0x000000083ced4b60|capture=0x000000083f1ac1fb|pivot=0x000000083f1ac21e|exact=1
+[LOG] beacon READER_MODULE module=0x000000083c6f4000
+[LOG] beacon STAGE_LOCATED table=0x0000001001bf30d0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a65500|backing=0x00000010002a9000|signature=1
+[LOG] beacon SETTER_RETURN pass=0|returned=1
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x000000083f1ac1fb|stage=0x00000010002a9000
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon READER client=0x00000010003e4fe0|backing=0x0000001000382640|module=0x000000083c6f4000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x000000083f1ac1fb|stage=0x00000010002a9000
+[LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

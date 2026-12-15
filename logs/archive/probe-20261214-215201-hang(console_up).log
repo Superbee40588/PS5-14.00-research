@@ -1,0 +1,12 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000839bb021e|stage=0x00000010002c7000
+[LOG] beacon READER_IN face=0x000000100015c068|backing=0x0000001000382640
+[LOG] beacon READER_MODULE module=0x00000008370f8000
+[LOG] beacon PROBE_ENTER name=tcp_accept_shutdown_listen|spec={"port": 33899, "uport": 33901, "stage": "finwait2child", "settle": 0.3, "wait": 0, "disconnect": "wr", "race2": true, "accept_at": 10, "rcvbuf_pre": 4096, "after": "accept"}
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x0000000839bb01fb|stage=0x00000010002c7000
+[LOG] beacon ROUNDTRIP_GATE ap=0x000000083a23dab0|slot2=0x00000008378d8b60|capture=0x0000000839bb01fb|pivot=0x0000000839bb021e|exact=1
+[LOG] beacon READER client=0x000000100015c068|backing=0x0000001000382640|module=0x00000008370f8000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon READER_FIELDS ap=0x000000083a345b28|backing=0x0000001000382640|promise=0x000000100198d1c0
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x0000000839bb01fb|stage=0x00000010002c7000
+[LOG] beacon NATIVE_ENTER face=0x000000100015c068|backing=0x0000001000382640
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

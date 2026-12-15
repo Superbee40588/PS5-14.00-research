@@ -1,0 +1,120 @@
+2026-12-12 19:26:38 PROBE_RUNNER start (18 probes, cycles=3)
+2026-12-12 19:26:39 cycle 1: leading with P17_setsockopt_optlen (prior score=-1), then 15 more
+2026-12-12 19:26:39 === [cycle 1] probe P17_setsockopt_optlen (rank=94) ===
+2026-12-12 19:26:39 staged P17_setsockopt_optlen (probe=batch, reload=4500ms)
+2026-12-12 19:26:39 run P17_setsockopt_optlen attempt 1: waiting for console page load
+2026-12-12 19:26:39 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:09 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:20 calibration fail (1/8); page will reload and retry
+2026-12-12 19:27:20 staged P17_setsockopt_optlen (probe=batch, reload=4500ms)
+2026-12-12 19:27:20 run P17_setsockopt_optlen attempt 2: waiting for console page load
+2026-12-12 19:27:20 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:25 calibration fail (2/8); page will reload and retry
+2026-12-12 19:27:26 staged P17_setsockopt_optlen (probe=batch, reload=4500ms)
+2026-12-12 19:27:26 run P17_setsockopt_optlen attempt 3: waiting for console page load
+2026-12-12 19:27:26 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:45 RETURNED P17_setsockopt_optlen: PROBE_BUF name=rb50|u0=0xaaaaaaaa|hex=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | PROBE_BUF name=so46|u0=0xaaaaaaaa|hex=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | PROBE_CALL group=so_readback|i=0|slot=23|ret=0|hex=0x0000000000000000 | VERDICT 143 | PROBE_BUF name=so48|u0=0xaaaaaaaa|hex=aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa | POC_T17 hex=0xffffffffffffffff|sval=0 | POC_T20 hex=0xffffffffffffffff|sval=0 | PROBE_CALL group=so46_large -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-192745-returned.log
+2026-12-12 19:27:45 === [cycle 1] probe P13_getsockopt_ipv6 (rank=93) ===
+2026-12-12 19:27:46 staged P13_getsockopt_ipv6 (probe=batch, reload=4500ms)
+2026-12-12 19:27:46 run P13_getsockopt_ipv6 attempt 1: waiting for console page load
+2026-12-12 19:27:46 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:47 calibration fail (1/8); page will reload and retry
+2026-12-12 19:27:48 staged P13_getsockopt_ipv6 (probe=batch, reload=4500ms)
+2026-12-12 19:27:48 run P13_getsockopt_ipv6 attempt 2: waiting for console page load
+2026-12-12 19:27:48 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:27:53 calibration fail (2/8); page will reload and retry
+2026-12-12 19:27:54 staged P13_getsockopt_ipv6 (probe=batch, reload=4500ms)
+2026-12-12 19:27:54 run P13_getsockopt_ipv6 attempt 3: waiting for console page load
+2026-12-12 19:27:54 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:28:13 RETURNED P13_getsockopt_ipv6: POC_T20 hex=0x0000000000000000|sval=0 | PROBE_CALL group=opt52|i=0|slot=23|ret=0|hex=0xffffffffffffffff | POC_T25 hex=0xffffffffffffffff|sval=0 | VERDICT 146 | POC_R0 hex=0x0000000000000092|sval=146 | PROBE_CALL group=opt49|i=0|slot=20|ret=0|hex=0x0000000000000000 | POC_T17 hex=0x0000000000000000|sval=0 | PROBE_BUF name=gl50|u0=0x0|hex=0000000000000000 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-192813-returned.log
+2026-12-12 19:28:13 === [cycle 1] probe P08_ipmi_destroy_double (rank=90) ===
+2026-12-12 19:28:14 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:28:14 run P08_ipmi_destroy_double attempt 1: waiting for console page load
+2026-12-12 19:28:14 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:28:20 calibration fail (1/8); page will reload and retry
+2026-12-12 19:28:21 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:28:21 run P08_ipmi_destroy_double attempt 2: waiting for console page load
+2026-12-12 19:28:21 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:28:29 calibration fail (2/8); page will reload and retry
+2026-12-12 19:28:29 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:28:29 run P08_ipmi_destroy_double attempt 3: waiting for console page load
+2026-12-12 19:28:29 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:28:34 calibration fail (3/8); page will reload and retry
+2026-12-12 19:28:35 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:28:35 run P08_ipmi_destroy_double attempt 4: waiting for console page load
+2026-12-12 19:28:35 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:28:51 calibration fail (4/8); page will reload and retry
+2026-12-12 19:28:52 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:28:52 run P08_ipmi_destroy_double attempt 5: waiting for console page load
+2026-12-12 19:28:52 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:29:13 calibration fail (5/8); page will reload and retry
+2026-12-12 19:29:13 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:29:13 run P08_ipmi_destroy_double attempt 6: waiting for console page load
+2026-12-12 19:29:13 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:29:43 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:30:14 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:30:44 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:31:14 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:31:40 calibration fail (6/8); page will reload and retry
+2026-12-12 19:31:40 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:31:40 run P08_ipmi_destroy_double attempt 7: waiting for console page load
+2026-12-12 19:31:40 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:31:45 calibration fail (7/8); page will reload and retry
+2026-12-12 19:31:46 staged P08_ipmi_destroy_double (probe=batch, reload=4500ms)
+2026-12-12 19:31:46 run P08_ipmi_destroy_double attempt 8: waiting for console page load
+2026-12-12 19:31:46 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:32:03 CALFAIL x8 for P08_ipmi_destroy_double; giving up on this probe
+2026-12-12 19:32:03 === [cycle 1] probe P07_ipmi_double_disconnect (rank=88) ===
+2026-12-12 19:32:03 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:32:03 run P07_ipmi_double_disconnect attempt 1: waiting for console page load
+2026-12-12 19:32:03 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:32:26 calibration fail (1/8); page will reload and retry
+2026-12-12 19:32:27 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:32:27 run P07_ipmi_double_disconnect attempt 2: waiting for console page load
+2026-12-12 19:32:27 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:32:43 calibration fail (2/8); page will reload and retry
+2026-12-12 19:32:43 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:32:43 run P07_ipmi_double_disconnect attempt 3: waiting for console page load
+2026-12-12 19:32:43 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:32:50 calibration fail (3/8); page will reload and retry
+2026-12-12 19:32:51 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:32:51 run P07_ipmi_double_disconnect attempt 4: waiting for console page load
+2026-12-12 19:32:51 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:33:21 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:33:41 calibration fail (4/8); page will reload and retry
+2026-12-12 19:33:42 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:33:42 run P07_ipmi_double_disconnect attempt 5: waiting for console page load
+2026-12-12 19:33:42 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:02 calibration fail (5/8); page will reload and retry
+2026-12-12 19:34:03 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:34:03 run P07_ipmi_double_disconnect attempt 6: waiting for console page load
+2026-12-12 19:34:03 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:27 calibration fail (6/8); page will reload and retry
+2026-12-12 19:34:28 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:34:28 run P07_ipmi_double_disconnect attempt 7: waiting for console page load
+2026-12-12 19:34:28 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:33 calibration fail (7/8); page will reload and retry
+2026-12-12 19:34:34 staged P07_ipmi_double_disconnect (probe=batch, reload=4500ms)
+2026-12-12 19:34:34 run P07_ipmi_double_disconnect attempt 8: waiting for console page load
+2026-12-12 19:34:34 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:41 CALFAIL x8 for P07_ipmi_double_disconnect; giving up on this probe
+2026-12-12 19:34:41 === [cycle 1] probe P09_ipmi_teardown_orders (rank=85) ===
+2026-12-12 19:34:42 staged P09_ipmi_teardown_orders (probe=batch, reload=4500ms)
+2026-12-12 19:34:42 run P09_ipmi_teardown_orders attempt 1: waiting for console page load
+2026-12-12 19:34:42 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:47 calibration fail (1/8); page will reload and retry
+2026-12-12 19:34:47 staged P09_ipmi_teardown_orders (probe=batch, reload=4500ms)
+2026-12-12 19:34:47 run P09_ipmi_teardown_orders attempt 2: waiting for console page load
+2026-12-12 19:34:47 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:34:54 calibration fail (2/8); page will reload and retry
+2026-12-12 19:34:55 staged P09_ipmi_teardown_orders (probe=batch, reload=4500ms)
+2026-12-12 19:34:55 run P09_ipmi_teardown_orders attempt 3: waiting for console page load
+2026-12-12 19:34:55 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:35:00 calibration fail (3/8); page will reload and retry
+2026-12-12 19:35:02 staged P09_ipmi_teardown_orders (probe=batch, reload=4500ms)
+2026-12-12 19:35:02 run P09_ipmi_teardown_orders attempt 4: waiting for console page load
+2026-12-12 19:35:02 waiting for a page load... if the User's Guide is hung, reopen it once now.
+2026-12-12 19:35:26 calibration fail (4/8); page will reload and retry
+2026-12-12 19:35:27 staged P09_ipmi_teardown_orders (probe=batch, reload=4500ms)
+2026-12-12 19:35:27 run P09_ipmi_teardown_orders attempt 5: waiting for console page load
+2026-12-12 19:35:27 waiting for a page load... if the User's Guide is hung, reopen it once now.

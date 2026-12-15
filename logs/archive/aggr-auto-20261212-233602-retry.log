@@ -1,0 +1,21 @@
+﻿[LOG] beacon WINNER idx=40|table=0x0000001001a173f0|wrapper=0x0000001001ad3670|tableOff=0x00000000000033f0|stringIdx=1516|dashIdx=1517
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a17750|dashBase=0x0000001001a17660
+[LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+[LOG] beacon CAL_TARGET page0=0x0000001001a18000|slot=0|table=0x0000001001a180d0
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
+[LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a180d0
+[LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a180d0|opBefore=0|opAfter=1|disarmed=1
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon STRING_SCAN hits=1|idx=1517|off=28|val=0x0000001001be8290
+[LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
+[LOG] GET /document/en/ps5/ 200
+[LOG] GET /document/en/ps5/src/main.js?v=1797136761539 200
+[LOG] GET /document/en/ps5/src/core.js?v=1797136761614 200
+[LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797136761614 200
+[LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797136761614 200
+[LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797136761614 200
+[LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797136761614 200
+[LOG] GET /document/en/ps5/src/native/boot.js?v=1797136761614 200

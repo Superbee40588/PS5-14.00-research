@@ -1,0 +1,6 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000826a3021e|stage=0x00000010002c7000
+[LOG] beacon READER_MODULE module=0x0000000823f78000
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon READER_FIELDS ap=0x00000008271c5b28|backing=0x0000001000382640|promise=0x00000010019954c0
+[LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

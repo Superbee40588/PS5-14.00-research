@@ -1,0 +1,4 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000832e9c21e|stage=0x00000010002c7000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x0000000832e9c1fb|stage=0x00000010002c7000
+[LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f8e0
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

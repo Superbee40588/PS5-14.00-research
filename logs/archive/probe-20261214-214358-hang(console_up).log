@@ -1,0 +1,5 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x0000000806f8c21e|stage=0x00000010002c7000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x0000000806f8c1fb|stage=0x00000010002c7000
+[LOG] beacon READER_MODULE module=0x00000008044d4000
+[LOG] beacon SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a24370|packedSource=0x0000001001a24410|allocBase=0x0000001001a239d0|graphBase=0x0000001001a239d0|postChecks=72
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

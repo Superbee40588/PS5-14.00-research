@@ -1,0 +1,3 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000083578421e|stage=0x00000010002c7000
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

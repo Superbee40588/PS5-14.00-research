@@ -1,0 +1,4 @@
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000081f11821e|stage=0x00000010002c7000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x000000081f1181fb|stage=0x00000010002c7000
+[LOG] beacon STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a279e4|C1=0x0000001001a27a34|A1=0x0000001001a27a84|V2=0x0000001001a27ad4|C2=0x0000001001a27b24|A2=0x0000001001a27b74|emitBeacon=0x0000001001a2840c
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

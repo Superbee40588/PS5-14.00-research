@@ -1,0 +1,29 @@
+2026-12-12 00:47:09 ORCH_START
+2026-12-12 00:47:09 initial state: good=['namedobj'] r=['ipv6', 'pipe', 'sockpair', 'mmap', 'sysctl', 'thr_self', 'aio_init', 'notify'] test=['aio_init']
+2026-12-12 00:47:09 watching C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\host-20261211-164239.out.log from byte 130422
+2026-12-12 00:49:28 RUN retry: VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512 | LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1513|want=1512 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-004928-retry.log
+2026-12-12 00:49:31 staged test=aio_init (skip=namedobj,ipv6,pipe,sockpair,mmap,sysctl,thr_self,notify)
+2026-12-12 00:49:39 RUN retry: LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE | VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-004939-retry.log
+2026-12-12 00:49:40 staged test=aio_init (skip=namedobj,ipv6,pipe,sockpair,mmap,sysctl,thr_self,notify)
+2026-12-12 00:51:02 RUN returned: POC_DUMP n=17 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005102-returned.log
+2026-12-12 00:51:03 staged test=ipv6,pipe,sockpair,mmap (skip=namedobj,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:51:13 RUN retry: LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE | VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005113-retry.log
+2026-12-12 00:51:13 staged test=ipv6,pipe,sockpair,mmap (skip=namedobj,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:51:23 RUN retry: VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516 | LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005123-retry.log
+2026-12-12 00:51:24 staged test=ipv6,pipe,sockpair,mmap (skip=namedobj,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:51:35 RUN retry: LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE | VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005135-retry.log
+2026-12-12 00:51:35 staged test=ipv6,pipe,sockpair,mmap (skip=namedobj,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:52:59 RUN hang: (no key beacons) -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005259-hang.log
+2026-12-12 00:52:59 staged test=ipv6,pipe (skip=namedobj,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:54:02 RUN retry: VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE | LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005402-retry.log
+2026-12-12 00:54:03 staged test=ipv6,pipe (skip=namedobj,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:54:14 RUN retry: VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE | LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005414-retry.log
+2026-12-12 00:54:14 staged test=ipv6,pipe (skip=namedobj,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:55:58 RUN hang: (no key beacons) -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005558-hang.log
+2026-12-12 00:55:58 staged test=ipv6 (skip=namedobj,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:56:52 RUN returned: POC_DUMP n=20 | KR_KBASE guard=0xffffffff85e0c310|kbase=0xffffffff824c0000|64k=true -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005652-returned.log
+2026-12-12 00:56:52 staged test=pipe (skip=namedobj,ipv6,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:57:02 RUN retry: LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE | VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005702-retry.log
+2026-12-12 00:57:03 staged test=pipe (skip=namedobj,ipv6,sockpair,mmap,sysctl,thr_self,aio_init,notify)
+2026-12-12 00:57:13 RUN retry: VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1507|want=1543 | LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1507|want=1543 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\aggr-auto-20261212-005713-retry.log
+2026-12-12 00:57:13 staged test=pipe (skip=namedobj,ipv6,sockpair,mmap,sysctl,thr_self,aio_init,notify)

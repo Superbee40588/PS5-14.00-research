@@ -1,0 +1,12 @@
+﻿>> DNS manuals.playstation.net. from 192.0.2.10
+>> Matched Request - manuals.playstation.net.
+[LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100096
+[LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
+[LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
+[LOG] beacon LOG [+] trigger armed
+[LOG] beacon RESOLVE faces=2
+[LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
+[LOG] beacon LOAD_ENTER arm=trigger
+[LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
+>> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from 192.0.2.10
