@@ -15,15 +15,23 @@ hanging - not a claim that R/W exists. Grades: [M] measured on the console,
 - A per-boot kernel-base candidate from an AF_ROUTE over-read (64 KiB
   aligned, stable within a boot, 6 distinct slides measured). The absolute
   RVA is a 14.22 carryover - **not yet independently verified on 14.00**.
+- **Kernel memory read on 14.00 [PROVEN on console]**: a stale GPU PTE
+  (mprotect COW upgrade on a USER_WIRED GPU-mapped page) lets us reclaim
+  freed pages with kernel thread stacks and read 16 KiB of live kernel
+  stack via a PM4 DMA packet through /dev/gc. 143 confirmed reclaims.
+- **Deterministic KASLR bypass [PROVEN]**: PF_ROUTE RTM_GET over-read leaks
+  &__stack_chk_guard + slide on every load (65/65 after the anchor fix).
+  See the full write-up: ps5-14.00-kernel-read.md in this directory.
 - A reproducible kernel panic in Sony 733/734 (`trace_ctrl`) - but not
   aimable: it panics even with valid buffers in every argument slot [M].
-- The SA-26:102 `listen()`-after-disconnect gate [M], the union aliasing
-  [M]/[I], and a same-port-reconnect **kernel triple fault** [M] (5/5 at
-  default buffers).
+- The SA-26:102 `listen()`-after-disconnect gate [M] and a
+  same-port-reconnect **kernel triple fault** [M] (5/5 at default buffers;
+  the earlier accept-queue/so_rcv union model was later disproven).
 
-**Missing:** any controlled kernel memory corruption, any kernel read of
-content, any kernel write. The corpus's own audit agrees: every on-device
-kernel R/W check is 0.
+**Missing:** a controlled/aimable kernel memory corruption and any kernel
+write. Kernel *read* now exists (above), but it is a reclaimed-physical-page
+read, not a VA-selective arbitrary read. The corpus's own audit agrees on
+the write: every on-device kernel R/W check is 0.
 
 ## The one real primitive we have touched
 
@@ -796,3 +804,14 @@ oid_kind-4 would set kind=0xffffffff (writable) but leave arg1 pointing at
 maxcpus storage - NOT arbitrary R/W. Redirecting arg1 needs a second
 write. So the OID target pays off only with a repeatable write primitive,
 not a one-shot corruption.
+
+### AIO entry-UAF: parked (2026-12-16 evening)
+
+Volume runs of P50f (race2: barrier-synced child 662-delete vs parent
+socketpair feed) produced no usable dump: with 8 children and with 1
+child, every executed run hung the page (console up) or stage-stopped
+with an errno; most loads never reached the pivot (calibration drift).
+The nodelete control arm never got a clean run. Same-thread deletes are
+always EBUSY (P50e). To resume: run the control arm on a stable bench
+first; if the race itself wedges, add an independent dumper thread that
+records markers even when the racer thread is stuck.
