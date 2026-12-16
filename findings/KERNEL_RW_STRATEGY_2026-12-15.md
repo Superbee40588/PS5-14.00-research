@@ -44,11 +44,11 @@ TAILQ_INSERT_TAIL(&so->so_comp, so2, so_list);
       head->tqh_last = &so2->so_list.tqe_next  */
 ```
 
-`sol_comp.tqh_first` is at `so+0x58` and `tqh_last` at `so+0x60` - inside
-the region where the accept queue and `so_rcv` share storage. So the insert is
-an **8-byte kernel write through a pointer taken from corrupted socket
-state**, and it is deterministic (5/5). Today it crashes because the pointer
-is garbage.
+`so_comp.tqh_first` is at `so+0x48` and `tqh_last` at `so+0x50` (corrected
+2026-12-16 from accept1/sonewconn; the earlier 0x58/0x60 were the list
+entry). So the insert is an **8-byte kernel write through a queue pointer
+derived from socket state**, and it is deterministic (5/5). Today it crashes
+because the pointer is garbage.
 
 ### Why this can become R/W [I]
 
@@ -145,9 +145,11 @@ These are not entries; they are what a write from Route A could unlock.
 (`C:\ps5-derive\archive\disasm-main (1).zip`):
 
 1. **`accept1` is grounded in real asm (13.60, 0xffffffff8aef08a0).** It reads
-   the completed accept queue at `so+0x58` (`tqh_first`) / `so+0x60`
+   the completed accept queue head at `so+0x48` (`tqh_first`) / `so+0x50`
    (`tqh_last`), and its `TAILQ_REMOVE` integrity check compares
-   `elm->tqe_prev [elm+0x60]` against `&so->sol_comp [so+0x58]`. It also tests
+   `elm->tqe_prev [elm+0x60]` against `&so->so_comp [so+0x48]` (corrected
+   2026-12-16 from the 14.22 ELF; the earlier 0x58/0x60 were the list entry).
+   It also tests
    `[so+0x10] & 0x20000` before anything else, then `& 0x100` (NBIO), then
    reads a 16-bit value at `[so+0x76]`, and takes a lock at `[so+0x74]`.
 2. **The 14.22 disassembly package cannot be targeted by name.** Its symbol
@@ -815,3 +817,30 @@ The nodelete control arm never got a clean run. Same-thread deletes are
 always EBUSY (P50e). To resume: run the control arm on a stable bench
 first; if the race itself wedges, add an independent dumper thread that
 records markers even when the racer thread is stuck.
+
+### Accept-queue offsets corrected from accept1/sonewconn asm (2026-12-16)
+
+Re-read of `kern_accept4` (`0xffffffff80739890`) and `sonewconn`
+(`0xffffffff80710770`) in the 14.22 ELF corrects the queue-field mapping
+used earlier:
+
+- `so_comp` is the TAILQ head at `so+0x48`: `tqh_first` +0x48,
+  `tqh_last` +0x50. accept1 tests `[so+0x48]`, then `TAILQ_REMOVE`s the
+  entry through `so_list` at +0x58 (`tqe_next`) / +0x60 (`tqe_prev`).
+- sonewconn's completed-connection insert (`connstatus != 0`) reads
+  `[head+0x50]` as `tqh_last`, stores `so2` at `[tqh_last]`, sets
+  `[so2+0x58]=0`, `[so2+0x60]=old_last`, and increments `so_qlen` at
+  `[head+0x68]`.
+- `so_q0len` is +0x6c and `so_qlimit` +0x70; the incomplete queue is
+  +0x38/+0x40 and shares the same `so_list` entry at +0x58/+0x60.
+
+So the earlier "accept queue at so+0x58/0x60" wording conflated the list
+entry with the head. The no-union conclusion is unchanged (`so_rcv=0x88`),
+but any future aim arithmetic must target the `tqh_last` at `so+0x50`.
+
+Also re-verified: the sonewconn qlimit gate at `0xffffffff807107b6`
+compares `so_qlen` (+0x68) against `1.5*so_qlimit` (+0x70). With an empty
+completed queue, backlog=1 still takes the TAILQ_INSERT path, so the
+earlier backlog=1 survival cannot be attributed to the abort path - it is
+confounded and needs the backlog sweep before it is used as a
+discriminator.
