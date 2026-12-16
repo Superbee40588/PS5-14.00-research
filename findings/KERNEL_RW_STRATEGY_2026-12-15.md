@@ -738,3 +738,34 @@ qemu_stop_inspect.py, rsp_bp_test.py. The march methodology (patch image
 freed by deleting the rebuildable kernel_raw.bin and temp staging copies.
 kernel_raw.bin is rebuilt with: python build_kernel.py <dump> && python
 scripts/relocate_w1_window.py (the relocation script is idempotent).
+
+## Session 2026-12-16 part 6 (the write pipeline in the shipped payload)
+
+The 14.10-lineage drop's `exploit/native/kernel.js` (142 KB, extracted to
+C:\ps5-derive\repos\PS5-14.10-Research-master) encodes the intended kernel
+R/W pipeline end to end:
+
+AIO/IPMI race -> double-free (256-byte class) -> pktopts overlap ->
+IPv6 kread/kwrite -> pipe upgrade -> jailbreak.
+
+**The R/W core (ipv6 pktopts overlap):**
+- Spray IPv6 sockets with IPV6_2292PKTOPTIONS and a unique tclass marker;
+  after the double-free, two sockets share one pktopts (detected by
+  tclass collision).
+- kread64: master socket's IPV6_PKTINFO setsockopt writes 20 bytes into
+  the shared pktopts; the high 8 bytes of ipi6_addr become `ip6po_nhinfo`
+  at pktopts+0x08; victim's IPV6_NEXTHOP getsockopt then dereferences
+  nhinfo and copies a sockaddr back - the first 8 bytes are the target
+  data. kread32 = low half.
+- kwrite64: master's IPV6_RTHDR setsockopt (RTHDR allocation aliases the
+  same pktopts) rewrites pktopts+0x10 (ip6po_pktinfo) to the target;
+  victim's IPV6_PKTINFO setsockopt then writes 20 bytes at the target
+  (8 controlled + 12 clobber); restore self-ref afterwards.
+- Then pipe-based upgrade (kernel_pipe_upgrade) and the jailbreak payload
+  (kernel_jailbreak) use the same kread/kwrite.
+
+**Gap to us:** the payload needs the double-free primitive first. Our
+current corruption primitive (SA-26:102) is deterministic but unaimed;
+the AIO entry-UAF race and IPMI H5 are the two candidate double-free
+sources (both open). If SA-26:102 can be made to corrupt a pktopts or
+socket field instead, this whole delivery stage is already written.
