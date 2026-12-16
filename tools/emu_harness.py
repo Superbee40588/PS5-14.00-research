@@ -118,6 +118,30 @@ class Harness:
                     UC_HOOK_MEM_FETCH_UNMAPPED, self._on_bad_mem)
         uc.hook_add(UC_HOOK_CODE, self._on_code)
 
+    def rebase_data_pointers(self):
+        """Add DELTA to kernel pointers stored in data segments.
+
+        Boot-assigned tables (per-CPU stat pointers, lock classes, ...) hold
+        absolute kernel addresses that a uniform rebase does not fix. Only
+        non-text segments are scanned; text immediate values stay untouched.
+        """
+        n = 0
+        for idx, (va, vend) in enumerate(self.segments):
+            if idx == 0:  # executable segment: never rewrite
+                continue
+            a = va
+            while a + 8 <= vend:
+                chunk = min(0x10000, (vend - a) & ~7)
+                data = bytearray(self.uc.mem_read(a, chunk))
+                for off in range(0, chunk, 8):
+                    v = int.from_bytes(data[off:off + 8], "little")
+                    if KERNEL_BASE <= v < KERNEL_BASE + 0x4100000:
+                        data[off:off + 8] = (v + DELTA).to_bytes(8, "little")
+                        n += 1
+                self.uc.mem_write(a, bytes(data))
+                a += chunk
+        return n
+
     def resolve(self, addr):
         if not self.sym_addrs:
             return hex(addr)

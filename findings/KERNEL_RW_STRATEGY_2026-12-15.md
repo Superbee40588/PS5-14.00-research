@@ -411,6 +411,37 @@ unrefcounted pointer, no alias. The fault mechanism is still unattributed.
 **New bench tools:** `tools/elf_disasm.py` (anchored 14.22 ELF disassembly
 with symbol map), `tools/tcp_fill.py` (queue filler that reconnects on RST).
 
+## Emulation track (Unicorn, 14.22 ELF) - 2026-12-15 late
+
+`tools/emu_harness.py` loads the 14.22 kernel ELF into Unicorn and runs single
+functions with synthetic state; it rebases the image to a low address (Unicorn
+cannot execute in the high canonical half), provides a per-CPU area and
+curthread via GS base, stubs callees by address, and reports the first fault
+with pc, address, registers and a stack-derived call chain - the readable
+"panic" the console cannot print.
+
+Validated end to end:
+- `solisten_proto`: runs, sets SO_ACCEPTCONN.
+- `sonewconn`: runs to completion and returns a new socket (stubs: mtx, uma
+  alloc/free, crhold, mtx_init, sx_init, osd_method_invoke_all, soreserve).
+- `tcp_usr_listen` on a synthetic FIN_WAIT_2 connection: returns 0, sets
+  SO_ACCEPTCONN, so_qlimit = backlog, converts t_state to LISTEN.
+- `syncache_expand` completion block (from 0xffffffff8054a2ac) with the
+  converted listener values: runs to the epilogue and returns 1, publishing
+  the new socket.
+
+Field sweep (tools/emu_chain_test.py), one inherited field at a time with
+garbage/stale values: `t_state`, `tp+0x200/0x204/0x208/0x20c`, `tp+0x21c`,
+`tp+0x298`, `tp+0x3c` all run without faulting. The only pointer-sensitive
+part is the congestion-control swap at `[tp+0x240]` vs `[newtp+0x240]`: it
+faults whenever the two differ, but that is an artifact of synthetic cc
+objects (the path calls real cc methods that need boot-time module state),
+so it is not evidence of the crash. With real cc objects on both sides the
+swap is the same code every normal accept runs.
+
+Remaining limit: real cc objects and real concurrency cannot be synthesized;
+the mechanism of the same-port-reconnect triple fault is still unattributed.
+
 ## Honest odds
 
 The SA-26:102 shape has demonstrated kernel memory corruption - the rarest
