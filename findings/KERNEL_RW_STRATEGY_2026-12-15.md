@@ -523,3 +523,218 @@ on field aliasing we have not yet mapped, and the step from "aimed write" to
 real chance of another wall. The alternative routes are individually
 lower-odds. Nothing here is a promise of R/W; the plan is the shortest path
 we can actually walk.
+
+## Session 2026-12-16 (QEMU rehost: external kit found, corroborated, adopted)
+
+An external project (`ps5-13.60-qemu-boot`, README handed over by the user,
+attached as ps5-kernel-qemu-main.zip) already boots the same public 13.60
+dump in plain QEMU: `-M pc -cpu EPYC -m 2G -smp 8`, a multiboot trampoline,
+676 in-memory patches, and a SYSINIT march to `Device configuration
+finished.` / TSC-low / ipfw2. Its image is built from the same dump we have
+(our first 65,224,704 bytes are md5 ca43f306... exactly their base; our
+dump SHA-256 c3f745e2...cddd matches theirs).
+
+Independent corroboration with our own march this session (all found
+separately before reading their source):
+- real `btext` = 0xffffffff9e642a90 - we located it by content match
+  against the 14.22 ELF entry (`tools/find_btext_1360.py`, 38/46 bytes,
+  dump offset 0x252a90); the kit states the same address.
+- DMAP base = 0xffff8e7700000000 (we hit the APIC page fault at
+  `[0xffff8e77fee00300]` and mapped it; kit: PML4 0x11C, PDPT 0x1DC).
+- `vmmcall` policy: `xor eax,eax; nop` (we added `--stub-vmmcall`;
+  kit rewrites 33 sites).
+- `metadata VA = KERNBASE + modulep` (we diagnosed the exact arithmetic
+  in `hammer_time` at 0xa06a50; kit passes modulep>>12 / physfree>>12
+  on the entry stack).
+
+`tools/qemu_march.py` this session gained: `--entry-off`, base-anchored
+2 MiB mapping (kernel VA window maps image base, not entry), KERNBASE
+window, DMAP identity map (4 GiB), `--patch VA=VALUE`, `--stub-vmmcall`,
+`--cpu` (EPYC-Rome), and monitor-driven graceful quit so `-d in_asm`
+logs always flush. It reached deep into `hammer_time` (VM init), each
+fault now attributable to live-boot residue (stale mutex pointer,
+preload metadata chain, BMI2 usage, hypervisor calls).
+
+Host limits for the kit: a 2 GiB guest cannot be committed on this PC
+(~1.4 GiB free commit of 8 GiB RAM). The hidden consumer was QEMU's TCG
+translation cache, which scales with guest RAM; `-accel tcg,tb-size=32`
+fixes that, and the boot is being tried with `-m 1G` (the kit's layout
+expects 2 GiB - a 1 GiB guest may or may not march; result goes here).
+
+Kit frontier to push past (their README/worklog): after mi_startup drains
+all 1,236 SYSINIT slots the kernel parks at
+`sx_slock(allproc): SceSwapper has nonsleeping lock`; create_init's
+fork1() returns ENOMEM, the success body is guarded off, start_init never
+runs, cpu_switch is stubbed, and only proc0 exists. Their roadmap: fix
+fork1 ENOMEM -> restore the success body -> un-stub cpu_switch -> real
+scheduler hand-off -> syscall round-trips -> device models.
+
+Also adopted: the `ps5-firmware-research` repo's Ghidra inventory of this
+dump (25,611 functions) - `reports/kernel-13.60-text_symbols.tsv`, with
+`tools/sym1360.py` added here to resolve a VA to its containing function.
+
+## Session 2026-12-16 part 2 (kit booted on this PC; the park inspected)
+
+**Reproduced the kit's full march at 1 GiB guest RAM.** `run.ps1` (in
+ps5-qemu-kit/ps5-kernel-qemu-main) is a PowerShell mirror of run.sh with the
+early-stop logic. Our serial.log is 1,436 lines - the same count as their
+shipped reference; the only diffs are 1G-vs-2G numbers (e820 size, SeaBIOS
+relocation, LAPIC calibration). Final line identical:
+`sx_slock(allproc): SceSwapper has nonsleeping lock`.
+
+Key host fact: the 2 GiB guest failed with `cannot set up guest memory
+'pc.ram'` because QEMU's TCG translation cache scales with guest RAM and
+exhausted commit charge. `-accel tcg,tb-size=32` fixes it; the kit marches
+fully with `-m 1G` on this 8 GB host.
+
+**The park, inspected live via the QEMU HMP monitor** (no gdb needed):
+- RIP is inside the sched-lock code (0x9e8b7c2e, the unlock helper), RSP on
+  the boot stack; GS base = real pcpu 0xffffffffa1fb8f00.
+- The lock object at 0xffffffffa21dd578 has thread0 (0xffffffffa1978860)
+  in its owner/waiter word - the scheduler can never hand off because
+  cpu_switch is a no-op (cave43), so thread0 spins on its own lock.
+- The swapper loop (0x9e92ac37..0x9e92acd8) locks a mutex at
+  0xffffffffa1978ef8 and msleeps on chan 0xffffffffa1979dc0 with wmesg
+  "swprsus" while flag 0xffffffffa1979de0 == 0. Nothing else exists that
+  could set it: every kthread_add/kproc_create failed with ENOMEM, and
+  create_init's fork1 failed, so there is no init and no daemons.
+
+**Allocator architecture (from the kit's patch headers) - why the park is
+structural:** the malloc small path is backed by a bump window
+[DMAP(0x3F1A1000), DMAP(0x3F740000)) ~5.9 MB, ceiling 0x3F740000 near the
+top of a 2G map; the kernel arena's extend callback is faked and the region
+manager seeded with one page at DMAP(0x3F00D000). The ENOMEM era is the
+bump running dry. A real advance needs the arena extend to allocate real
+pages, or the seed/bump window relocated into the hundreds of MB of free
+DMAP RAM below the seed window (with a 1G guest, RAM 0x22225000..0x40000000
+is unused). Both are multi-patch-chain projects: the WP chain hard-codes
+0x3F... addresses and the [1G,2G) app-memory carve.
+
+**Next-session options, in order of leverage:**
+1. Rehost the arena extend for real (vm_page-backed kmem_malloc) - biggest
+   unlock: ends the ENOMEM era, lets init/daemons exist, then cpu_switch.
+2. Or relocate/extend the seed window and bump ceiling into free DMAP RAM
+   before the SYSINIT march - cheaper, hackier, same direction.
+3. Only after (1) or (2): un-stub cpu_switch (cave43) for a real scheduler
+   hand-off.
+
+## Session 2026-12-16 part 3 (new research drops integrated)
+
+Sources: ps5-14.00-kernel-read.md (a 14.00 kernel-read finding),
+PS5-14.10-Research-master.zip (our project's larger 14.10 lineage; the
+valuable subsets were extracted to C:\ps5-derive\repos\PS5-14.10-Research-master
+- exploit/, findings/kernel/, findings/state/, details/kernel-decomp/ (431
+decompiled kernel functions), tools/, tests/, evidence/ - 708 files, ~6 MB;
+screenshots and multi-MB logs were deliberately skipped).
+
+**Kernel READ exists on 14.00 [PROVEN on console]** (ps5-14.00-kernel-read.md):
+- Stale GPU PTE: mprotect COW upgrade on a USER_WIRED GPU-mapped MAP_PRIVATE
+  shm page unwires+copies pages without refreshing GPU PTEs (the
+  `(old ^ new) & 0x30` check at 14.22 0xffffffff804d5036); ftruncate/close
+  frees the old pages; a later attribute-only mprotect rewrites the stale
+  PTEs in place.
+- Reclaim with thr_new threads parked in blocking select(); read the 16 KiB
+  via a PM4 DMA packet through /dev/gc. 143 KSTACK_RECLAIM_OK beacons.
+- Independent KASLR bypass: PF_ROUTE RTM_GET over-read leaks
+  `r15 = &__stack_chk_guard + slide` at author+0xa8; 14.00 anchor
+  0xffffffff83b5fa20 (14.22: 0xffffffff83b5c310, +0x3710 drift); gate
+  `slide & 0xffff == 0xc8f0`. 65 OK beacons after the anchor fix.
+- Limits: not VA-selective, .text is XOM (data reads panic), reclaim is
+  probabilistic (~1/3-1/2, fresh WebProcess needed), upper frame unreliable.
+- Relevance: this is a live kernel pointer + KASLR oracle for our console
+  work, and the same stale-PTE mechanism (made GPU-writable) is a potential
+  aimed-write vehicle.
+
+**Sysctl OID kind-flip R/W delivery** (findings/kernel/sysctl_oid_krw_technique.md):
+oid_kind at oid+0x14 (0x80048002 read-only -> 0x70048002 writable, one byte
+at +0x17), then oid_arg1 (+0x18) -> target => sysctl read/write = 4-byte
+kernel R/W. Needs any primitive that can flip that byte / write oid_kind.
+14.22 RVAs: oid.a 0x290f9e8, oid.b 0x290f8c0; allprocLock 0x35c9e80;
+walkCounter 0x3dc4438; oid_handler sysctl_handle_int 0x478758.
+This is a concrete, cheap TARGET for our SA-26:102 corruption if we can aim
+it - the kind byte flip is a 1-byte decrement at a static address.
+
+**Kernel arsenal state (14.10 lineage)**: IPMI H5 double-free is the lead
+target (findings/kernel/ipmi_h5_exploitation_plan.md); AIO P9-2 race is a
+tight race (662 EBUSYs non-completed entries; completion worker lacks the
+aio-info mutex - documented in STATE.md); Relapse waiter path is
+lock-closed on 14.00.
+
+**QEMU rehost** remains parked at the same frontier (SceSwapper/ENOMEM);
+full detail in the two sections above.
+
+## Session 2026-12-16 addendum (march: arena extend cave, built and verified)
+
+Concrete next-step artifact for the allocator frontier, in the bench tools:
+`tools/arena_extend_cave.py` emits a 64-byte cave that replaces the kernel
+arena's extend callback (arena 0xffffffffa1ab6800, extend ptr at +0x428,
+currently thunk 0x9e65bf80 -> 0x9ebd7be0) with a pure bump allocator:
+16 KiB-aligned slices of DMAP RAM from DMAP(0x25000000) to DMAP(0x3F000000)
+(~416 MB), bump cursor kept in the image's 0xCC padding at
+0xffffffff9e511f00, no allocator recursion, no region-manager dependency.
+The original callback asks the seeded region manager (empty vm_map) for
+space via 0x9e6bb1b0 and returns 0xc forever, which is what parks the arena
+in msleep("kernel arena").
+
+March tool additions this session: `--patch-bytes VA=HEX` and a working
+`--stub-vmmcall` (39 vmmcall -> xor eax,eax; nop in the loaded image; the
+kit uses 33, our count includes duplicates/false positives). The march now
+survives the hypervisor wrappers and the per-CPU ack spin (patched down its
+100M-iteration count at 0x9eef36d7), and next faults in the lock slow path
+on a stale lock pointer (0x9e8b71bc, CR2 0xffff8e7b7f2ffff8) - one more
+live-residue chase. The cave is most valuable applied to the KIT image:
+its malloc bump window is only ~5.9 MB with ceiling 0x3F740000, so
+relocating the bump state/window to the DMAP region above would end its
+ENOMEM era. Constants to rewrite in the kit image: 0x3F1A0830 (bump slot),
+0x3F1A1000 (window low), 0x3F740000 (ceiling).
+
+## Session 2026-12-16 part 4 (the ENOMEM source measured, not assumed)
+
+Live monitor reads at the park (kit boot, 1G guest):
+- [DMAP(0x3F1A0830)] shared malloc/zone bump cursor = 0xffff8e773f7419d0
+  -> ceiling 0x3FE00000: ~6.9 MB still free. NOT the exhausted window.
+- [DMAP(0x3F004008)] arena-extend (W1) bump cursor = 0xffff8e7740000000
+  -> exactly its ceiling 0x40000000: EXHAUSTED. The arena extend cave at
+  0x9e400000 (window [DMAP(0x3F200000), DMAP(0x40000000)) = 14 MB) has
+  nothing left to give, which is the actual source of the ENOMEM era.
+
+Fix in progress (scripts/relocate_w1_window.py, applied to
+wp3_boot/kernel_raw.bin): move that window to [DMAP(0x25000000),
+DMAP(0x3F000000)) = ~416 MB of unused RAM above the image/pmap region, and
+lower the free-noop range check [0x9e403d80] from [0x3F000000,0x40000000)
+to [0x25000000,0x40000000) so bump-owned frees stay skipped. Four
+context-verified imm64 rewrites; idempotent.
+
+## Session 2026-12-16 part 5 (W1 relocation tested: not the constraint)
+
+The W1 window relocation was applied and the kernel re-booted (1G guest).
+Result: the kit still parks at the same SceSwapper line and every ENOMEM
+line is unchanged (15x error 12, 7x kthread_add, 6x kproc_create). Live
+monitor read at the new park: [DMAP(0x3F004008)] = 0xffff8e773f000000 =
+exactly the NEW ceiling - the 416 MB window was consumed too. So the extend
+demand is runaway (nothing returns memory to the bump), and window size
+was never the real constraint for those failures.
+
+**The actual thread-creation failure (static read):** fork1's first
+ENOMEM exit at 0x9f0a17b2 follows `call 0x9ef80a40`, which locks a global
+at [0xa2171de8] - in the live dump that global holds 0xffff8e775ffb1780,
+a live-boot heap pointer, i.e. more stale-state residue - then calls
+0x9e92a540 (thread-create-ish: reads a limit at 0x9fec3918, locks
+0xa1979da0). In our boot the stale mutex lands in DMAP space the kernel
+pmap maps but QEMU has no RAM behind, so the lock operates on open-bus
+memory. This matches the known frontier: ENOMEM-era failures are residue
++ no scheduler, not a single window.
+
+**GDB-stub debugging parked:** QEMU's gdbstub on this Windows build is
+unreliable for our use - after the HMP 'stop', register reads return all
+zeros, memory reads fail (E14), Z1 hardware breakpoints never fire, and
+the 0x03 interrupt is ignored. Tools written and kept for later:
+tools/qemu_gdb.py (minimal RSP client), qemu_bp_watch.py,
+qemu_stop_inspect.py, rsp_bp_test.py. The march methodology (patch image
+-> boot -> monitor reads) remains the reliable loop.
+
+**Host pressure:** disk hit 0 MB during the session (opencode session DB
+182 MB, kernel_raw.bin 62 MB, pagefile growth); QEMU work stopped, 75 MB
+freed by deleting the rebuildable kernel_raw.bin and temp staging copies.
+kernel_raw.bin is rebuilt with: python build_kernel.py <dump> && python
+scripts/relocate_w1_window.py (the relocation script is idempotent).

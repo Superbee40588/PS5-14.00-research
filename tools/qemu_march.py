@@ -9,7 +9,7 @@ Layout (physical):
   0x00100000  stub (multiboot header + 32-bit entry + 64-bit entry)
   0x00020000  page tables (PML4/PDPT/PD, 2 MiB pages)
   0x00030000  stack
-  0x10000000  kernel image (the 103 MB live dump)
+  0x04000000  kernel image (the 103 MB live dump; must fit in guest RAM)
 
   The kernel's real virtual base (recovered from the sysent pointers) is
   mapped 1:1 onto the physical image, so absolute pointers inside the kernel
@@ -24,10 +24,11 @@ import struct
 
 DUMP = r"C:\ps5-derive\kernel-13.60\kernel-13.60-live.bin"
 QEMU = r"C:\Users\benso\qemu\qemu-system-x86_64.exe"
-KERNEL_PHYS = 0x10000000
+KERNEL_PHYS = 0x04000000  # must fit inside guest RAM (-m); 64 MiB is safe
 KERNEL_LIMIT = 0  # 0 = whole dump
 STUB_PHYS = 0x100000
 PML4, PDPT, PD0, PDK = 0x20000, 0x21000, 0x22000, 0x23000
+PD2 = 0x24000  # DMAP page directories (4 x 4 KiB: PD2..PD5)
 STACK32 = 0x30000
 STACK64 = 0x31000
 CODE64 = STUB_PHYS + 0x800
@@ -149,7 +150,7 @@ class Asm:
         return self.raw(0xF4)
 
 
-def build_stub(kernel_base, span=256 << 20):
+def build_stub(kernel_base, kernel_entry, span=256 << 20):
     a = Asm()
     # ---- multiboot header (magic, flags=0, checksum) ----
     a.u32(0x1BADB002).u32(0).u32(-(0x1BADB002) & 0xffffffff)
@@ -162,27 +163,54 @@ def build_stub(kernel_base, span=256 << 20):
     a.mov_seg("es")
     a.mov_seg("ss")
     a.mov_esp_imm(STACK32)
-    # zero page tables: 4 x 4 KiB from PML4
+    # zero page tables: 9 x 4 KiB from PML4 (PML4, PDPT, PD0, PDK, PD2..PD6)
     a.xor_eax_eax()
     a.mov_edi_imm(PML4)
-    a.mov_ecx_imm(4 * 1024 // 4)
+    a.mov_ecx_imm(9 * 1024 * 4 // 4)
     a.rep_stosd()
     # identity map 0..1 GiB with 2 MiB pages
     a.store_mem_imm32(PML4 + 0, PDPT | 0x3)
     a.store_mem_imm32(PDPT + 0, PD0 | 0x3)
     for i in range(512):
         a.store_mem_imm32(PD0 + i * 8, (i << 21) | 0x83)
-    # map kernel VA window onto the physical image
+    # map kernel VA window onto the physical image. A 2 MiB page at PD index
+    # pd_i covers VA from pd_i<<21, so shift the physical base down by the
+    # kernel base's offset inside its page: VA=kernel_base -> phys=KERNEL_PHYS.
     pml4_i = (kernel_base >> 39) & 0x1FF
     pdpt_i = (kernel_base >> 30) & 0x1FF
     pd_i = (kernel_base >> 21) & 0x1FF
+    off_in_page = kernel_base & 0x1FFFFF
     a.store_mem_imm32(PML4 + pml4_i * 8, PDPT | 0x3)
     a.store_mem_imm32(PDPT + pdpt_i * 8, PDK | 0x3)
     # map the loaded span from the kernel base on
     for i in range(span >> 21):
         idx = pd_i + i
         if idx < 512:
-            a.store_mem_imm32(PDK + idx * 8, (KERNEL_PHYS + (i << 21)) | 0x83)
+            phys = KERNEL_PHYS - off_in_page + (i << 21)
+            a.store_mem_imm32(PDK + idx * 8, phys | 0x83)
+    # map the KERNBASE window (0xffffffff80000000) 1:1 onto low physical
+    # memory: the kernel expects the loader's preload metadata at
+    # KERNBASE + modulep. With modulep=0 this reads physical 0, which is
+    # zero-filled -> an empty metadata chain.
+    kbase_va = 0xffffffff80000000
+    k_pml4_i = (kbase_va >> 39) & 0x1FF
+    k_pdpt_i = (kbase_va >> 30) & 0x1FF
+    k_pd_i = (kbase_va >> 21) & 0x1FF
+    a.store_mem_imm32(PML4 + k_pml4_i * 8, PDPT | 0x3)
+    a.store_mem_imm32(PDPT + k_pdpt_i * 8, PDK | 0x3)
+    for i in range(8):  # 16 MiB of low memory
+        a.store_mem_imm32(PDK + (k_pd_i + i) * 8, (i << 21) | 0x83)
+    # map the DMAP window identity for 0..4 GiB: the kernel reaches RAM and
+    # device registers (local APIC at 0xfee00000, IOAPIC, HPET) through it
+    dmap_va = 0xffff8e7700000000
+    d_pml4_i = (dmap_va >> 39) & 0x1FF
+    d_pdpt_i = (dmap_va >> 30) & 0x1FF
+    a.store_mem_imm32(PML4 + d_pml4_i * 8, PDPT | 0x3)
+    for j in range(4):
+        pd_base = PD2 + j * 0x1000
+        a.store_mem_imm32(PDPT + (d_pdpt_i + j) * 8, pd_base | 0x3)
+        for i in range(512):
+            a.store_mem_imm32(pd_base + i * 8, ((j << 30) + (i << 21)) | 0x83)
     # enable PAE, load PML4, enable long mode, enable paging
     a.mov_eax_cr4()
     a.or_eax_imm(0x20)
@@ -212,7 +240,7 @@ def build_stub(kernel_base, span=256 << 20):
     a.mov_seg("ss")
     a.marker("3")  # in long mode
     a.mov_rsp_imm64(STACK64)
-    a.mov_rax_imm64(kernel_base)
+    a.mov_rax_imm64(kernel_entry)
     a.marker("4")  # about to jump into the kernel
     a.jmp_rax()
     # ---- GDT + descriptor ----
@@ -291,6 +319,7 @@ def build_elf(stub, entry, kernel_path, out_path):
 
 
 def main():
+    global KERNEL_LIMIT, KERNEL_PHYS
     ap = argparse.ArgumentParser()
     ap.add_argument("--base", type=lambda s: int(s, 0), default=0xffffffff9e3f0000)
     ap.add_argument("--entry-off", type=lambda s: int(s, 0), default=0)
@@ -298,15 +327,34 @@ def main():
     ap.add_argument("--out", default=r"C:\Users\benso\AppData\Local\Temp\opencode\qemu-march")
     ap.add_argument("--mem", type=int, default=384)
     ap.add_argument("--limit", type=lambda x: int(x, 0), default=0)
+    ap.add_argument("--kernel-phys", type=lambda x: int(x, 0), default=KERNEL_PHYS)
+    ap.add_argument("--patch", action="append", default=[], metavar="VA=VALUE",
+                    help="patch an 8-byte kernel value in the loaded image, e.g. 0x9f99b098=0 "
+                         "(repeatable; VA must be inside the loaded span)")
+    ap.add_argument("--patch-bytes", action="append", default=[], metavar="VA=HEX",
+                    help="patch arbitrary bytes at a VA (hex string), e.g. 0x9e511eb0=31c0c3 "
+                         "(repeatable)")
+    ap.add_argument("--stub-vmmcall", action="store_true",
+                    help="replace every vmmcall (0f 01 d9) with xor eax,eax; nop - "
+                         "the PS5 hypervisor does not exist under QEMU")
+    ap.add_argument("--trace", action="store_true",
+                    help="include in_asm in the QEMU log")
+    ap.add_argument("--cpu", default="EPYC-Rome",
+                    help="QEMU CPU model (the PS5 is Zen 2; qemu64 lacks BMI2)")
+    ap.add_argument("--monitor-port", type=int, default=4444,
+                    help="TCP HMP monitor port; used to quit QEMU cleanly so logs flush (0 = off)")
     ap.add_argument("--run", action="store_true")
     args = ap.parse_args()
     import os
     os.makedirs(args.out, exist_ok=True)
-    global KERNEL_LIMIT
     KERNEL_LIMIT = args.limit
     kernel_entry = args.base + args.entry_off
-    span = args.limit if args.limit else (256 << 20)
-    stub, entry32 = build_stub(kernel_entry, span)
+    # 2 MiB pages force the physical base to share the image base's offset
+    # within its page, so VA=kernel_base lands exactly on file byte 0.
+    off_in_page = args.base & 0x1FFFFF
+    KERNEL_PHYS = (args.kernel_phys & ~0x1FFFFF) | off_in_page
+    span = (args.limit if args.limit else (256 << 20)) + off_in_page
+    stub, entry32 = build_stub(args.base, kernel_entry, span)
     bios = os.path.join(args.out, "bios.bin")
     stubf = os.path.join(args.out, "stub.bin")
     kernf = os.path.join(args.out, "kernel.bin")
@@ -317,12 +365,40 @@ def main():
     kernel = open(args.dump, "rb").read()
     if args.limit:
         kernel = kernel[:args.limit]
-    open(kernf, "wb").write(kernel)
+    kernel = bytearray(kernel)
+    for spec in args.patch:
+        va_s, val_s = spec.split("=", 1)
+        va, val = int(va_s, 0), int(val_s, 0)
+        off = va - args.base
+        if not 0 <= off <= len(kernel) - 8:
+            raise SystemExit(f"patch {spec}: VA outside the loaded image (offset {off:#x})")
+        kernel[off:off + 8] = val.to_bytes(8, "little")
+        print(f"patched {va:#x} (file off {off:#x}) = {val:#x}")
+    for spec in args.patch_bytes:
+        va_s, hex_s = spec.split("=", 1)
+        va = int(va_s, 0)
+        data = bytes.fromhex(hex_s)
+        off = va - args.base
+        if not 0 <= off <= len(kernel) - len(data):
+            raise SystemExit(f"patch-bytes {spec}: VA outside the loaded image (offset {off:#x})")
+        kernel[off:off + len(data)] = data
+        print(f"patched {len(data)} bytes at {va:#x} (file off {off:#x})")
+    if args.stub_vmmcall:
+        n = 0
+        i = kernel.find(b"\x0f\x01\xd9")
+        while i >= 0:
+            kernel[i:i + 3] = b"\x31\xc0\x90"
+            n += 1
+            i = kernel.find(b"\x0f\x01\xd9", i + 3)
+        print(f"stubbed {n} vmmcall sites")
+    open(kernf, "wb").write(bytes(kernel))
     print(f"stub {len(stub)} bytes, entry {entry32:#x}, kernel entry {kernel_entry:#x}")
     if args.run:
+        import socket
         import subprocess
+        import time
         log = os.path.join(args.out, "qemu.log")
-        cmd = [QEMU, "-machine", "pc", "-m", str(args.mem), "-cpu", "qemu64",
+        cmd = [QEMU, "-machine", "pc", "-m", str(args.mem), "-cpu", args.cpu,
                "-bios", bios,
                "-device", f"loader,file={gdtf},addr=0x1000",
                "-device", f"loader,file={stubf},addr={STUB_PHYS:#x}",
@@ -330,16 +406,33 @@ def main():
                "-display", "none", "-serial", "file:" + os.path.join(args.out, "serial.log"),
                "-debugcon", "file:" + os.path.join(args.out, "debug.log"),
                "-global", "isa-debugcon.iobase=0xe9",
-               "-d", "int,cpu_reset,guest_errors", "-D", log, "-no-reboot"]
+               "-d", "in_asm,int,cpu_reset,guest_errors" if args.trace else "int,cpu_reset,guest_errors",
+               "-D", log, "-no-reboot"]
+        if args.monitor_port:
+            cmd += ["-monitor", f"tcp:127.0.0.1:{args.monitor_port},server,nowait"]
         print("running:", " ".join(cmd))
+        proc = subprocess.Popen(cmd, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
         try:
-            r = subprocess.run(cmd, timeout=30, capture_output=True, text=True)
-            rc, err = r.returncode, (r.stderr or "")
-        except subprocess.TimeoutExpired as exc:
+            proc.wait(timeout=30)
+            rc = proc.returncode
+        except subprocess.TimeoutExpired:
             rc = "timeout"
-            err = (exc.stderr or b"").decode("utf-8", "replace") if isinstance(exc.stderr, bytes) else (exc.stderr or "")
+            if args.monitor_port:
+                # Send HMP 'quit' so QEMU exits normally and flushes its log.
+                try:
+                    s = socket.create_connection(("127.0.0.1", args.monitor_port), timeout=5)
+                    time.sleep(1.0)
+                    s.recv(65536)
+                    s.sendall(b"quit\n")
+                    s.close()
+                except OSError as exc:
+                    print("monitor quit failed:", exc)
+            try:
+                proc.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                proc.kill()
+                proc.wait()
         print("qemu exit:", rc)
-        print("debugcon:", err.strip()[-400:])
         for name in ("debug.log", "serial.log", "qemu.log"):
             p = os.path.join(args.out, name)
             try:
@@ -347,7 +440,8 @@ def main():
             except OSError:
                 continue
             print(f"--- {name} ({len(data)} bytes) ---")
-            print(data[-3000:].decode("utf-8", "replace"))
+            text = data[-3000:].decode("utf-8", "replace")
+            print(text.encode("ascii", "backslashreplace").decode("ascii"))
     return 0
 
 
