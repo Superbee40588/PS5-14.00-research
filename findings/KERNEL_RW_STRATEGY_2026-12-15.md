@@ -486,6 +486,34 @@ needs `so_rcv` non-empty, not a large queued volume.
 Next bisect: drain `so_rcv` with recv() before the conversion (no sorflush)
 to separate the queued mbufs from sorflush's side effects on the socket.
 
+## QEMU rehost attempt (2026-12-16)
+
+State: QEMU 11.1.0 installed at `C:\Users\benso\qemu` (user-scope; the
+Program Files leftover is a broken partial install that needs an elevated
+delete). Host is memory-tight (1.1 GB free of 8 GB), so the guest is capped
+at 256 MB and only the first 16 MB of the image is loaded; disk is also near
+full, which broke earlier installs.
+
+The 13.60 live dump (`C:\ps5-derive\kernel-13.60\kernel-13.60-live.bin`,
+103 MB) is a raw memory image: offset 0 is the kernel text start (it aligns
+1:1 with the corpus 13.60 text slice, shift 0), text ends at 0xcc0000, and
+there is no ELF header or entry metadata inside. This boot's KASLR base was
+recovered from the sysent handler pointers as **0xffffffff9e3f0000** (the
+corpus boot was 0xffffffff8a9c0000).
+
+`tools/qemu_march.py` builds and runs the loader: a 64 KiB BIOS-entry ROM
+(16-bit reset stub -> protected mode -> far jump), a 32-bit stub that builds
+page tables (identity 0..1 GiB + the kernel VA window mapped onto the image
+at 0x10000000), enters long mode and jumps to the recovered kernel base.
+`-kernel` multiboot handoff does not start in this QEMU build, so the stub is
+loaded through `-bios` plus `-device loader` flat binaries. Debug markers go
+to port 0xe9. The stub reaches its long-mode jump; the next step is verifying
+the first instructions at the kernel base (in_asm logging around
+0xffffffff9e3f0000) and deciding whether entering at offset 0 is even the
+right entry.
+
+Repeatable commands: `python tools/qemu_march.py --limit 0x1000000 --mem 256 --run`.
+
 ## Honest odds
 
 The SA-26:102 shape has demonstrated kernel memory corruption - the rarest
