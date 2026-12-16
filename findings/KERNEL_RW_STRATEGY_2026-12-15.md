@@ -451,6 +451,21 @@ unregistered listener cc would be a NULL deref at 0x38. But tcp_close
 that unregisters or frees the converted listener's cc before the reconnect.
 The NULL-deref path stays latent, not demonstrated.
 
+### wr vs rdwr split: so_rcv must be non-empty for the crash (2026-12-15 night)
+
+[M] `wr` runs (PC data left in `so_rcv` at conversion; second shutdown is
+SHUT_WR) crash the console ~1 s after a completed CONNECT2 in every valid run.
+`rdwr` runs (sorflush empties `so_rcv` before listen; second shutdown is
+SHUT_RDWR) have not crashed the console once (multiple cycles, connector
+CONNECTED, CONNECT2 ok, console up afterwards). In the rdwr runs the console
+RSTs the final ACK right after CONNECT2, so the "survive" is not yet cleanly
+attributed - the completion may have been rejected rather than survived.
+[M] `wr` with a 1-byte payload still crashes (pid 108: gate passed,
+SHUT_WR2=0, listen=0, CONNECT2 ok, ping down and stayed down): the crash
+needs `so_rcv` non-empty, not a large queued volume.
+Next bisect: drain `so_rcv` with recv() before the conversion (no sorflush)
+to separate the queued mbufs from sorflush's side effects on the socket.
+
 ## Honest odds
 
 The SA-26:102 shape has demonstrated kernel memory corruption - the rarest
