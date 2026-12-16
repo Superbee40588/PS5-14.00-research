@@ -442,6 +442,15 @@ swap is the same code every normal accept runs.
 Remaining limit: real cc objects and real concurrency cannot be synthesized;
 the mechanism of the same-port-reconnect triple fault is still unattributed.
 
+cc-lifetime read (14.22 ELF): the retain called during the swap
+(0xffffffff80ceb590) walks a global registered-cc list, bumps the refcount at
+cc+0x70 if found, and returns NULL otherwise. The caller stores the result
+into newtp+0x240 and then reads [rax+0x38] unconditionally - so an
+unregistered listener cc would be a NULL deref at 0x38. But tcp_close
+(0xffffffff80cecf10, the 2MSL path) never touches t_cc, and no path was found
+that unregisters or frees the converted listener's cc before the reconnect.
+The NULL-deref path stays latent, not demonstrated.
+
 ## Honest odds
 
 The SA-26:102 shape has demonstrated kernel memory corruption - the rarest
