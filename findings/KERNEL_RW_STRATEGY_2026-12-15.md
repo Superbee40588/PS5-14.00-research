@@ -442,6 +442,15 @@ swap is the same code every normal accept runs.
 Remaining limit: real cc objects and real concurrency cannot be synthesized;
 the mechanism of the same-port-reconnect triple fault is still unattributed.
 
+Entry-level `syncache_expand` (tools/emu_test_syncache_entry.py): runs from
+entry with a synthetic syncache entry planted in the hash table - lookup and
+unlink, the keyed-hash ACK validation (a passing ACK is derived by running
+the kernel's own hash helper), and the sonewconn call with a pru_attach stub
+that installs a tcpcb. It stops at inpcb_bind_ports / inpcb_resolve_bind_port,
+which dereference boot-initialized network-stack globals - the natural
+boundary of single-function emulation, and the point where a full boot
+(QEMU) is the right tool.
+
 cc-lifetime read (14.22 ELF): the retain called during the swap
 (0xffffffff80ceb590) walks a global registered-cc list, bumps the refcount at
 cc+0x70 if found, and returns NULL otherwise. The caller stores the result
