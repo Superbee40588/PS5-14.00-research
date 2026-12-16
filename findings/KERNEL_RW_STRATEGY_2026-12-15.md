@@ -769,3 +769,30 @@ current corruption primitive (SA-26:102) is deterministic but unaimed;
 the AIO entry-UAF race and IPMI H5 are the two candidate double-free
 sources (both open). If SA-26:102 can be made to corrupt a pktopts or
 socket field instead, this whole delivery stage is already written.
+
+## Session 2026-12-16 part 7 (AIO race on console + OID target verified)
+
+**AIO entry-UAF console results (no race win yet):**
+- P50d measured: socketpair fds are 5 (feed) / 8 (read); 662-delete on a
+  pending (blocked-read) entry returns EBUSY (0x80020010).
+- P50e same-thread timing sweep (feed -> N getpid delays -> delete):
+  every round EBUSY - one thread can never land in the completion window.
+- P50f two-thread race (barrier-synced children delete while the parent
+  feeds): after a JS bug fix, every executed run HANGS the page with no
+  dump - including with a single child. A getpid control arm was queued
+  but the bench then spent the evening in WebKit calibration drift
+  (INCONCLUSIVE_CAL_INDEX_DRIFT), so most loads never reached the pivot.
+  Route stays open but unproven; needs a clean bench and the control arm.
+
+**Sysctl OID aim target verified byte-level in the 14.22 ELF**
+(tools/elf_oid_find.py): the `maxcpus` OID struct is at
+0xffffffff82b0f8c0 (RVA 0x28ff8c0 - the drop's 0x290f8c0 is 0x10000 too
+high). Verified: oid_kind 0x80048002, oid_arg1 0xffffffff82b0f7f0,
+oid_handler 0xffffffff80478758 (sysctl_handle_int). Flip byte at
++0x17 (0xffffffff82b0f8d7), arg1 field at +0x18.
+
+Aim arithmetic caveat: an 8-byte write of a kernel heap pointer at
+oid_kind-4 would set kind=0xffffffff (writable) but leave arg1 pointing at
+maxcpus storage - NOT arbitrary R/W. Redirecting arg1 needs a second
+write. So the OID target pays off only with a repeatable write primitive,
+not a one-shot corruption.
