@@ -118,6 +118,20 @@ class Harness:
                     UC_HOOK_MEM_FETCH_UNMAPPED, self._on_bad_mem)
         uc.hook_add(UC_HOOK_CODE, self._on_code)
 
+    def trace(self, start, end, keep=6000):
+        """Record executed PCs in [start, end) (kernel vaddrs) for later reading."""
+        self._trace = []
+
+        def cb(uc, address, size, user):
+            self._trace.append(address - DELTA)
+            if len(self._trace) > keep:
+                del self._trace[:keep // 2]
+        self.uc.hook_add(UC_HOOK_CODE, cb, begin=kaddr(start), end=kaddr(end))
+
+    def trace_tail(self, n=40):
+        tr = getattr(self, "_trace", [])
+        return [self.resolve(a) for a in tr[-n:]]
+
     def rebase_data_pointers(self):
         """Add DELTA to kernel pointers stored in data segments.
 
@@ -190,7 +204,7 @@ class Harness:
             ret = struct.unpack("<Q", uc.mem_read(uc.reg_read(UC_X86_REG_RSP), 8))[0]
             uc.reg_write(UC_X86_REG_RSP, uc.reg_read(UC_X86_REG_RSP) + 8)
             value = self.stubs[address]
-            uc.reg_write(UC_X86_REG_RAX, value() if callable(value) else value)
+            uc.reg_write(UC_X86_REG_RAX, value(uc) if callable(value) else value)
             uc.reg_write(UC_X86_REG_RIP, ret)
 
     def call(self, func, regs, stack=None):

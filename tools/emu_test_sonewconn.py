@@ -23,7 +23,7 @@ h.stub(0xffffffff808aeae0, 0)  # sched_thread_pin_dec (guess, adjacent)
 # allocator: uma_zalloc_arg / uma_zfree_arg - real zone state needs a boot,
 # so hand out distinct zeroed pages instead
 _pages = iter(range(0x10100000, 0x10800000, 0x1000))
-h.stub(0xffffffff806446e0, lambda: next(_pages))
+h.stub(0xffffffff806446e0, lambda uc: next(_pages))
 h.stub(0xffffffff80644f20, 0)
 h.stub(0xffffffff806d0c80, 0)  # mtx_init of the sockbuf locks
 h.stub(0xffffffff80d9c890, 0)  # osd_method_invoke_all (rwlock on boot-time globals)
