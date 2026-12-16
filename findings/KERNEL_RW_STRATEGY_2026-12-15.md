@@ -451,6 +451,17 @@ unregistered listener cc would be a NULL deref at 0x38. But tcp_close
 that unregisters or frees the converted listener's cc before the reconnect.
 The NULL-deref path stays latent, not demonstrated.
 
+### Drain bisect: queued receive data is NOT the factor (2026-12-15 night)
+
+[M] P145 (wr + recv() drain before the conversion): valid run, pid 82 -
+drain returned 1 (the 1-byte payload, so `so_rcv` was empty at conversion),
+gate passed (SHUT_WR=0, SHUT_WR2=0, listen=0), the same-tuple reconnect
+completed, and the console still crashed (ping down and stayed down).
+So the queued mbufs are not what kills the kernel, and the earlier `rdwr`
+non-crashes are explained instead by the console RSTing the final ACK in
+those runs (the completion never actually happened there). The crash needs
+a *completed* reconnect on the converted listener.
+
 ### wr vs rdwr split: so_rcv must be non-empty for the crash (2026-12-15 night)
 
 [M] `wr` runs (PC data left in `so_rcv` at conversion; second shutdown is
