@@ -26,5 +26,5 @@
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
 [LOG] beacon WINNER idx=40|table=0x0000001001a13350|wrapper=0x0000001001acf6d0|tableOff=0x0000000000003350|stringIdx=1516|dashIdx=1517
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1

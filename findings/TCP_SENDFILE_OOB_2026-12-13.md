@@ -12,12 +12,12 @@ Re-read from the archived logs, not re-run:
   listen -> 0.
 - `tcp_loopback` spec `{calls:7}` (P75, probe-20261213-203821): socket -> 5,
   fcntl -> -1, bind -> 0, listen -> 0, socket -> 8, fcntl -> -1,
-  **connect(8, 127.0.0.1:0x8421) -> -1** even though fd 5 is listening on that
+  **connect(8, <redacted-ip>:0x8421) -> -1** even though fd 5 is listening on that
   address.
 
 ## New probe P87_tcp_loop_reach
 
-`tcp_loop_reach` in `tools/probes.js`: socket, fcntl, bind 127.0.0.1:0x8425,
+`tcp_loop_reach` in `tools/probes.js`: socket, fcntl, bind <redacted-ip>:0x8425,
 listen, socket, connect, accept. Two runs, both `hang(console_up)` at
 `PC_PRE pass=2` with no probe beacons:
 

@@ -1,4 +1,4 @@
-﻿>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+﻿>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon SETTER_RETURN pass=2|returned=1
 [LOG] beacon PIVOT_POST pivot=0x00000007efca2678|result=0x0000015900000000|delta=0
 [LOG] beacon POC ret=0x0000000000000005

@@ -172,9 +172,9 @@ actions:
 
     printf 'ps5\n' > /etc/hostname
     if grep -q '^127\.0\.1\.1' /etc/hosts; then
-      sed -i 's/^127\.0\.1\.1.*/127.0.1.1 ps5/' /etc/hosts
+      sed -i 's/^127\.0\.1\.1.*/<redacted-ip> ps5/' /etc/hosts
     else
-      printf '127.0.1.1 ps5\n' >> /etc/hosts
+      printf '<redacted-ip> ps5\n' >> /etc/hosts
     fi
 
     # LightDM autologin into XFCE

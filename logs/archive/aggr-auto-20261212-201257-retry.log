@@ -6,7 +6,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797124574154 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797124574154 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797124574154 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed

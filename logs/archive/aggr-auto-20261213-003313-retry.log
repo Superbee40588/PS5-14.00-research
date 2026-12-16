@@ -4,7 +4,7 @@
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100fd8
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a27890|dashBase=0x0000001001a277a0
 [LOG] beacon RESOLVE faces=2
@@ -20,4 +20,4 @@
 [LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1514|want=1515
 [LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a280d0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

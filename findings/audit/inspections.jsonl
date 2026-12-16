@@ -1,0 +1,14 @@
+{"file": "ioctl__gc.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "refcount take/drop under mutex, no imbalance seen"}
+{"file": "conn_wait_f760.c", "group": "kernel-decomp", "scope": "full function", "grade": "[M] disassembly", "date": "2026-12-13", "note": "sleeps with flags 0x3000; conn_wait only reached after conn_find_server"}
+{"file": "ipmicmd_8059de50.c", "group": "kernel-decomp", "scope": "partial: connect path around conn_wait call sites", "grade": "[I]", "date": "2026-12-13", "note": "call site requires a found server"}
+{"file": "mdbg_ec9fe0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "plain copyin wrapper"}
+{"file": "mdbg_eccd70.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "marks process, kern_psignal(0x11), zeroes through proc+0x460"}
+{"file": "mdbg_eccfe0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "mutex at (proc+8)+0x148 around mdbg_eccd70"}
+{"file": "fmem_count_helper_ce47a0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "container byte indexes a 0xb0 stack array; byte not settable out of range"}
+{"file": "app_c082f0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "+1 at td+0x578+0x148 under global sx"}
+{"file": "app_c08340.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "-1 at td+0x578+0x148"}
+{"file": "app_c083d0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "u32 read at td+0x578+0x128 into caller stack var"}
+{"file": "named_add_ba4310.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "0x28 entry, name pointer stored not copied"}
+{"file": "named_del_ba44b0.c", "group": "kernel-decomp", "scope": "full function", "grade": "[I]", "date": "2026-12-13", "note": "checked unlink with Bad-link panics, then free(entry)"}
+{"file": "sys_601_deep.c", "group": "kernel_handlers", "scope": "partial: grep around +0x578/+0x528 writes", "grade": "[I]", "date": "2026-12-13", "note": "cmd 0x12 writes two user qwords; teardown kfree path not callable in-chain"}
+{"file": "sys_646.c", "group": "kernel_handlers", "scope": "partial: DMAP region and neighboring-routine attribution", "grade": "[I]", "date": "2026-12-13", "note": "DMAP code belongs to sub_abe260, not handler 646; 646 is credential-gated copyout"}

@@ -16,4 +16,4 @@
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
 [LOG] beacon RESOLVE faces=2
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

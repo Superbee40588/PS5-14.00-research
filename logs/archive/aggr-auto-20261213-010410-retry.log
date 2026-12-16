@@ -29,6 +29,6 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a200d0
 [LOG] beacon WINNER idx=40|table=0x0000001001a1f440|wrapper=0x0000001001ad7500|tableOff=0x0000000000003440|stringIdx=1516|dashIdx=1517
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

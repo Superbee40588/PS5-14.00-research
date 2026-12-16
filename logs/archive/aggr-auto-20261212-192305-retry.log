@@ -3,7 +3,7 @@
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797121582159 200
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797121582159 200
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797121582159 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797121582159 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797121582159 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797121582159 200

@@ -1,9 +1,9 @@
-﻿>> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+﻿>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797125809844 200
@@ -17,9 +17,9 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797125809937 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797125809937 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797125809937 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100182
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a13750|dashBase=0x0000001001a13660
@@ -34,6 +34,6 @@
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a140d0|opBefore=0|opAfter=1|disarmed=1
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon LOG [+] trigger armed
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1

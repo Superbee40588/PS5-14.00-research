@@ -1,12 +1,12 @@
-﻿>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS cfss.crs.playstation.net. from 192.0.2.10
+﻿>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797141973718 200
 [LOG] GET /document/en/ps5/src/core.js?v=1797141973781 200
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797141973781 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797141973781 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797141973781 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797141973781 200
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797141973781 200
@@ -31,5 +31,5 @@
 [LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
 [LOG] beacon CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516

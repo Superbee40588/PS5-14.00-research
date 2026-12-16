@@ -1,6 +1,6 @@
 # PS5 update PUP inspection - 2026-12-14
 
-File: `C:\Users\user\Downloads\PS5SYS_CRC[44830366]_PS5UPDATE.PUP`
+File: `C:\Users\benso\Downloads\PS5SYS_CRC[44830366]_PS5UPDATE.PUP`
 SHA-256 `1eb4b18451e0f064fc23b5bd4c95cae7f6489f9ad1148b5dfb0d66452a108ebc`
 (verified locally, matches the supplied hash), 1,260,600,832 bytes.
 

@@ -82,7 +82,7 @@ qemu-system-x86_64 \
 
 echo "=== QEMU: wait for SSH on localhost:$SSH_PORT ==="
 for _ in $(seq 1 180); do
-    if ssh $SSH_OPTS "$VM_USER@127.0.0.1" true >/dev/null 2>&1; then
+    if ssh $SSH_OPTS "$VM_USER@<redacted-ip>" true >/dev/null 2>&1; then
         touch "$READY"
         break
     fi
@@ -98,11 +98,11 @@ REMOTE_DEST="ps5-root"
 REMOTE_TAR="ps5-root.tar"
 
 echo "=== QEMU: copy FreeBSD source into VM ==="
-ssh $SSH_OPTS "$VM_USER@127.0.0.1" "rm -rf '$REMOTE_SRC' '$REMOTE_DEST' '$REMOTE_TAR' && mkdir -p '$REMOTE_SRC'"
-tar -C "$SRC" --exclude .git -cf - . | ssh $SSH_OPTS "$VM_USER@127.0.0.1" "tar -C '$REMOTE_SRC' -xf -"
+ssh $SSH_OPTS "$VM_USER@<redacted-ip>" "rm -rf '$REMOTE_SRC' '$REMOTE_DEST' '$REMOTE_TAR' && mkdir -p '$REMOTE_SRC'"
+tar -C "$SRC" --exclude .git -cf - . | ssh $SSH_OPTS "$VM_USER@<redacted-ip>" "tar -C '$REMOTE_SRC' -xf -"
 
 echo "=== QEMU: buildworld/buildkernel/installworld/installkernel ==="
-ssh $SSH_OPTS "$VM_USER@127.0.0.1" \
+ssh $SSH_OPTS "$VM_USER@<redacted-ip>" \
     "set -eu; \
      cd '$REMOTE_SRC'; \
      sudo make -j'$JOBS' TARGET='$TARGET' TARGET_ARCH='$TARGET_ARCH' buildworld; \
@@ -118,7 +118,7 @@ ssh $SSH_OPTS "$VM_USER@127.0.0.1" \
 echo "=== QEMU: copy FreeBSD DESTDIR back ==="
 rm -rf "$DESTDIR"
 mkdir -p "$DESTDIR"
-scp $SCP_OPTS "$VM_USER@127.0.0.1:$REMOTE_SRC/$REMOTE_TAR" "$WORKDIR/$REMOTE_TAR"
+scp $SCP_OPTS "$VM_USER@<redacted-ip>:$REMOTE_SRC/$REMOTE_TAR" "$WORKDIR/$REMOTE_TAR"
 tar -C "$DESTDIR" -xf "$WORKDIR/$REMOTE_TAR"
 
 echo "=== QEMU: FreeBSD root installed at $DESTDIR ==="

@@ -16,9 +16,9 @@
 [LOG] beacon READER_BYTES len=32
 [LOG] beacon READER_FIELDS ap=0x0000000831df5b28|backing=0x000000100027a640|promise=0x00000010009d5a40
 [LOG] beacon PC_PRE pass=0|mode=capture|target=0x00000008316601fb|stage=0x00000010003a9000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon POC_DUMP n=1
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a140d0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>

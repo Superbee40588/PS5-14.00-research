@@ -16,6 +16,6 @@
 [LOG] beacon SPLIT_TARGET branch=string|calIndex=1512|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c370|packedSource=0x0000001001a1c410|allocBase=0x0000001001a1b9d0|graphBase=0x0000001001a1b9d0|postChecks=72
 [LOG] beacon READER_IN face=0x000000100015c020|backing=0x0000001000382640
 [LOG] beacon ROUNDTRIP_GATE ap=0x00000008200cdab0|slot2=0x000000081d768b60|capture=0x000000081fa401fb|pivot=0x000000081fa4021e|exact=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon PC_PRE pass=0|mode=capture|target=0x000000081fa401fb|stage=0x00000010002a9000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

@@ -37,7 +37,7 @@ stripped 纯 RE。核心发现:
 
 1. **它根本不是监听者**: 动态导入表只有 `recv`（无 socket/bind/listen/accept）。
    监听发生在 exploit 侧——WebKit 进程内用 ROP 原始 syscall 建 socket 绑
-   127.0.0.1:9021（与 remote-loader 的 autoload.js/elfldr-check.js 纯 syscall
+   <redacted-ip>:9021（与 remote-loader 的 autoload.js/elfldr-check.js 纯 syscall
    写法互证）。elfldr 只负责"accept 之后"的接收半场。
    "仅本机连接"的安全性由 exploit 侧绑定 loopback 实现。
 2. **接收协议**: 定长 64 字节头 (recv flags=MSG_DONTWAIT) + 变长体分帧，

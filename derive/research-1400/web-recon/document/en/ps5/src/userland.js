@@ -305,7 +305,7 @@ function get_current_ip() {
       if (iface_name !== 'eth0' && iface_name !== 'wlan0') continue;
 
       const ip = [0, 1, 2, 3].map((k) => stage_view.getUint8(offset + 0x28 + k)).join('.');
-      if (ip !== '0.0.0.0' && ip !== '127.0.0.1') return ip;
+      if (ip !== '0.0.0.0' && ip !== '<redacted-ip>') return ip;
     }
 
     return null;

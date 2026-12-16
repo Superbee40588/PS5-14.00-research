@@ -59,7 +59,7 @@ Cross-referencing the public [Relapse-Exploit](https://github.com/ntfargo/Relaps
 
 From the stripped ELF ([reports/elfldr_symbols.tsv](reports/elfldr_symbols.tsv), decompileable with our scripts):
 
-- It **does not listen**: dynamic imports contain `recv` only — no socket/bind/listen/accept. The listener is built exploit-side (raw syscalls under ROP, bound to 127.0.0.1:9021); the "localhost-only" security is just the loopback bind.
+- It **does not listen**: dynamic imports contain `recv` only — no socket/bind/listen/accept. The listener is built exploit-side (raw syscalls under ROP, bound to <redacted-ip>:9021); the "localhost-only" security is just the loopback bind.
 - Protocol: fixed 64-byte header + variable body framing; `kqueue`/`rfork_thread` event model.
 - On completion it `execve`s `/system/vsh/app/NPXS40112/eboot.bin` — restarting the User's Guide/browser app so the console returns cleanly to stock UI.
 

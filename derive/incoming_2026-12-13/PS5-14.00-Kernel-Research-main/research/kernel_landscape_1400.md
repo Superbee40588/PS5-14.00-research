@@ -204,7 +204,7 @@ and the code it patches is decades old. Sony's 14.00 merge horizon (mid-2026,
 
 **Trigger shape (research level).**
 - `s1 = socket(AF_INET=2, SOCK_STREAM=1, 0)` (97), `bind` (104) to
-  `127.0.0.1:<port>`, `listen` (106).
+  `<redacted-ip>:<port>`, `listen` (106).
 - `s2 = socket(...)`, `connect` (98), `accept` (30).
 - Sender: `sendfile(393, file_fd, s2, 0, N, NULL, &sbytes, 0)` with a
   **partial-page** N (e.g. 1000), then `send(s2, "A", 1, MSG_OOB=0x1)`, then
@@ -262,7 +262,7 @@ references. At a few hundred fds per call, 2^32 increments is millions of
 calls — heavy but in the same order as P2JB's 50-minute `cr_ref` overflow, and
 it can be parallelised.
 
-**Cheap positive without a wrap.** Bind a TCP socket to `127.0.0.1:P`, leak a
+**Cheap positive without a wrap.** Bind a TCP socket to `<redacted-ip>:P`, leak a
 reference to it via a failing `sendmsg`, then close every user-space fd for it
 and try to `bind` `P` again. If the leak happened, the socket is still alive
 and the bind returns `EADDRINUSE`; if it was freed, the bind succeeds. Repeat
@@ -449,7 +449,7 @@ return value and, where possible, the errno through the full libkernel wrapper
 
 - `socketpair(1,1,0)` = 135 (confirmed working).
 - Send a pipe fd with `sendmsg(28)` + `SCM_RIGHTS`; receive it with `recvmsg(27)`.
-- Then the leak test: bind a TCP socket to `127.0.0.1:P`, send a deliberately
+- Then the leak test: bind a TCP socket to `<redacted-ip>:P`, send a deliberately
   failing `SCM_RIGHTS` message, `close` all fds, retry `bind(P)`.
 - **Positive signal:** `EADDRINUSE` after close ⇒ the `struct file` survived ⇒
   a reference leaked. A clean `bind` ⇒ either patched or the message failed

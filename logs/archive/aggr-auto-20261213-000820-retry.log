@@ -3,7 +3,7 @@
 [LOG] GET /document/en/ps5/src/main.js?v=1797138698006 200
 [LOG] GET /document/en/ps5/src/core.js?v=1797138698089 200
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797138698089 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797138698089 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797138698089 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797138698089 200
@@ -30,4 +30,4 @@
 [LOG] beacon CAL_TARGET page0=0x0000001001a20000|slot=0|table=0x0000001001a200d0
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
 [LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

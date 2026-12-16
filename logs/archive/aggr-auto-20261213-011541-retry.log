@@ -25,8 +25,8 @@
 [LOG] beacon CAL_TARGET page0=0x00000010016b0000|slot=0|table=0x00000010016b00d0
 [LOG] beacon CAL_ADD_EXIT tableNow=0x00000010016b00d0|opBefore=0|opAfter=1|disarmed=1
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1502|want=1544
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon STRING_SCAN hits=1|idx=1502|off=28|val=0x0000001001329f90
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

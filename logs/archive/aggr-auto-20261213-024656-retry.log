@@ -1,5 +1,5 @@
 ﻿[LOG] GET /document/en/ps5/src/native/rop.js?v=1797148211310 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10[LOG] GET /document/en/ps5/src/native/call.js?v=1797148211310 200
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>[LOG] GET /document/en/ps5/src/native/call.js?v=1797148211310 200
 
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797148211310 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797148211310 200
@@ -21,4 +21,4 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a200d0
 [LOG] beacon STRING_SCAN hits=1|idx=1517|off=28|val=0x0000001001bf0750
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

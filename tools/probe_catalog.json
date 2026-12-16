@@ -5743,7 +5743,7 @@
    "timeout": 30,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Reachability for FreeBSD-SA-26:102 (listen/shutdown TCP race, fixed 2026-12-02, AFTER our Sep-9-2026 kernel): socket(5), bind 127.0.0.1:0x8421, listen, socket(6), connect, accept, shutdown(6), listen(6). All returns dumped. connect=0 => loopback TCP works and the race shape is buildable."
+   "note": "Reachability for FreeBSD-SA-26:102 (listen/shutdown TCP race, fixed 2026-12-02, AFTER our Sep-9-2026 kernel): socket(5), bind <redacted-ip>:0x8421, listen, socket(6), connect, accept, shutdown(6), listen(6). All returns dumped. connect=0 => loopback TCP works and the race shape is buildable."
   },
   {
    "name": "P73_tcp_setup",
@@ -5756,7 +5756,7 @@
    "spec": {
     "stage": "setup"
    },
-   "note": "TCP loopback setup only: socket(5), fcntl NONBLOCK, bind 127.0.0.1:0x8421, listen(5), socket(6), fcntl, connect(6). All returns dumped. If this returns and the full variant wedges, the hang is in shutdown/listen - the SA-26:102 shape."
+   "note": "TCP loopback setup only: socket(5), fcntl NONBLOCK, bind <redacted-ip>:0x8421, listen(5), socket(6), fcntl, connect(6). All returns dumped. If this returns and the full variant wedges, the hang is in shutdown/listen - the SA-26:102 shape."
   },
   {
    "name": "P74_tcp_listen_only",
@@ -5769,7 +5769,7 @@
    "spec": {
     "calls": 4
    },
-   "note": "TCP bisect: only socket(5), fcntl NONBLOCK, bind 127.0.0.1:0x8421, listen(5). Returns are dumped. A hang here means bind/listen (or fd assumptions) are the blocker, not connect."
+   "note": "TCP bisect: only socket(5), fcntl NONBLOCK, bind <redacted-ip>:0x8421, listen(5). Returns are dumped. A hang here means bind/listen (or fd assumptions) are the blocker, not connect."
   },
   {
    "name": "P75_tcp_connect",
@@ -5782,7 +5782,7 @@
    "spec": {
     "calls": 7
    },
-   "note": "TCP bisect through connect: socket(5), fcntl, bind, listen, socket(6), fcntl, connect(6) to our own 127.0.0.1 listener. P74 proved the first four return (socket=5, bind=0, listen=0). A hang here pins it on the second socket/fcntl/connect; a return gives the connect result."
+   "note": "TCP bisect through connect: socket(5), fcntl, bind, listen, socket(6), fcntl, connect(6) to our own <redacted-ip> listener. P74 proved the first four return (socket=5, bind=0, listen=0). A hang here pins it on the second socket/fcntl/connect; a return gives the connect result."
   },
   {
    "name": "P76_tcp_shutdown_only",
@@ -5885,7 +5885,7 @@
    "spec": {
     "mode": "leak"
    },
-   "note": "CVE-2019-5607 positive test: TCP socket fd5 bound to 127.0.0.1:0x8431; socketpair; sendmsg with valid SCM_RIGHTS(fd5) plus a malformed second cmsg; close(5); socket(); bind same addr. Second bind -1 (EADDRINUSE) = reference leaked => the UAF primitive is real. 0 = not leaked."
+   "note": "CVE-2019-5607 positive test: TCP socket fd5 bound to <redacted-ip>:0x8431; socketpair; sendmsg with valid SCM_RIGHTS(fd5) plus a malformed second cmsg; close(5); socket(); bind same addr. Second bind -1 (EADDRINUSE) = reference leaked => the UAF primitive is real. 0 = not leaked."
   },
   {
    "name": "P85_scm_leak_ordered",
@@ -5898,7 +5898,7 @@
    "spec": {
     "mode": "leak"
    },
-   "note": "Corrected CVE-2019-5607 leak test with measured fd order: socketpair first -> 5,8; TCP socket -> 9; bind(9,127.0.0.1:0x8431); sendmsg(5, SCM_RIGHTS[9] + malformed cmsg); close(9); socket -> 9; bind(9) again. -1 (EADDRINUSE) = leaked reference => UAF primitive real. 0 = not leaked."
+   "note": "Corrected CVE-2019-5607 leak test with measured fd order: socketpair first -> 5,8; TCP socket -> 9; bind(9,<redacted-ip>:0x8431); sendmsg(5, SCM_RIGHTS[9] + malformed cmsg); close(9); socket -> 9; bind(9) again. -1 (EADDRINUSE) = leaked reference => UAF primitive real. 0 = not leaked."
   },
   {
    "name": "P86_scm_leak_validbad",
@@ -6069,7 +6069,7 @@
    "timeout": 25,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Loopback TCP reachability gate for CVE-2026-127748 (sendfile + MSG_OOB page-cache write). Non-blocking listener: socket->5, fcntl(O_NONBLOCK), bind 127.0.0.1:0x8425, listen, socket->6, connect(6), accept(5) non-blocking. i=5 connect 0 and i=6 accept>=0 means the console can build a local connected TCP pair needed by the sf_buf/OOB shape. connect -1 => sandbox blocks it and the sendfile/OOB lane dies here. No hang possible (accept cannot block)."
+   "note": "Loopback TCP reachability gate for CVE-2026-127748 (sendfile + MSG_OOB page-cache write). Non-blocking listener: socket->5, fcntl(O_NONBLOCK), bind <redacted-ip>:0x8425, listen, socket->6, connect(6), accept(5) non-blocking. i=5 connect 0 and i=6 accept>=0 means the console can build a local connected TCP pair needed by the sf_buf/OOB shape. connect -1 => sandbox blocks it and the sendfile/OOB lane dies here. No hang possible (accept cannot block)."
   },
   {
    "name": "P88_fs_survey",
@@ -6147,7 +6147,7 @@
     "settle": 2,
     "tail": 70
    },
-   "note": "Deterministic SA-26:102 gate, no PC connector needed (loopback self-connect). socket(5), bind 127.0.0.1:0x8421, listen(5,1), socket(6), nonblocking connect(6) -> EINPROGRESS, settle 2s (handshake ESTABLISHED), shutdown(6,SHUT_WR) (FIN_WAIT_1), settle 2s (peer ACK -> FIN_WAIT_2), shutdown(6,SHUT_RDWR) (tcp_usrclosed >= FIN_WAIT_2 -> soisdisconnected, SS_ISDISCONNECTED, TT_2MSL armed), listen(6,1) = the gate, then nanosleep 70s keeps the process alive through the timer. Expect listen=0 on a vulnerable kernel; a console drop ~60s after the second shutdown = TT_2MSL fired on a live process (corruption signal). No drop is NOT a negative: the timeout is tcp_finwait2_timeout only with fast recycle, else TP_MAXIDLE (~10 min)."
+   "note": "Deterministic SA-26:102 gate, no PC connector needed (loopback self-connect). socket(5), bind <redacted-ip>:0x8421, listen(5,1), socket(6), nonblocking connect(6) -> EINPROGRESS, settle 2s (handshake ESTABLISHED), shutdown(6,SHUT_WR) (FIN_WAIT_1), settle 2s (peer ACK -> FIN_WAIT_2), shutdown(6,SHUT_RDWR) (tcp_usrclosed >= FIN_WAIT_2 -> soisdisconnected, SS_ISDISCONNECTED, TT_2MSL armed), listen(6,1) = the gate, then nanosleep 70s keeps the process alive through the timer. Expect listen=0 on a vulnerable kernel; a console drop ~60s after the second shutdown = TT_2MSL fired on a live process (corruption signal). No drop is NOT a negative: the timeout is tcp_finwait2_timeout only with fast recycle, else TP_MAXIDLE (~10 min)."
   },
   {
    "name": "P94_tcp_settle_single",
@@ -6244,7 +6244,7 @@
     "stage": "finwait2",
     "settle": 0
    },
-   "note": "Zero-sleep FIN_WAIT_2 gate. On loopback the peer ACK may be processed synchronously inside shutdown(6,SHUT_WR), so after shutdown(6,SHUT_RDWR) the socket can already be in FIN_WAIT_2 -> soisdisconnected -> listen(6) passes the pre-fix check. Chain: socket(5), bind 127.0.0.1, listen(5,1), socket(6), connect(6), shutdown(6,SHUT_WR), shutdown(6,SHUT_RDWR), listen(6). If listen returns 0, gate proven with no blocking calls. If listen returns -1, the ACK did not complete synchronously and the settle arm (P93) is the right one."
+   "note": "Zero-sleep FIN_WAIT_2 gate. On loopback the peer ACK may be processed synchronously inside shutdown(6,SHUT_WR), so after shutdown(6,SHUT_RDWR) the socket can already be in FIN_WAIT_2 -> soisdisconnected -> listen(6) passes the pre-fix check. Chain: socket(5), bind <redacted-ip>, listen(5,1), socket(6), connect(6), shutdown(6,SHUT_WR), shutdown(6,SHUT_RDWR), listen(6). If listen returns 0, gate proven with no blocking calls. If listen returns -1, the ACK did not complete synchronously and the settle arm (P93) is the right one."
   },
   {
    "name": "P101_finwait2a",
@@ -6259,7 +6259,7 @@
     "settle": 1,
     "stop": 1
    },
-   "note": "Bisect arm A: socket(5), bind 127.0.0.1, listen(5,1), socket(6), connect(6), nanosleep 1, shutdown(6,SHUT_WR). Stops before SHUT_RDWR/listen. Dumps => the short FIN_WAIT_1 tail is safe and the hang begins later."
+   "note": "Bisect arm A: socket(5), bind <redacted-ip>, listen(5,1), socket(6), connect(6), nanosleep 1, shutdown(6,SHUT_WR). Stops before SHUT_RDWR/listen. Dumps => the short FIN_WAIT_1 tail is safe and the hang begins later."
   },
   {
    "name": "P102_finwait2b",
@@ -6933,6 +6933,162 @@
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
    "note": "Control: no extra calls. If this cannot pivot, the bench/calibration is the problem, not the probe."
+  },
+  {
+   "name": "P138_finwait2_rst2_accept",
+   "rank": 207,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33909,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 0.3,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 12,
+    "rcvbuf_pre": 4096,
+    "after": "accept",
+    "nonblock": true
+   },
+   "note": "Second-connection RST arm. Convert the socket (FIN_WAIT_2 -> 2nd SHUT_WR -> listen) with RCVBUF=4096 (the one survivable setting), let the PC reconnect from the same 4-tuple at ~8s, then RST that queued connection at ~11s while child C is parked; C accepts at 12s. If the abortive teardown leaves the accept-queue entry half-destroyed, accept1 walks freed memory: a returned fd, a bogus error, or a kernel panic is the signal. Telemetry: 0x101 SHUT_WR, 0x103 SHUT_WR2, 0x105 listen, 0x107 alive, 0x108 accept. Connector: python tools\\\\tcp_connector.py <console-ip> 33909 8192 1800 1800 0 5 8 40000 3"
+  },
+  {
+   "name": "P139_finwait2_bigbacklog_nolever",
+   "rank": 208,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33911,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 10,
+    "after": "accept",
+    "nonblock": true,
+    "backlog": 4096
+   },
+   "note": "Insert-path arm without the rcvbuf lever: the P134 run showed SO_RCVBUF=4096 planted pre-conversion makes the second SHUT_WR and listen fail (-1), so the queue insert was never tested. With the default buffer and a 2s settle the gate should pass, and listen(8, 4096) gives a large qlimit so sonewconn completes the insert; child C accepts at 10s. Connector: python tools\\\\tcp_connector.py <console-ip> 33911 8192 1800 1800 0 5 8 40018"
+  },
+  {
+   "name": "P140_finwait2_accept_after_connect2",
+   "rank": 209,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33913,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 9,
+    "nonblock": true,
+    "backlog": 4096
+   },
+   "note": "Dequeue arm. Gate passes, PC reconnects from the same 4-tuple at +8s (queued connection), child C accepts at +9s (1s later) and reports over UDP: a returned fd is the first real accept primitive from a converted listener; a silent child means the crash beat it. Connector: python tools\\\\tcp_connector.py <console-ip> 33913 8192 1800 1800 0 5 8 40020"
+  },
+  {
+   "name": "P141_finwait2_backlog1_abort",
+   "rank": 210,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33915,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 9,
+    "nonblock": true,
+    "backlog": 1
+   },
+   "note": "Abort-path arm: backlog=1 forces sonewconn over qlimit on the reconnect, so it should RST the connection instead of TAILQ_INSERT. Survive = the insert is the fatal step; crash = the fault is earlier (handshake/syncache on the converted tp). Connector: python tools\\\\tcp_connector.py <console-ip> 33915 8192 1800 1800 0 0 8"
+  },
+  {
+   "name": "P142_finwait2_backlog1_noaccept",
+   "rank": 211,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33915,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 300,
+    "nonblock": true,
+    "backlog": 1
+   },
+   "note": "No-accept control for P141: identical spec except child C sleeps 300s, so nothing calls accept() around CONNECT2. P141 runs were confounded - the accept at +9s lands between CONNECT2 (+8s) and the crash (~+9.3s), and sonewconn checks qlen > 1.5*qlimit (0xffffffff807107b6), so backlog=1 with an empty queue still takes the TAILQ_INSERT path. Crash here = SYN-completion fault without accept; survive = the accept on the queued franken-connection is the killer. Connector: python tools\\\\tcp_connector.py <console-ip> 33915 8192 1800 1800 0 0 8"
+  },
+  {
+   "name": "P143_finwait2_backlog0_abort",
+   "rank": 212,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33915,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 300,
+    "nonblock": true,
+    "backlog": 0
+   },
+   "note": "Forced-abort arm: listen(backlog=0) sets so_qlimit=0 (solisten_proto 0xffffffff80711270 stores min(backlog, somaxconn) at so+0x70), so with ONE completed connection queued on the converted listener the same-tuple reconnect hits sonewconn abort (qlen 1 > 1.5*0, check at 0xffffffff807107b6) instead of TAILQ_INSERT. Survive = the insert is the fatal step; crash = the fault is in the handshake/inheritance or the abort path. accept_at=300 keeps child C out of the window. Connector A: tcp_connector 33915 ... 8 ; filler: tcp_fill.py <redacted-ip> 33915"
+  },
+  {
+   "name": "P144_finwait2_rdwr_noaccept",
+   "rank": 213,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33915,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "rdwr",
+    "race2": true,
+    "accept_at": 300,
+    "nonblock": true,
+    "backlog": 1
+   },
+   "note": "Single variable vs P142: SHUT_RDWR flushes so_rcv (sorflush) instead of a second SHUT_WR, so the PC mbufs are gone at conversion. Survive = the crash needs the queued receive data; crash = the mbufs are irrelevant and the fault uses other franken-state. accept_at=300 keeps child C out. Connector: tcp_connector 33915 ... 8"
   }
  ]
 }

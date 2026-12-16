@@ -1,4 +1,4 @@
-﻿>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+﻿>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797135130827 200
@@ -20,4 +20,4 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

@@ -20,7 +20,7 @@
 // hook can sit at the freed hook's address.
 const P102_IFINDEX = 1;
 const P102_GROUP = 0x010000e0; // 224.0.0.1, network order
-const P102_SRC = 0x0100007f; // 127.0.0.1, network order
+const P102_SRC = 0x0100007f; // <redacted-ip>, network order
 const P102_OPTLEN = 0x98;
 
 function poc_run() {

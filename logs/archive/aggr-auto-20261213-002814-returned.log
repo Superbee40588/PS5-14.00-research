@@ -14,7 +14,7 @@
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001003d0
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f9d0|dashBase=0x0000001001a1f8e0
 [LOG] beacon RESOLVE faces=2
@@ -50,7 +50,7 @@
 [LOG] beacon POC_DUMP n=1
 [LOG] beacon STAGE_LOCATED table=0x0000001001bfaea0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a69980|backing=0x00000010002a9000|signature=1
 [LOG] beacon READER_BYTES len=32
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000081b78821e|stage=0x00000010002a9000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

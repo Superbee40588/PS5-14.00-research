@@ -69,7 +69,7 @@ fd). Corrected P85 run 2026-12-13 23:12 (log
 |---|---|
 | socketpair | 0, sv = [5, 8] |
 | socket | 9 |
-| bind(9, 127.0.0.1:0x8431) | 0 |
+| bind(9, <redacted-ip>:0x8431) | 0 |
 | sendmsg(5, RIGHTS[9] + malformed cmsg) | **-1** |
 | close(9) | 0 |
 | socket | 9 |

@@ -18,7 +18,7 @@
 [LOG] GET /document/en/ps5/src/poc/payload.js?v=1797140408014 200
 [LOG] beacon STRING_SCAN hits=0
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon READER_IN face=0x00000010003e6a08|backing=0x0000001000382640
 [LOG] beacon READER_BYTES len=32
 [LOG] beacon READER_FIELDS ap=0x00000008098c9b28|backing=0x0000001000382640|promise=0x00000010019995c0
@@ -38,4 +38,4 @@
 [LOG] beacon PIVOT_POST pivot=0x00000007ef03e678|result=0x0000007c00000000|delta=0
 [LOG] beacon WINNER idx=40|table=0x0000001001a1b4e0|wrapper=0x0000001001ad77d0|tableOff=0x00000000000034e0|stringIdx=1514|dashIdx=1515
 [LOG] beacon READER_MODULE module=0x000000080667c000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

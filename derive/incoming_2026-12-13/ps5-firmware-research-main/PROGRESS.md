@@ -17,7 +17,7 @@ initialized, `make test` all green).
   page + homescreen shortcut (WKAL00001); fully offline after install, no
   third-party DNS. FW 7.00–13.60, dual chains Poops/Relapse.
 - Core mechanisms:
-  - Native C installer ELF (libmicrohttpd, 127.0.0.1:18181 only): kills
+  - Native C installer ELF (libmicrohttpd, <redacted-ip>:18181 only): kills
     stale instances (sysctl KERN_PROC_ALL scan, ki_tdname@447) → HTTP →
     launches browser → installs shortcut only after caching completes;
   - **Manifest-attribute gating**: until an exploit is chosen, the server

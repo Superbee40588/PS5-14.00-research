@@ -43,7 +43,7 @@ Stripped, pure RE. Function inventory:
 
 1. **It is not the listener**: the dynamic import table contains only `recv`
    (no socket/bind/listen/accept). Listening happens exploit-side — raw
-   syscalls under ROP inside the WebKit process, bound to 127.0.0.1:9021
+   syscalls under ROP inside the WebKit process, bound to <redacted-ip>:9021
    (cross-confirmed by the pure-syscall style of remote-loader's
    autoload.js/elfldr-check.js). The "localhost-only" security is exactly
    that loopback bind.

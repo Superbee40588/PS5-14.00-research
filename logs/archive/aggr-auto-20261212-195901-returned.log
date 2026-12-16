@@ -1,5 +1,5 @@
-﻿>> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+﻿>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon SETTER_RETURN pass=2|returned=1
 [LOG] beacon PIVOT_POST pivot=0x00000007efb52678|result=0x000001a700000000|delta=0
 [LOG] beacon POC ret=0x0000000000000005
@@ -14,7 +14,7 @@
 [LOG] beacon PROBE_CALL group=delG7|i=0|slot=24|ret=0|hex=0xffffffffffffffff
 [LOG] beacon PROBE_CALL group=rec|i=2|slot=28|ret=161|hex=0x00000000000000a1
 [LOG] beacon PROBE_CALL group=rec|i=6|slot=32|ret=165|hex=0x00000000000000a5
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon PROBE_CALL group=d40|i=0|slot=36|ret=0|hex=0xffffffffffffffff
 [LOG] beacon PROBE_CALL group=d32|i=0|slot=40|ret=0|hex=0xffffffffffffffff
 [LOG] beacon POC_T16 hex=0x000000000000009f|sval=159

@@ -63,4 +63,4 @@
 [LOG] beacon POC_R8 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_T25 hex=0x00000000000000a5|sval=165
 [LOG] beacon POC_T19 hex=0x000000000000209f|sval=8351
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

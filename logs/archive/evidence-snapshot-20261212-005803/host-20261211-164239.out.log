@@ -1,26 +1,26 @@
->> Parsed 1 rules from C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\galberik-userland\config\dns.conf
+>> Parsed 1 rules from C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\galberik-userland\config\dns.conf
 >> FakeDNS is listening on 0.0.0.0:53
 [LOG] doc root: C:\ps5-derive\research-1400\web-recon
-[LOG] serving[192.0.2.11]:443
+[LOG] serving[<redacted-ip>]:443
 [UA] curl/8.13.0
 [LOG] GET /document/en/ps5/index.html 200
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js 200
 [LOG] GET /document/en/ps5/src/native/krecon.js 200
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797025694651 200
@@ -34,7 +34,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797025694695 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797025694695 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797025694695 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100bd8
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -79,27 +79,27 @@
 [LOG] beacon KR_RECON kaslr_err=NATIVE_RETURN_ADDRESS
 [LOG] beacon NATIVE_RET rsp=0x00000007ef646398|value=0x0000000000000074
 [LOG] beacon NATIVE_RET rsp=0x00000007ef646468|value=0x0000000000000074
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon SETTER_RETURN pass=0|returned=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/krecon.js 200
 [LOG] GET /document/en/ps5/src/native/boot.js 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -115,7 +115,7 @@
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797025855848 200
 [LOG] GET /document/en/ps5/src/native/krecon.js?v=1797025855848 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797025855848 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100980
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -167,25 +167,25 @@
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a080d0|opBefore=0|opAfter=1|disarmed=1
 [LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1515|want=1516
 [LOG] beacon STRING_SCAN hits=0
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/boot.js 200
 [LOG] GET /document/en/ps5/src/native/krecon.js 200
 [LOG] GET /document/en/ps5/src/main.js 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797026074681 200
@@ -199,7 +199,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797026074750 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797026074750 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797026074750 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100676
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -246,20 +246,20 @@
 [LOG] beacon LOG [+] pid = 88
 [LOG] beacon NATIVE_RET rsp=0x00000007efdea3f8|value=0x0000000000000074
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/boot.js 200
 [LOG] GET /document/en/ps5/src/native/krecon.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -274,7 +274,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797026269173 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797026269173 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797026269173 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
@@ -308,27 +308,27 @@
 [LOG] beacon PC_PRE pass=1|mode=capture|target=0x000000084223c1fb|stage=0x00000010003a2000
 [LOG] beacon PIVOT_POST pivot=0x00000007ef58a6b8|result=0x0000005900000000|delta=0
 [LOG] beacon KR_HOOK pre-teardown|slot=0x00000007ef58a6b8
->> DNS cfss.crs.playstation.net. from 192.0.2.10
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
 [LOG] GET /document/en/ps5/src/native/boot.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797026515604 200
@@ -342,7 +342,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797026515654 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797026515654 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797026515654 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001007b0
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -421,16 +421,16 @@
 [LOG] beacon POC_R0 hex=0x000000000000005d|sval=93
 [LOG] beacon POC_R8 hex=0x0000000000000000|sval=0
 [LOG] beacon READER client=0x0000001000160260|backing=0x000000100037e640|module=0x0000000826160000|targets=1|restored=1|xomSkipped=1
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
 [LOG] GET /document/en/ps5/src/native/boot.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -445,7 +445,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797026617082 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797026617082 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797026617082 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100382
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -506,35 +506,35 @@
 [LOG] beacon PACKED_SELF_READ branch=string|idx=1516|weakTarget=0x0000001001adb800|backingTarget=0x000000100015c2b8|backing=0x000000100027a640|markerTarget=0x000000100027a6e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x000000100027a690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
 [LOG] beacon KR_KPTR @424=0x0000000000000000
 [LOG] beacon KR_HEX @180=0000000000000000000000000000000000000000000000000000000000000000
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
 [LOG] GET /document/en/ps5/src/native/boot.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
 
 
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -549,7 +549,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797026930377 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797026930377 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797026930377 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100244
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -569,27 +569,27 @@
 [LOG] beacon STRING_SCAN hits=1|idx=1515|off=28|val=0x0000001001bec230
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1515|want=1514
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -604,7 +604,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797027238332 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797027238332 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797027238332 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100834
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -686,73 +686,73 @@
 [LOG] beacon POC_R5 hex=0xffffffffffffffff|sval=0
 [LOG] beacon PC_PRE pass=1|mode=capture|target=0x0000000829a8c1fb|stage=0x00000010003a3000
 [LOG] beacon POC_R12 hex=0x0000000000000000|sval=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
 [LOG] GET /document/en/ps5/src/native/boot.js 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -767,7 +767,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797027678952 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797027678952 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797027678952 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100aa4
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -848,35 +848,35 @@
 [LOG] beacon KR_SCAN @0x110=0xffffffff82c93db7
 [LOG] beacon POC_R10 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_R4 hex=0xffffffffffffffff|sval=0
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10>> DNS smetrics.aem.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS smetrics.aem.playstation.com. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797027869858 200
 [LOG] GET /document/en/ps5/src/core.js?v=1797027870148 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797027870148 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797027870148 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797027870148 200
@@ -885,9 +885,9 @@
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797027870148 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797027870148 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797027870148 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/userland.js?v=1797027870148 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100070
 [LOG] beacon RESOLVE faces=2
@@ -914,7 +914,7 @@
 [LOG] beacon STAGE_LOCATED table=0x0000001001dc6a90|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a683c0|backing=0x00000010003a2000|signature=1
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon PIVOT_POST pivot=0x00000007eff9e698|result=0x0000006200000000|delta=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon POC_R2 hex=0x0000000000000000|sval=0
 [LOG] beacon POC_R8 hex=0x0000000000000000|sval=0
 [LOG] beacon KR_DMEM q+20=0x000000000
@@ -944,117 +944,117 @@
 [LOG] beacon POC_R1 hex=0x0000000000000005|sval=5
 [LOG] beacon VERDICT 98
 [LOG] beacon POC_R12 hex=0x0000000000000000|sval=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS 1.0.0.127.in-addr.arpa. from 127.0.0.1
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS 1.0.0.127.in-addr.arpa. from <redacted-ip>
 Unmatched Request 1.0.0.127.in-addr.arpa.
->> DNS manuals.playstation.net. from 127.0.0.1
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS manuals.playstation.net. from 127.0.0.1
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request to this computer - manuals.playstation.net.
 [UA] curl/8.13.0
 [LOG] GET /document/en/ps5/index.html 200
@@ -1063,16 +1063,16 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js 200
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -1087,7 +1087,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797028822728 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797028822728 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797028822728 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x0010022e
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1107,9 +1107,9 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon STRING_SCAN hits=1|idx=1515|off=28|val=0x0000001001bf4270
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1515|want=1514
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797028892713 200
@@ -1123,7 +1123,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797028892784 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797028892784 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797028892784 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
@@ -1143,29 +1143,29 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon WINNER idx=40|table=0x0000001001a17490|wrapper=0x0000001001ad7840|tableOff=0x0000000000003490|stringIdx=1516|dashIdx=1517
 [LOG] beacon SPLIT_TARGET branch=string|calIndex=1516|chunk=0x0000001001a00000|packedProperties=0x0000001001a18370|packedSource=0x0000001001a18410|allocBase=0x0000001001a17750|graphBase=0x0000001001a17750|postChecks=72
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -1180,7 +1180,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797029132390 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797029132390 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797029132390 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100730
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1200,36 +1200,36 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon SPLIT_TARGET branch=string|calIndex=1516|chunk=0x0000001001a00000|packedProperties=0x0000001001a14370|packedSource=0x0000001001a14410|allocBase=0x0000001001a13750|graphBase=0x0000001001a13750|postChecks=72
 [LOG] beacon WINNER idx=40|table=0x0000001001a13490|wrapper=0x0000001001ad7b10|tableOff=0x0000000000003490|stringIdx=1516|dashIdx=1517
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a13750|dashBase=0x0000001001a13660
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 
 
->> DNS smetrics.aem.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS smetrics.aem.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797029421925 200
@@ -1243,7 +1243,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797029422080 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797029422080 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797029422080 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100bf0
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1263,112 +1263,112 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
 [LOG] beacon STRING_SCAN hits=1|idx=1516|off=28|val=0x0000001001bf0580
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -1383,7 +1383,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797030636715 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797030636715 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797030636715 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100d5a
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1418,168 +1418,168 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon READER_IN face=0x000000100015c020|backing=0x000000100027a640
 [LOG] beacon STAGE_LOCATED table=0x0000001001dbe950|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a658c0|backing=0x00000010003a6000|signature=1
 [LOG] beacon SPLIT_TARGET branch=dash|calIndex=1517|chunk=0x0000001001a00000|packedProperties=0x0000001001a1c320|packedSource=0x0000001001a1c3c0|allocBase=0x0000001001a1b660|graphBase=0x0000001001a1b840|postChecks=72
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
 
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS ena.net.playstation.net. from 192.0.2.12>> DNS us.np.stun.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS ena.net.playstation.net. from <redacted-ip>>> DNS us.np.stun.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS us.np.stun.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS us.np.stun.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ena.net.playstation.net. from 192.0.2.12
->> DNS ena.net.playstation.net. from 192.0.2.12
->> DNS ena.net.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ena.net.playstation.net. from <redacted-ip>
+>> DNS ena.net.playstation.net. from <redacted-ip>
+>> DNS ena.net.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS ps5.np.playstation.net. from <redacted-ip>
 
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
 
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
 
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] curl/8.13.0
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/poc/payload.js 200
 [UA] curl/8.13.0
 [LOG] GET /document/en/ps5/ 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS ppr-crl.rnps.dl.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ena.net.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12>> DNS us.np.stun.playstation.net. from 192.0.2.12>> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS ppr-crl.rnps.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ena.net.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>>> DNS us.np.stun.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
 
->> DNS sgst.prod.dl.playstation.net. from 192.0.2.12
+>> DNS sgst.prod.dl.playstation.net. from <redacted-ip>
 
->> DNS us.np.stun.playstation.net. from 192.0.2.12>> DNS fus01.ps5.update.playstation.net. from 192.0.2.12
+>> DNS us.np.stun.playstation.net. from <redacted-ip>>> DNS fus01.ps5.update.playstation.net. from <redacted-ip>
 
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054053107 200
@@ -1593,12 +1593,12 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797054053180 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797054053180 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797054053180 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001009d8
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
@@ -1614,8 +1614,8 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b660
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054067921 200
@@ -1632,7 +1632,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100ea2
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b660
 [LOG] beacon RESOLVE faces=2
@@ -1663,13 +1663,13 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon READER client=0x00000010002de198|backing=0x000000100027a640|module=0x000000082f258000|targets=1|restored=1|xomSkipped=1
 [LOG] beacon SETTER_RETURN pass=0|returned=1
 [LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054247684 200
@@ -1683,7 +1683,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797054247732 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797054247732 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797054247732 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001009a2
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1718,8 +1718,8 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon SETTER_RETURN pass=1|returned=1
 [LOG] beacon STAGE_LOCATED table=0x0000001001dc2950|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a658c0|backing=0x00000010003a6000|signature=1
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon SETTER_RETURN pass=2|returned=1
 [LOG] beacon PIVOT_POST pivot=0x00000007ef00e678|result=0x0000008900000000|delta=0
 [LOG] beacon POC ret=0x0000000000000005
@@ -1763,21 +1763,21 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon KR_HEX @040=0000000000000000000000000000000000000000000000000000000000000000
 [LOG] beacon KR_KBASE guard=0xffffffff85e0c310|kbase=0xffffffff824c0000|64k=true
 [LOG] beacon KR_KPTR @0x138=0xffffffff84a2d910
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -1792,7 +1792,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797054372789 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797054372789 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797054372789 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100c10
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1812,38 +1812,38 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
 [LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b890|dashBase=0x0000001001a1b7a0
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
@@ -1858,7 +1858,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797054765097 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797054765097 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797054765097 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100420
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -1899,10 +1899,10 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOG [+] trigger armed
->> DNS cfss.crs.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054851821 200
@@ -1916,7 +1916,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797054851870 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797054851870 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797054851870 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x0010093c
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -2015,8 +2015,8 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054880882 200
@@ -2037,7 +2037,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b660
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon WINNER idx=40|table=0x0000001001a1b3f0|wrapper=0x0000001001ad7660|tableOff=0x00000000000033f0|stringIdx=1516|dashIdx=1517
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a1c0d0
 [LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a1c0d0|opBefore=0|opAfter=1|disarmed=1
@@ -2049,9 +2049,9 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
 [LOG] beacon STRING_SCAN hits=1|idx=1517|off=28|val=0x0000001001bec300
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054891912 200
@@ -2073,8 +2073,8 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100230
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS cfss.crs.playstation.net. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797054907442 200
@@ -2121,20 +2121,20 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon ROUNDTRIP_GATE ap=0x00000008428ddab0|slot2=0x000000083ff78b60|capture=0x00000008422501fb|pivot=0x000000084225021e|exact=1
 [LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
 [LOG] beacon READER_FIELDS ap=0x00000008429e5b28|backing=0x0000001000382640|promise=0x00000010019912c0
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS feature.api.playstation.com. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797055021754 200
@@ -2148,12 +2148,12 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797055021808 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797055021808 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797055021808 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001008bc
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a13750|dashBase=0x0000001001a13660
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon WINNER idx=40|table=0x0000001001a13490|wrapper=0x0000001001acf690|tableOff=0x0000000000003490|stringIdx=1516|dashIdx=1517
@@ -2226,7 +2226,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
 [LOG] beacon LOAD_ENTER arm=trigger
->> DNS cfss.crs.playstation.net. from 192.0.2.12
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797055063765 200
@@ -2234,7 +2234,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797055063809 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797055063809 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797055063809 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797055063809 200
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797055063809 200
@@ -2275,13 +2275,13 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon READER client=0x000000100010c8d8|backing=0x0000001000382640|module=0x0000000830864000|targets=1|restored=1|xomSkipped=1
 [LOG] beacon SETTER_RETURN pass=0|returned=1
 [LOG] beacon PACKED_SELF_READ branch=dash|idx=1513|weakTarget=0x0000001001ad7620|backingTarget=0x000000100010c8e8|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797055200997 200
@@ -2295,7 +2295,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797055201060 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797055201060 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797055201060 200
->> DNS manuals.playstation.net. from 192.0.2.12
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x0010018c
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -2377,9 +2377,9 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon KR_KPTR @0x110=0xffffffff82c93db7
 [LOG] beacon POC_R14 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_R10 hex=0xffffffffffffffff|sval=0
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797055219590 200
@@ -2432,7 +2432,7 @@ Unmatched Request 1.0.0.127.in-addr.arpa.
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x00000010013c40d0
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
 [LOG] beacon CAL_ADD_EXIT tableNow=0x00000010013c40d0|opBefore=0|opAfter=1|disarmed=1
->> DNS cfss.crs.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS ps5.np.playstation.net. from 192.0.2.12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.12
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

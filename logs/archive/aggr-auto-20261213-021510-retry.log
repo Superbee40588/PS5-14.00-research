@@ -13,4 +13,4 @@
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon RESOLVE faces=2
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

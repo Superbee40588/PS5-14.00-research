@@ -23,4 +23,4 @@
 [LOG] beacon STRING_SCAN hits=0
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1516|want=1517
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=1516|baseline=1699|scanned=1700|unexpected=
->> DNS uef.np.dl.playstation.net. from 192.0.2.10
+>> DNS uef.np.dl.playstation.net. from <redacted-ip>

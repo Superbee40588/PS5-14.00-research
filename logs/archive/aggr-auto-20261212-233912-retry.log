@@ -16,5 +16,5 @@
 [LOG] beacon CAL_TARGET page0=0x000000100130c000|slot=0|table=0x000000100130c0d0
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x000000100130c0d0
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
 

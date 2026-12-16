@@ -56,5 +56,5 @@
 [LOG] beacon KR_HEX @0e0=00000300ffffffff1834124a478346a74063fe5f489affff1834124a478346a7
 [LOG] beacon POC_R12 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_R6 hex=0x0000000000000000|sval=0
->> DNS cfss.crs.playstation.net. from 192.0.2.10
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [LOG] beacon KR_HEX @040=0000000000000000000000000000000000000000000000000000000000000000

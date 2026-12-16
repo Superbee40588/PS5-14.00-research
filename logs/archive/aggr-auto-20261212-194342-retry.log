@@ -1,2 +1,2 @@
-﻿>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+﻿>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1507|want=1538

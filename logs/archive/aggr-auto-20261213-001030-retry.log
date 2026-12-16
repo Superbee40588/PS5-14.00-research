@@ -25,7 +25,7 @@
 [LOG] beacon KR_HEX @0e0=00000300ffffffff1834124a478346a74063fe5f489affff1834124a478346a7
 [LOG] beacon POC_R12 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_R6 hex=0x0000000000000000|sval=0
->> DNS cfss.crs.playstation.net. from 192.0.2.10
+>> DNS cfss.crs.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797138828803 200

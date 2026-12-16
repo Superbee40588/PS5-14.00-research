@@ -22,13 +22,13 @@
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
 [LOG] beacon WINNER idx=40|table=0x0000001001a1b4e0|wrapper=0x0000001001adf990|tableOff=0x00000000000034e0|stringIdx=1514|dashIdx=1515
 [LOG] beacon RESOLVE faces=2
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon CAL_TARGET page0=0x0000001001a1c000|slot=0|table=0x0000001001a1c0d0
 [LOG] beacon NATIVE_ENTER face=0x000000100015c140|backing=0x000000100027a640

@@ -11,7 +11,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797140914164 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797140914164 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797140914164 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100226
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -30,9 +30,9 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1514|want=1515
 [LOG] beacon CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
 [LOG] beacon STRING_SCAN hits=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a240d0
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

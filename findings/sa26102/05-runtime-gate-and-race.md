@@ -19,7 +19,7 @@ ran"). The parent does thr_new, an optional nanosleep, an optional listen,
 getpid, then the normal dump. The original listener (fd 5) is closed after
 accept so the port has a single possible owner afterwards.
 
-Measured (console 192.168.1.184, 14.00 bench):
+Measured (console <redacted-ip>, 14.00 bench):
 
 | arm | parent wait | child tail | outcome |
 |---|---|---|---|

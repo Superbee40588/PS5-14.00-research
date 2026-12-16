@@ -17,4 +17,4 @@
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1503|want=1539
 [LOG] beacon CAL_TARGET page0=0x0000001001390000|slot=0|table=0x00000010013900d0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

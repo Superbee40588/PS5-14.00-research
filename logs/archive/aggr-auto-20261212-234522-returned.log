@@ -10,7 +10,7 @@
 [LOG] beacon PROBE_CALL group=mapShared|i=0|slot=16|ret=838860800|hex=0x0000000032000000
 [LOG] beacon PROBE_CALL group=lookup_gone|i=0|slot=20|ret=0|hex=0x0000000000000000
 [LOG] beacon PROBE_CALL group=lookup_stage|i=0|slot=24|ret=0|hex=0x0000000000000000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon POC_T17 hex=0x0000000000000000|sval=0
 [LOG] beacon POC_T21 hex=0x0000000000000000|sval=0
 [LOG] beacon POC_T25 hex=0x0000000000000000|sval=0

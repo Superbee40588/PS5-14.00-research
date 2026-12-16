@@ -20,7 +20,7 @@
 [LOG] beacon LOG [+] trigger armed
 [LOG] beacon CAL_TARGET page0=0x00000010016ac000|slot=0|table=0x00000010016ac0d0
 [LOG] beacon VERDICT INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1501|want=1535
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
 [LOG] beacon STRING_SCAN hits=0
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_DIRECT_DASH_INDEX_DRIFT|got=1501|want=1535

@@ -6,7 +6,7 @@
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797125486287 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797125486287 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797125486287 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797125486287 200
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797125486287 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797125486287 200
@@ -19,6 +19,6 @@
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOAD_ENTER arm=trigger
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

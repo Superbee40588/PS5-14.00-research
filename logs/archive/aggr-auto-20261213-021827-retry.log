@@ -2,7 +2,7 @@
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797146503462 200
 [LOG] GET /document/en/ps5/src/core.js?v=1797146503527 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797146503527 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797146503527 200

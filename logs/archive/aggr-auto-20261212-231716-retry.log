@@ -19,4 +19,4 @@
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

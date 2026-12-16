@@ -55,6 +55,6 @@
 [LOG] beacon KR_HEX @000=c8010504030000004308000047000000c9000000341200000000000000000000
 [LOG] beacon POC_R4 hex=0xffffffffffffffff|sval=0
 [LOG] beacon KR_KBASE guard=0xffffffff9b34c310|kbase=0xffffffff97a00000|64k=true
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS ps5.np.playstation.net. from <redacted-ip>

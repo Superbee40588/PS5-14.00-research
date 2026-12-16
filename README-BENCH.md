@@ -14,11 +14,11 @@ give kernel read/write, root, or a jailbreak.
 | Target firmware | **14.00** (`Neko.1400`) |
 | Chain | `galberik-userland` (upstream, MIT) |
 | Host | Running on `0.0.0.0:443`, fake DNS on `udp/53` |
-| LAN address | `192.0.2.12` (Wi-Fi) |
-| DNS test | `manuals.playstation.net -> 192.0.2.12` OK |
+| LAN address | `<redacted-ip>` (Wi-Fi) |
+| DNS test | `manuals.playstation.net -> <redacted-ip>` OK |
 | HTTPS test | `index.html`, `main.js`, `14.00` offsets/calibration -> 200 |
 | Firewall | existing inbound `python.exe` allow rules present |
-| Console | **PS5 on 14.00** confirmed via UA at `192.0.2.10` |
+| Console | **PS5 on 14.00** confirmed via UA at `<redacted-ip>` |
 | UA logging | enabled (`[UA]` printed on the first Guide request) |
 | DNS query logging | enabled (`>> DNS <name> from <ip>` per query) |
 | **Last result** | **`VERDICT 82`** — full userland chain, 2026-12-11 16:32 |
@@ -80,7 +80,7 @@ C:\ps5-derive\research-1400\ # text/code subset of the research repo (outside On
 host/DNS/cert can serve either tree. `run-host.ps1` exposes it as `-DocRoot`.
 
 The 205 MB research ZIP stays at
-`C:\Users\user\Downloads\V14.00-v14.23-Research-master.zip`; only the small,
+`C:\Users\benso\Downloads\V14.00-v14.23-Research-master.zip`; only the small,
 high-value directories were extracted so far.
 
 ---
@@ -91,7 +91,7 @@ The console and this PC must be on the same subnet, with AP/client isolation off
 
 1. **PS5 → Settings → Network → Set Up Internet Connection**
    - Pick the same network as the PC, then **Advanced Settings → DNS Settings → Manual**.
-   - Primary DNS: `192.0.2.12`
+   - Primary DNS: `<redacted-ip>`
    - Secondary DNS: `0.0.0.0`
 2. **PS5 → Settings → User's Guide** (or press the Guide button).
 3. Accept the untrusted certificate once. The page then runs automatically.
@@ -110,7 +110,7 @@ On the first Guide request the host prints a line like:
 ```
 
 If it says **PlayStation 4** or **14.04**, you are on the wrong console/bench.
-The only console previously seen on this LAN (`192.0.2.13`) was a PS4 14.04.
+The only console previously seen on this LAN (`<redacted-ip>`) was a PS4 14.04.
 
 ---
 
@@ -127,7 +127,7 @@ REM background, with log files under .\logs\
 run-host.cmd -Background
 
 REM explicit interface / alternate ports
-run-host.cmd -Ip 192.0.2.12 -Port 443 -DnsPort 53
+run-host.cmd -Ip <redacted-ip> -Port 443 -DnsPort 53
 
 REM preflight + live checks
 check-bench.cmd
@@ -303,7 +303,7 @@ Use the proven MotoSquid **`0x1f0`/`0x41`** request instead
 | `rtm_version`/`rtm_type` @ +2/+3 | `5` / `4` (RTM_GET) |
 | `rtm_addrs` @ +12 | `0x41` (DST\|AUTHOR) |
 | `rtm_seq` @ +20 | `0x1234` (echoed) |
-| `RTA_DST` @ **+0x98** | `sa_len=0x58`, AF_INET, `127.0.0.1` — **load-bearing** |
+| `RTA_DST` @ **+0x98** | `sa_len=0x58`, AF_INET, `<redacted-ip>` — **load-bearing** |
 | `RTA_AUTHOR` @ **+0xf0** | `sa_len=0xff`, AF_INET6 |
 | after AUTHOR | 14 × `0x0000dead0000000N`, `0xaa` fill to `0x1f0` |
 

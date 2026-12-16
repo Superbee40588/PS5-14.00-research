@@ -53,7 +53,7 @@ Working probe: `document/en/ps5/src/poc/payload.probe64.js` and
 
 Chain:
 
-1. `socket(AF_INET, SOCK_STREAM)`, `bind(127.0.0.1:0)`, `listen`,
+1. `socket(AF_INET, SOCK_STREAM)`, `bind(<redacted-ip>:0)`, `listen`,
    `getsockname` (shared sockaddr), `connect`, `accept`.
 2. `open("/RY4BD8rpuW/common/font/SST-Roman.otf", O_RDONLY)`.
 3. `setsockopt(sender, SOL_SOCKET, SO_SNDBUF, nbytes + 65536)`.

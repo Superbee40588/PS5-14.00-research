@@ -636,15 +636,15 @@ reusable.
 ### 9.2 Sequence
 
 1. **Port selection.** `socket(AF_INET, SOCK_STREAM, 0)` → `S`;
-   `bind(S, 127.0.0.1:0)`; `getsockname(S)` → port `P`; `close(S)`.
-2. **Baseline.** `socket()` → `B`; `bind(B, 127.0.0.1:P)` must return 0
+   `bind(S, <redacted-ip>:0)`; `getsockname(S)` → port `P`; `close(S)`.
+2. **Baseline.** `socket()` → `B`; `bind(B, <redacted-ip>:P)` must return 0
    (proves `P` is reusable in this sandbox); `close(B)`.
 3. **Control (no fd).** `socketpair(AF_UNIX, SOCK_STREAM, 0)` → `sv`.
    Send a control buffer containing only an invalid cmsg (`cmsg_len=16`,
    `level=0xffff`, `type=5`). `sendmsg` → `-1/EINVAL`. Close both `sv` ends.
-   `socket()` → `C`; `bind(C, 127.0.0.1:P)` must return 0 on *any* kernel
+   `socket()` → `C`; `bind(C, <redacted-ip>:P)` must return 0 on *any* kernel
    (no RIGHTS cmsg was processed, so no ref could have been taken).
-4. **Test.** `socket()` → `S2`; `bind(S2, 127.0.0.1:P)`.
+4. **Test.** `socket()` → `S2`; `bind(S2, <redacted-ip>:P)`.
    Build 40 bytes of control:
 
    | off | size | value | meaning |
@@ -662,7 +662,7 @@ reusable.
    `sendmsg(sv[0], &msghdr, 0)` → `-1/EINVAL`; the RIGHTS cmsg is internalized
    (one `fhold` on `S2`) and then the type-5 cmsg fails. On 14.00 the cleanup
    drops the ref. Then `close(S2); close(sv[0]); close(sv[1]);`
-5. **Oracle.** `socket()` → `R`; `bind(R, 127.0.0.1:P)`.
+5. **Oracle.** `socket()` → `R`; `bind(R, <redacted-ip>:P)`.
    * `0` → the port was released → **no leak** (expected on 14.00);
    * `-1/EADDRINUSE(48)` → **leak confirmed**, contradicting §5;
    * anything else → inconclusive (report errno).
@@ -777,7 +777,7 @@ function p199_sin(port) {              /* struct sockaddr_in, 16 bytes */
   const a = p199_zero(16);
   write8(a + 0, 16); write8(a + 1, P199_AF_INET);
   write8(a + 2, (port >> 8) & 0xff); write8(a + 3, port & 0xff);  /* htons */
-  write8(a + 4, 127); write8(a + 7, 1);                           /* 127.0.0.1 */
+  write8(a + 4, 127); write8(a + 7, 1);                           /* <redacted-ip> */
   return a;
 }
 function p199_msg(ctl, ctllen) {       /* struct msghdr, 0x30 bytes */
@@ -797,7 +797,7 @@ function p199_msg(ctl, ctllen) {       /* struct msghdr, 0x30 bytes */
 function poc_prepare() {
   const sys = (id, args) => Number(native_syscall(id, args));
   try {
-    /* 1. pick a free port on 127.0.0.1 */
+    /* 1. pick a free port on <redacted-ip> */
     const S = sys(P199_SOCKET, [P199_AF_INET, P199_SOCK_STREAM, 0]);
     if (!(S >= 0)) return beacon('SCM199_ERR', 'socket=' + p199_errno());
     if (sys(P199_BIND, [S, p199_sin(0), 16]) !== 0)

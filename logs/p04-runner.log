@@ -4,7 +4,7 @@
 2026-12-12 19:44:50 staged P04_namedobj_create4 (probe=batch, reload=4500ms)
 2026-12-12 19:44:50 run P04_namedobj_create4 attempt 1: waiting for console page load
 2026-12-12 19:44:50 waiting for a page load... if the User's Guide is hung, reopen it once now.
-2026-12-12 19:45:09 RETURNED P04_namedobj_create4: PROBE_CALL group=create|i=3|slot=19|ret=162|hex=0x00000000000000a2 | VERDICT 333 | POC_T17 hex=0x00000000000000a0|sval=160 | PROBE_CALL group=create|i=1|slot=17|ret=160|hex=0x00000000000000a0 | KR_KBASE guard=0xffffffff908dc310|kbase=0xffffffff8cf90000|64k=true | POC_T18 hex=0x00000000000000a1|sval=161 | POC_T16 hex=0x000000000000009f|sval=159 | PROBE_CALL group=create|i=2|slot=18|ret=161|hex=0x00000000000000a1 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-194509-returned.log
+2026-12-12 19:45:09 RETURNED P04_namedobj_create4: PROBE_CALL group=create|i=3|slot=19|ret=162|hex=0x00000000000000a2 | VERDICT 333 | POC_T17 hex=0x00000000000000a0|sval=160 | PROBE_CALL group=create|i=1|slot=17|ret=160|hex=0x00000000000000a0 | KR_KBASE guard=0xffffffff908dc310|kbase=0xffffffff8cf90000|64k=true | POC_T18 hex=0x00000000000000a1|sval=161 | POC_T16 hex=0x000000000000009f|sval=159 | PROBE_CALL group=create|i=2|slot=18|ret=161|hex=0x00000000000000a1 -> C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-194509-returned.log
 2026-12-12 19:45:09 PROBE_RUNNER done (stopped early)
 PROBE                  OUTCOME          TRY    SCORE  SUMMARY
 ----------------------------------------------------------------------------------------------------------------------

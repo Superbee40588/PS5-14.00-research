@@ -471,11 +471,11 @@ probe creates an oversized route or can corrupt memory.
 
 1. `s = socket(17 /*AF_ROUTE*/, 3 /*SOCK_RAW*/, 0)` (known to work).
 2. Control: send a normal `RTM_GET` (type 4) for an existing route
-   (e.g. `127.0.0.1`, `sa_len=0x10`, family 2), `rtm_addrs = RTA_DST`,
+   (e.g. `<redacted-ip>`, `sa_len=0x10`, family 2), `rtm_addrs = RTA_DST`,
    `m_len = 0xa8`, version 5.  Expect a reply / `ENOENT`, not `EPERM`.
 3. Test: send a normal `RTM_ADD`:
    * `dst = 192.0.2.18`, `sa_len=0x10`, family 2 at `buf+0x98`;
-   * `gateway = 127.0.0.1`, `sa_len=0x10`, family 2 at `buf+0xa8`;
+   * `gateway = <redacted-ip>`, `sa_len=0x10`, family 2 at `buf+0xa8`;
    * `netmask = 255.255.255.255`, `sa_len=0x10`, family 2 at `buf+0xb8`;
    * `rtm_addrs = 7`, `m_len = 0xc8`, `rtm_version = 5`, `rtm_type = 1`,
      `rtm_flags = 0`.

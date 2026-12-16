@@ -51,7 +51,7 @@
 [LOG] beacon PROBE_BUF name=err|u0=0x0|hex=0000000000000000
 [LOG] beacon KR_HEX @140=08000000000000006e662aec05a29afe00885e6764d8ffff0004000000000000
 [LOG] beacon KR_HEX @0c0=0000000000000000ff1c00000000adde000001000000adde000002000000adde
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS uef.np.dl.playstation.net. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS uef.np.dl.playstation.net. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

@@ -54,7 +54,7 @@ import sys
 import time
 from datetime import datetime
 
-BENCH = r"C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench"
+BENCH = r"C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench"
 LOGS = os.path.join(BENCH, "logs")
 TOOLS = os.path.join(BENCH, "tools")
 BUILDER = os.path.join(TOOLS, "build_recon_stage.py")
@@ -66,7 +66,7 @@ STATE_PATH = os.path.join(LOGS, "probe-runner-state.json")
 LAST_RETURNS_PATH = os.path.join(LOGS, "probe-last-returns.json")
 STATUS_PATH = os.path.join(LOGS, "probe-runner-status.log")
 STOP_PATH = os.path.join(LOGS, "PROBE_STOP")
-CONSOLE_IP = os.environ.get("PS5_IP", "192.0.2.11").strip()
+CONSOLE_IP = os.environ.get("PS5_IP", "<redacted-ip>").strip()
 
 # Every inline block that is NOT the baseline KASLR leak. Probe-based runs only
 # want KASLR + the named probe, so this is the default AGGR_SKIP.
@@ -164,7 +164,7 @@ def _host_ip():
     try:
         return socket.gethostbyname(socket.gethostname())
     except Exception:
-        return "192.0.2.12"
+        return "<redacted-ip>"
 
 
 def learn_console_ip():

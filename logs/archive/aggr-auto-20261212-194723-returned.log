@@ -61,4 +61,4 @@
 [LOG] beacon VERDICT 351
 [LOG] beacon POC_T18 hex=0x000000000000009f|sval=159
 [LOG] beacon PROBE_CALL group=recreate|i=5|slot=23|ret=164|hex=0x00000000000000a4
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

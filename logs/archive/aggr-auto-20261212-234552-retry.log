@@ -23,5 +23,5 @@
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=1507|baseline=1699|scanned=1700|unexpected=
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x00000010013b80d0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok

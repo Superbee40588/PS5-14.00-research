@@ -22,7 +22,7 @@
 [LOG] beacon READER_FIELDS ap=0x000000083438db28|backing=0x000000100027a640|promise=0x0000001001991580
 [LOG] beacon READER_MODULE module=0x0000000831140000
 [LOG] beacon ROUNDTRIP_GATE ap=0x0000000834285ab0|slot2=0x0000000831920b60|capture=0x0000000833bf81fb|pivot=0x0000000833bf821e|exact=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] beacon STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a13764|C1=0x0000001001a137b4|A1=0x0000001001a13804|V2=0x0000001001a13854|C2=0x0000001001a138a4|A2=0x0000001001a138f4|emitBeacon=0x0000001001a1440c
@@ -40,7 +40,7 @@
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100778
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10[LOG] beacon LOAD_ENTER arm=trigger
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>[LOG] beacon LOAD_ENTER arm=trigger
 
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1b750|dashBase=0x0000001001a1b660
 [LOG] beacon RESOLVE faces=2

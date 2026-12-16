@@ -754,7 +754,7 @@ and `TF_OOB`, then calls `memcpy(cp, cp+1, m_len-cnt-1)` with no
 (393) has a full libkernel_web stub.
 
 `payload.probe45.js` prepares a scratch file (shm, then writable paths, then a
-read-only app file) and a 127.0.0.1:40005 TCP pair in `poc_prepare()`, then runs
+read-only app file) and a <redacted-ip>:40005 TCP pair in `poc_prepare()`, then runs
 sendfile(1000) -> send(MSG_OOB) -> send(filler) -> recv(MSG_OOB) -> read-back.
 `rop.js` gained one-stack-arg support (`stack_args`) for sendfile's 7th arg:
 the stub returns through `pop_rdi`, which pops the zero flag without clobbering
@@ -790,7 +790,7 @@ proved the old path dead; probe48 is reselected to retry the full CVE chain.
 without an `M_WRITABLE` check. With loopback `sendfile(2)`, the mbuf backs onto
 the file's page cache, so the shift modifies a read-only file.
 
-Repro (probe64/65): `bind(127.0.0.1:0)` + `getsockname` + `connect` +
+Repro (probe64/65): `bind(<redacted-ip>:0)` + `getsockname` + `connect` +
 `accept`; `SO_SNDBUF=nbytes+64K`, `SO_RCVBUF=64K`; `sendfile(font, 131073)`
 while in flight; `send("A",1,MSG_OOB)`; drain the receiver.
 
@@ -1430,7 +1430,7 @@ copied with `copyin(..., 0x98)`):
 The handler `malloc(numsrc << 7)` then copyins the source array. With
 `numsrc=1` that is a 128-byte, fully user-controlled allocation in the same
 malloc zone as the 0x68 hrt hook. probe102 (selected, benign) joins one source
-on ifindex 1 (224.0.0.1 / 127.0.0.1), repeats it, then leaves all
+on ifindex 1 (224.0.0.1 / <redacted-ip>), repeats it, then leaves all
 (`numsrc=0`); a 0 on the first join proves the kss persists and is the reclaim
 vehicle for the kqueue UAF.
 
@@ -1463,7 +1463,7 @@ sock4=5  msf_join=-1  msf_dup=-1  msf_leave=-1  errno=49 (EADDRNOTAVAIL)
 - probe103 (selected, benign) does `MCAST_JOIN_GROUP (80)` with
   `struct group_req {u32 ifindex; sockaddr_storage group}` and then
   `IP_MSFILTER (74)` with the same ifindex/group for ifindex 1..4. Group
-  232.1.1.1, source 127.0.0.1. A 0 on the msf call proves the 128-byte kss is
+  232.1.1.1, source <redacted-ip>. A 0 on the msf call proves the 128-byte kss is
   allocated and kept.
 
 ## 2026-11-30 — probe103: joins and IP_MSFILTER all succeed

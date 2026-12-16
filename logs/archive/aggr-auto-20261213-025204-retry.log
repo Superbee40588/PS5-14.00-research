@@ -1,6 +1,6 @@
-﻿>> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10
->> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
->> DNS ps5cel.np.dl.playstation.net. from 192.0.2.10>> DNS envelope2.np.dl.playstation.net. from 192.0.2.10
+﻿>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>
+>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
+>> DNS ps5cel.np.dl.playstation.net. from <redacted-ip>>> DNS envelope2.np.dl.playstation.net. from <redacted-ip>
 
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon MIX_DONE strings=1700|copies=1700|order=S,D|thenJob=1|stages=12|stringBase=0x0000001001a1f750|dashBase=0x0000001001a1f660

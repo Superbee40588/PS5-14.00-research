@@ -4,7 +4,7 @@
 2026-12-12 19:49:57 staged P20_namedobj_doublefree (probe=batch, reload=4500ms)
 2026-12-12 19:49:57 run P20_namedobj_doublefree attempt 1: waiting for console page load
 2026-12-12 19:49:57 waiting for a page load... if the User's Guide is hung, reopen it once now.
-2026-12-12 19:50:00 RETURNED P20_namedobj_doublefree: PROBE_BUF name=nm2|u0=0x626f6664|hex=64666f626a000000000000000000000000000000000000000000000000000000 | PROBE_CALL group=recreate|i=4|slot=22|ret=163|hex=0x00000000000000a3 | POC_T22 hex=0x00000000000000a3|sval=163 | PROBE_CALL group=recreate|i=0|slot=18|ret=159|hex=0x000000000000009f | POC_T20 hex=0x00000000000000a1|sval=161 | VERDICT 366 | POC_T18 hex=0x000000000000009f|sval=159 | PROBE_CALL group=recreate|i=5|slot=23|ret=164|hex=0x00000000000000a4 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-195000-returned.log
+2026-12-12 19:50:00 RETURNED P20_namedobj_doublefree: PROBE_BUF name=nm2|u0=0x626f6664|hex=64666f626a000000000000000000000000000000000000000000000000000000 | PROBE_CALL group=recreate|i=4|slot=22|ret=163|hex=0x00000000000000a3 | POC_T22 hex=0x00000000000000a3|sval=163 | PROBE_CALL group=recreate|i=0|slot=18|ret=159|hex=0x000000000000009f | POC_T20 hex=0x00000000000000a1|sval=161 | VERDICT 366 | POC_T18 hex=0x000000000000009f|sval=159 | PROBE_CALL group=recreate|i=5|slot=23|ret=164|hex=0x00000000000000a4 -> C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-195000-returned.log
 2026-12-12 19:50:00 PROBE_RUNNER done (stopped early)
 PROBE                  OUTCOME          TRY    SCORE  SUMMARY
 ----------------------------------------------------------------------------------------------------------------------

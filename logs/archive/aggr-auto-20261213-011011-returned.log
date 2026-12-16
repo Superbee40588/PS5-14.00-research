@@ -1,4 +1,4 @@
-﻿>> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+﻿>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon SETTER_RETURN pass=2|returned=1
 [LOG] beacon PIVOT_POST pivot=0x00000007ef9ce678|result=0x0000010100000000|delta=0
 [LOG] beacon POC ret=0x0000000000000005
@@ -30,7 +30,7 @@
 [LOG] beacon KR_HEX @160=c055550a64d8ffffc055550a64d8ffff10c3349bffffffffd0b5a2a580ffffff
 [LOG] beacon VERDICT 257
 [LOG] beacon POC_R9 hex=0xffffffffffffffff|sval=0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon PROBE_BUF name=keyaddr|err=write outside stage arena
 [LOG] beacon KR_HEX @0c0=0000000000000000ff1c00000000adde000001000000adde000002000000adde
 [LOG] beacon KR_KPTR @0x138=0xffffffff99f6d910

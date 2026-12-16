@@ -32,7 +32,7 @@ class DeliveryTests(unittest.TestCase):
         self.root_patch = patch.object(server, 'ROOT', SITE / 'release')
         self.root_patch.start()
         self.addCleanup(self.root_patch.stop)
-        self.collector = server.Collector(('127.0.0.1', 0), self.temporary.name,
+        self.collector = server.Collector(('<redacted-ip>', 0), self.temporary.name,
                                           public_origin='https://marwanmohamed.ca')
         self.addCleanup(self.collector.server_close)
         self.session = str(uuid.uuid4())
@@ -211,7 +211,7 @@ class HttpWorkflowTests(unittest.TestCase):
         self.root = patch.object(server, 'ROOT', SITE / 'release')
         self.root.start()
         self.addCleanup(self.root.stop)
-        self.collector = server.Collector(('127.0.0.1', 0), self.temporary.name,
+        self.collector = server.Collector(('<redacted-ip>', 0), self.temporary.name,
                                           public_origin='https://marwanmohamed.ca')
         self.thread = threading.Thread(target=self.collector.serve_forever, daemon=True)
         self.thread.start()
@@ -228,7 +228,7 @@ class HttpWorkflowTests(unittest.TestCase):
         self.thread.join(3)
 
     def request(self, method, path, body=None, headers=None):
-        connection = http.client.HTTPConnection('127.0.0.1', self.collector.server_port, timeout=3)
+        connection = http.client.HTTPConnection('<redacted-ip>', self.collector.server_port, timeout=3)
         request_headers = {'Host': 'marwanmohamed.ca', 'Origin': 'https://marwanmohamed.ca',
                            'User-Agent': 'Mozilla/5.0 (PlayStation; PlayStation 5/13.60)',
                            'X-Real-IP': '192.0.2.22', 'Content-Type': 'application/json'}

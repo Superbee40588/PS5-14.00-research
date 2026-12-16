@@ -39,7 +39,7 @@ Request used by `payload.probe25.js` (and by probes 21/22/23):
 ```
 rtm_msglen = 0x1f0, rtm_version = 5, rtm_type = 4 (RTM_GET)
 rtm_addrs  = 0x41 (RTA_DST | RTA_AUTHOR), rtm_seq = 0x1234
-+0x098: DST   sa_len = 0x58, AF_INET, 127.0.0.1
++0x098: DST   sa_len = 0x58, AF_INET, <redacted-ip>
 +0x0f0: AUTHOR sa_len = 0xff, AF_INET6, 28 bytes of 0xdead........ markers
 remaining bytes 0xaa
 ```
@@ -70,7 +70,7 @@ pid 204):
 | 0x1c8 | — | end of message | `recvfrom` returns 0x1c8 |
 
 So the reply is the **IPv4 default route** (0.0.0.0/0 via 192.0.2.17,
-ifindex 3, RTF_STATIC), not the 127.0.0.1 host route that the request asked
+ifindex 3, RTF_STATIC), not the <redacted-ip> host route that the request asked
 for. The radix matchaddr for the supplied dst falls through to 0/0 in the
 WebContent fib (no 127/8 entry there, or the 0x58-length dst sockaddr is
 normalised away). This is worth knowing when choosing a dst to leak a larger
@@ -490,7 +490,7 @@ kernel pointers, proving the deembed/over-read is the source.
    (RTF_UP|RTF_GATEWAY|RTF_STATIC|RTF_DONE = 0x1|0x2|0x800|0x40); `rtm_addrs`
    is `0x47` at `+0x0c`.
 3. The reply describes the **IPv4 default route** (0.0.0.0/0 via
-   192.0.2.17, ifindex 3), not 127.0.0.1/8.
+   192.0.2.17, ifindex 3), not <redacted-ip>/8.
 4. The leak is **not module space**; it is the main kernel image translated
    by the boot slide (`+0x43080000` on the captured boot). Kernel image base
    `0xffffffffc3080000`, text base `0xffffffffc3290000`.

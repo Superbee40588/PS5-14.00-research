@@ -86,7 +86,7 @@
 [LOG] beacon PROBE_CALL group=d0|i=0|slot=34|ret=0|hex=0xffffffffffffffff
 [LOG] beacon POC_T33 hex=0x00000000000000a6|sval=166
 [LOG] beacon KR_KPTR @0x170=0xffffffff908dc310
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon PROBE_CALL group=d9e|i=0|slot=37|ret=0|hex=0xffffffffffffffff
 [LOG] beacon KR_HEX @020=00000000000000000000000000000000dc050000000000000000000000000000
 [LOG] beacon KR_HEX @140=0800000000000000d64326df9d2cfe110058c1020994ffff0004000000000000

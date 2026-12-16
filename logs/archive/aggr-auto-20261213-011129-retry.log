@@ -16,6 +16,6 @@
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x0000001001a140d0
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

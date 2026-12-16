@@ -50,7 +50,7 @@
 [LOG] beacon PROBE_CALL i=14|slot=30|ret=0|hex=0x0000000000000000
 [LOG] beacon POC_R4 hex=0xffffffffffffffff|sval=0
 [LOG] beacon PROBE_CALL i=9|slot=25|ret=0|hex=0x0000000000000000
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon PROBE_CALL i=12|slot=28|ret=0|hex=0x0000000000000000
 [LOG] beacon PROBE_CALL i=25|slot=41|ret=0|hex=0x0000000000000000
 [LOG] beacon POC_T22 hex=0x0000000000000000|sval=0
@@ -68,10 +68,10 @@
 [LOG] beacon PROBE_CALL i=34|slot=50|ret=0|hex=0x0000000000000000
 [LOG] beacon POC_DUMP n=53
 [LOG] beacon PROBE_CALL i=15|slot=31|ret=0|hex=0x0000000000000000
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon KR_HEX @120=01000000000000000000000000000000000000000000000010d9e2d8ffffffff
 [LOG] beacon POC_R0 hex=0x0000000000000175|sval=373
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon PROBE_CALL i=8|slot=24|ret=0|hex=0x0000000000000000
 [LOG] beacon PROBE_CALL i=29|slot=45|ret=0|hex=0x0000000000000000
 [LOG] beacon POC_T26 hex=0x0000000000000000|sval=0

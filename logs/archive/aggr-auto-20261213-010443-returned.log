@@ -42,6 +42,6 @@
 [LOG] beacon PIVOT_POST pivot=0x00000007ef566678|result=0x000000f700000000|delta=0
 [LOG] beacon SETTER_RETURN pass=1|returned=1
 [LOG] beacon LOG [+] pid = 247
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon STRING_PRE tag=CAL|hits=0|valid=1|header=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

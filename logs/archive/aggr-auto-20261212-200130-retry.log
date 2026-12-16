@@ -50,7 +50,7 @@
 [LOG] beacon KR_KPTR @0x180=0xffffffff8da88650
 [LOG] beacon POC_R10 hex=0xffffffffffffffff|sval=0
 [LOG] beacon PROBE_CALL group=msGONE|i=0|slot=23|ret=0|hex=0xffffffffffffffff
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>
 [LOG] beacon KR_KPTR @0x110=0xffffffff8d763db7
 [LOG] beacon POC ret=0x0000000000000005
 [LOG] beacon PROBE_CALL group=msINV|i=0|slot=18|ret=0|hex=0xffffffffffffffff

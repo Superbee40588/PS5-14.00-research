@@ -12,7 +12,7 @@
 2026-12-12 19:55:09 staged P21_namedobj_gen_forge_free (probe=batch, reload=4500ms)
 2026-12-12 19:55:09 run P21_namedobj_gen_forge_free attempt 3: waiting for console page load
 2026-12-12 19:55:09 waiting for a page load... if the User's Guide is hung, reopen it once now.
-2026-12-12 19:55:29 RETURNED P21_namedobj_gen_forge_free: PROBE_CALL group=dmax64|i=0|slot=41|ret=0|hex=0xffffffffffffffff | POC_T29 hex=0x00000000000000a2|sval=162 | PROBE_CALL group=delG2|i=0|slot=19|ret=0|hex=0xffffffffffffffff | POC_T17 hex=0x0000000000000000|sval=0 | POC_T38 hex=0xffffffffffffffff|sval=0 | VERDICT 396 | PROBE_CALL group=delG0|i=0|slot=17|ret=0|hex=0x0000000000000000 | POC_T22 hex=0xffffffffffffffff|sval=0 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-195529-returned.log
+2026-12-12 19:55:29 RETURNED P21_namedobj_gen_forge_free: PROBE_CALL group=dmax64|i=0|slot=41|ret=0|hex=0xffffffffffffffff | POC_T29 hex=0x00000000000000a2|sval=162 | PROBE_CALL group=delG2|i=0|slot=19|ret=0|hex=0xffffffffffffffff | POC_T17 hex=0x0000000000000000|sval=0 | POC_T38 hex=0xffffffffffffffff|sval=0 | VERDICT 396 | PROBE_CALL group=delG0|i=0|slot=17|ret=0|hex=0x0000000000000000 | POC_T22 hex=0xffffffffffffffff|sval=0 -> C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-195529-returned.log
 2026-12-12 19:55:29 PROBE_RUNNER done (stopped early)
 PROBE                  OUTCOME          TRY    SCORE  SUMMARY
 ----------------------------------------------------------------------------------------------------------------------

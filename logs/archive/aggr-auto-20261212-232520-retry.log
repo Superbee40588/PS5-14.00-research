@@ -3,7 +3,7 @@
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797136116597 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797136116597 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797136116597 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10[LOG] GET /document/en/ps5/src/native/boot.js?v=1797136116597 200
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>[LOG] GET /document/en/ps5/src/native/boot.js?v=1797136116597 200
 
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797136116597 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797136116597 200
@@ -26,4 +26,4 @@
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
 [LOG] beacon CAL_TARGET page0=0x0000001001310000|slot=0|table=0x00000010013100d0
 [LOG] beacon CTX_SCAN tag=CAL_POST|mode=second|hits=|baseline=1700|scanned=1700|unexpected=
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

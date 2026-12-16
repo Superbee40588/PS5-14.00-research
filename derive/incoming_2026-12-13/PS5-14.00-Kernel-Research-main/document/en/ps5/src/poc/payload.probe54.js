@@ -1,5 +1,5 @@
 // CVE-2026-127748 attempt with working TCP and a real scratch file.
-// bind 127.0.0.1:0 -> listen -> getsockname -> connect.
+// bind <redacted-ip>:0 -> listen -> getsockname -> connect.
 // file: /system_tmp first, /user/home fallback; first success takes fd 9.
 // sendfile(9 -> 8, 1000) then send(MSG_OOB) then filler, then read back fd 9.
 function poc_run() {

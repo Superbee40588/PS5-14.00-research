@@ -487,7 +487,7 @@ class RuleEngine2:
                 except socket.error:
                     print(">> Could not get your IP address from your " \
                           "DNS Server.")
-                    self_ip = '127.0.0.1'
+                    self_ip = '<redacted-ip>'
                 ips[ips.index(ip)] = self_ip
         return ips
 

@@ -13,4 +13,4 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOAD_ENTER arm=trigger
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=0
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>

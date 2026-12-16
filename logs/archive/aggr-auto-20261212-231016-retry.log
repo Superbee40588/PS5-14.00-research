@@ -4,7 +4,7 @@
 [LOG] GET /document/en/ps5/src/core.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797135214949 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797135214949 200
@@ -12,7 +12,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797135214949 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797135214949 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed

@@ -22,6 +22,6 @@
 [LOG] beacon CAL_ADD_ENTER set=0|table=0x000000100130c0d0
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1515|want=1546
 [LOG] beacon WINNER idx=10|table=0x000000100130b490|wrapper=0x0000001001386130|tableOff=0x0000000000003490|stringIdx=1546|dashIdx=1547
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon RESOLVE faces=2
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

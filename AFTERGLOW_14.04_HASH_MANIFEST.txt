@@ -1,0 +1,42 @@
+﻿# AFTERGLOW 14.04 hash manifest
+# Generated: 2026-12-12 00:58:xx local (audit snapshot 20261212-005803)
+# Algorithm: SHA-256
+# NOTE: host-20261211-164239.out.log was actively written by host process; hash below is of the read-only snapshot copy.
+
+c10cb9286740a53e10176e1c7ed17c848561310518afad48164df78b545ef709  2270  2026-12-12 00:49:28  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-004928-retry.log
+67ca96f733a375f968975b0027bad1b039dcfe095319432a8c10421c579f9b2e  1377  2026-12-12 00:49:39  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-004939-retry.log
+a70dc4185258ee085ac665491f4992bfd1ce2dfc37a424bd376d3a115be761fc  4690  2026-12-12 00:51:02  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005102-returned.log
+da42058e45bc47505b3fde346d47782d7ab5f7ff32148d8a290b07cad047db6e  1413  2026-12-12 00:51:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005113-retry.log
+ccd18ac102363eb29fa8f0018b1624f92ae61fa9e4d952e131950268b4839eeb  2316  2026-12-12 00:51:23  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005123-retry.log
+8197ef964451c2994426e07c805597f453a64637c33dd0bbdf0c56a3e4d5120d  1413  2026-12-12 00:51:35  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005135-retry.log
+a1ee87af538d4a2199a5b8bd810a560cd036fa1bdc954a53e7204e09c8d265c9  4132  2026-12-12 00:52:59  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005259-hang.log
+681e737d2c4f3f1101d1708b38d2d91d2aaad4f184cdd1285dfc40e2b92e21ba  1413  2026-12-12 00:54:02  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005402-retry.log
+1852ae388a186212b3bca9955c2b65eb93d11fa74ccdd4f808c4826b763c2fd2  1413  2026-12-12 00:54:14  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005414-retry.log
+9728d3749fcb32713e01347d3f75a1538fb2a0eec585c6f56c74f715ed3395a0  4179  2026-12-12 00:55:58  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005558-hang.log
+391eb7435ef518842a0b2783bc5df057b9f51bbf621753a9222320d27695da2b  5990  2026-12-12 00:56:52  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005652-returned.log
+4be9185e18ebf7deb4ff41f621e2d66febfe0e7b6ada100e6aac15777862d307  1413  2026-12-12 00:57:02  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005702-retry.log
+8e8f1137b4b6d1427b17756b2e31f6a9797fa03cb5f41833df3db53159216739  2228  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-auto-20261212-005713-retry.log
+0f044dafe521bb1537718fa90e77daa85b24f4701420dd6b4b65d5fa5c473c28  225  2026-12-12 00:56:52  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-orchestrator-state.json
+c519ebd63ac02e21a542f6959a89b346ea110fb88f837b781045acc78738b62c  4714  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\aggr-orchestrator-status.log
+e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855  0  2026-12-11 16:42:39  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\host-20261211-164239.err.log
+690947bee864bed0a43cb5842abca16e4f573a0619095af411dd65dab157a818  178423  2026-12-12 00:57:58  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\host-20261211-164239.out.log
+
+# Provenance copies
+37b990e9b2913357bf35dbcdce369a0cb7fc61c1d7bdeafb967c472d438e64fc  8267  2026-12-12 00:46:51  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\aggr_orchestrator.py
+a3556e0a33b7a2b24e983586bce1d17df0d23c174d8699587997448902abcea4  55344  2026-11-29 07:20:40  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\arw.js
+8d9bd3cb6bddc8536ede01281f1e43375f1f3e4573879286f693d56bd07ec19f  28132  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\boot.js
+ef6d0d387a8c84b4e9f13d024108809119bb99c5493e66e3e5a4b804786a8898  38460  2026-12-12 00:46:29  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\build_recon_stage.py
+8da6bdd669f09e72c24db7ebc5b5cc5a512eeb8c404f5b44f30e218f7a1bbbd2  5385  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\core.js
+04f68d4a16d3049344f9c5d38cb08f9812859e1b92cc61f57f84b7bb90fe0b72  7585  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\payload.js
+ef2442c62cb222f48d1a83a5632b684c96f98e47e370ab46c6928bea22d0b6e9  2811  2026-11-29 07:20:40  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\evidence-snapshot-20261212-005803\provenance\rop.js
+
+# Live files (hashed at audit time where readable; live host log was locked)
+37b990e9b2913357bf35dbcdce369a0cb7fc61c1d7bdeafb967c472d438e64fc  8267  2026-12-12 00:46:51  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\tools\aggr_orchestrator.py
+ef6d0d387a8c84b4e9f13d024108809119bb99c5493e66e3e5a4b804786a8898  38460  2026-12-12 00:46:29  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\tools\build_recon_stage.py
+04f68d4a16d3049344f9c5d38cb08f9812859e1b92cc61f57f84b7bb90fe0b72  7585  2026-12-12 00:57:13  C:\ps5-derive\research-1400\web-recon\document\en\ps5\src\poc\payload.js
+8d9bd3cb6bddc8536ede01281f1e43375f1f3e4573879286f693d56bd07ec19f  28132  2026-12-12 00:57:13  C:\ps5-derive\research-1400\web-recon\document\en\ps5\src\native\boot.js
+8da6bdd669f09e72c24db7ebc5b5cc5a512eeb8c404f5b44f30e218f7a1bbbd2  5385  2026-12-12 00:57:13  C:\ps5-derive\research-1400\web-recon\document\en\ps5\src\core.js
+ef2442c62cb222f48d1a83a5632b684c96f98e47e370ab46c6928bea22d0b6e9  2811  2026-11-29 07:20:40  C:\ps5-derive\research-1400\web-recon\document\en\ps5\src\native\rop.js
+a3556e0a33b7a2b24e983586bce1d17df0d23c174d8699587997448902abcea4  55344  2026-11-29 07:20:40  C:\ps5-derive\research-1400\web-recon\document\en\ps5\src\webkit\arw.js
+c519ebd63ac02e21a542f6959a89b346ea110fb88f837b781045acc78738b62c  4714  2026-12-12 00:57:13  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\aggr-orchestrator-status.log
+0f044dafe521bb1537718fa90e77daa85b24f4701420dd6b4b65d5fa5c473c28  225  2026-12-12 00:56:52  C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\aggr-orchestrator-state.json

@@ -32,4 +32,4 @@
 [LOG] beacon POC_R9 hex=0xffffffffffffffff|sval=0
 [LOG] beacon KR_HEX @080=0000000000000000000000000000000000000000000000001002000000000000
 [LOG] beacon KR_HEX @000=c801050403000000430800004700000050010000341200000000000000000000
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

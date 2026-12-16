@@ -4,7 +4,7 @@
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797137149394 200
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797137149394 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797137149394 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797137149394 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797137149394 200
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x001000aa
@@ -46,4 +46,4 @@
 [LOG] beacon READER_MODULE module=0x000000082a690000
 [LOG] beacon ROUNDTRIP_GATE ap=0x000000082d7d5ab0|slot2=0x000000082ae70b60|capture=0x000000082d1481fb|pivot=0x000000082d14821e|exact=1
 [LOG] beacon PACKED_SELF_READ branch=string|idx=1512|weakTarget=0x0000001001ae7940|backingTarget=0x00000010003e4ff0|backing=0x0000001000382640|markerTarget=0x00000010003826e8|markerExpected=28000063000000000000000000000000|markerRead=28000063000000000000000000000000|packedA=0x0000001000382690|packedRestored=1|checks=72|faceCleanup=1|cacheEntryRetained=1|oneLoadOnly=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

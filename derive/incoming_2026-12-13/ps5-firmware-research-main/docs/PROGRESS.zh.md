@@ -13,7 +13,7 @@
 - 定位: PS5 WebKit 漏洞利用"离线化"——AppCache 缓存 exploit 页面 + 主屏快捷方式(WKAL00001),
   装完后完全离线, 摆脱第三方 DNS 服务器依赖。FW 7.00–13.60, 双链 Poops/Relapse。
 - 核心机制:
-  - 原生 C 安装器 ELF(libmicrohttpd, 仅绑 127.0.0.1:18181): 先杀旧实例(sysctl
+  - 原生 C 安装器 ELF(libmicrohttpd, 仅绑 <redacted-ip>:18181): 先杀旧实例(sysctl
     KERN_PROC_ALL 扫 ki_tdname@447) → 起 HTTP → 拉起浏览器 → 缓存完成才装快捷方式;
   - **manifest 属性门控**: 未选 exploit 前服务器把 HTML 里 `manifest="/cache.appcache"`
     原位替换成等长空格, 阻止 AppCache 提前启动(AppCache 见属性即启动, JS 拦不住);
@@ -126,7 +126,7 @@
 stripped 纯 RE, 核心发现:
 
 1. **它不是监听者**: 动态导入表仅 `recv`(无 socket/bind/listen/accept)。
-   监听在 exploit 侧(WebKit 进程 ROP 原始 syscall 绑 127.0.0.1:9021),
+   监听在 exploit 侧(WebKit 进程 ROP 原始 syscall 绑 <redacted-ip>:9021),
    "仅本机"由绑定 loopback 实现; 与 remote-loader 的 autoload.js/elfldr-check.js
    纯 syscall 写法互证;
 2. 接收协议: 64B 定长头(recv MSG_DONTWAIT)+变长体分帧, realloc 增长;

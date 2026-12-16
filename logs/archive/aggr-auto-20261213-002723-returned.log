@@ -20,4 +20,4 @@
 [LOG] beacon PC_PRE pass=0|mode=capture|target=0x00000008133ac1fb|stage=0x00000010002a9000
 [LOG] beacon SETTER_RETURN pass=0|returned=1
 [LOG] beacon VERDICT 89
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>

@@ -55,9 +55,9 @@
 | [`probe49`](payload.probe49.js) | Canary: does the one-stack-argument call path return? sendfile(0,0,0,0,0,0,flags=0) must fail immediately (fd 0 is not a vnode), then getuid must run. Both results appear only if the chain returns. |
 | [`probe50`](payload.probe50.js) | Does a call with a stack argument return correctly? No sendfile here. uid_stk: getuid with stack_args[0] -> exercises pop_rdi/arg/resume path. uid_plain: control. |
 | [`probe51`](payload.probe51.js) | Isolate the non-sendfile part of the CVE-2026-127748 chain. socket=5, cli=6 (created SOCK_NONBLOCK so connect cannot block), file=7. No sendfile: if this returns, the file/TCP setup is fine and sen... |
-| [`probe52`](payload.probe52.js) | TCP with getsockname + fd fingerprinting. bind 127.0.0.1:0 -> listen -> getsockname into a shared sockaddr -> connect. fstat 5..9 into 0x100 buffers to find a regular file for sendfile. |
+| [`probe52`](payload.probe52.js) | TCP with getsockname + fd fingerprinting. bind <redacted-ip>:0 -> listen -> getsockname into a shared sockaddr -> connect. fstat 5..9 into 0x100 buffers to find a regular file for sendfile. |
 | [`probe53`](payload.probe53.js) | Filesystem recon: list /, /user, /data, /app0 with getdents. fd 5 is the first free fd; 6/7 are pre-existing, so later opens take 8,9,10. |
-| [`probe54`](payload.probe54.js) | CVE-2026-127748 attempt with working TCP and a real scratch file. bind 127.0.0.1:0 -> listen -> getsockname -> connect. file: /system_tmp first, /user/home fallback; first success takes fd 9. |
+| [`probe54`](payload.probe54.js) | CVE-2026-127748 attempt with working TCP and a real scratch file. bind <redacted-ip>:0 -> listen -> getsockname -> connect. file: /system_tmp first, /user/home fallback; first success takes fd 9. |
 | [`probe55`](payload.probe55.js) | Which directories are writable? access(path, W_OK=2) for candidates. |
 | [`probe56`](payload.probe56.js) | Resolve the app directory with randomized_path(0,...), open it, list it, and try openat() for common filenames. |
 | [`probe57`](payload.probe57.js) | List the app dir's common/ subdir and try creating a scratch file there. |
@@ -86,7 +86,7 @@
 | [`probe80`](payload.probe80.js) | free_stack v4: MAP_SHARED vnode mapping (no shadow) + anon top page for the thread sentinel/chain. Frees font pindexes 0..3; marker proves the thread ran; a /dev/zero spray tests page reuse. |
 | [`probe81`](payload.probe81.js) | Confirm the setsockopt sopt_name bit-23 filter bypass. Normal IPV6_JOIN_GROUP is swallowed (returns 0 without joining); with bit 23 the real handler runs, so a non-multicast group (::1) must return... |
 | [`probe82`](payload.probe82.js) | IPv4 membership via the bit-23 bypass: IP_ADD_MEMBERSHIP (0/12), mreq 8 bytes. A real join returns 0 and a duplicate returns EADDRINUSE; normal is swallowed. |
-| [`probe83`](payload.probe83.js) | IPv4 membership with imr_interface=127.0.0.1 via the bit-23 bypass. |
+| [`probe83`](payload.probe83.js) | IPv4 membership with imr_interface=<redacted-ip> via the bit-23 bypass. |
 | [`probe84`](payload.probe84.js) | Fresh IPv4 group 239.1.1.1 on lo0 via the bit-23 bypass. |
 | [`probe85`](payload.probe85.js) | Fill the IPv4 membership array (31) and trigger the 31->63 imo_grow on the 32nd join; then leave one group. Low risk: no allocation failure is forced. |
 | [`probe86`](payload.probe86.js) | Bounded imo_grow exhaustion attempt, run AFTER boot from main.js. Pressure: N sockets x 63 IPv4 groups on lo0 via the bit-23 bypass, then a target socket grows 31->63. Logs via beacon; no forced fa... |

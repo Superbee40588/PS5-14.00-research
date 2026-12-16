@@ -223,6 +223,194 @@ Using the symbol map (`syncache_expand 0xffffffff80549540`,
   and read whether it takes a reference; then check the reverse on teardown.
 
 
+### TCP-side trace, part 2 (14.22 ELF, 2026-12-15)
+
+`tcp_usr_listen` located by content at `0xffffffff80ae8c50` (it calls
+`solisten_proto_check` `0xffffffff80711250` and `solisten_proto`
+`0xffffffff80711270`). What it does:
+
+1. `inp = [so+0x18]` (so_pcb); `tp = [inp+0x30]` (inp_ppcb) is saved.
+2. `test byte [inp+0x6f], 5` -> EINVAL (INP_TIMEWAIT|INP_DROPPED).
+3. `solisten_proto_check(so)` -> EINVAL.
+4. If `inp_lport [inp+0xc6] == 0`, the bind path runs.
+5. `tcp_state_change(tp, TCPS_LISTEN)` - `0xffffffff80cece80` reads
+   `t_state` at `[tp+0x38]` and updates per-state stats. The *existing* tp
+   is converted to LISTEN **in place**.
+6. `solisten_proto(so, backlog)`, then `[inp+0x298] = 0x4a0e`,
+   `[inp+0x21c] |= 0x1000`, and `|= 0x3000` more when `so_options & 0x20000`
+   (SS_ASYNC).
+
+There is **no `tcp_detach`/`tcp_close` call anywhere in the function.** So
+after FIN_WAIT_2 -> `shutdown(SHUT_RDWR)` -> `listen()`, the socket is a
+listener whose tp is the old connection's tcpcb flipped to TCPS_LISTEN -
+while `tcp_usrclosed`'s `t_state == FIN_WAIT_2` branch has already armed
+TT_2MSL. Both the 2MSL timer (`tcp_timer_2msl` -> `tcp_close` on a tp that
+is now "listening") and a completing SYN (`syncache_expand` inheriting from
+this tp, `sonewconn` queueing) then operate on that franken-state. This is
+the TCP-side mechanism the same-port-reconnect crash needs; it also
+explains why `listen` inside the shutdown window is the destructive shape.
+
+### `inpcb+0x120` inheritance is a deep copy, not a reference (closed)
+
+Single caller of `0xffffffff808415f0`: `0xffffffff80549eb7` in
+`syncache_expand`. The callee allocates a fresh 0xd0-byte object and fills
+it from the source via `0xffffffff80841680`, which re-allocates and copies
+every non-null sub-field (the mbuf data at +0x10/+0x18, arrays at
++0x60/+0x68/+0x70/+0xb8, ...). No source pointer is ever stored into the
+destination. At the call site, `[listener so+0x18]` = inp and
+`[inp+0x120]` = `in6p_options` (IPv6 pktopts): the listener keeps
+ownership, the new connection gets an independent copy (NULL on allocation
+failure). The earlier "resource pointer moves from old tp to new tp -> UAF"
+hypothesis is **disproven**; this path is not the crash.
+
+The same inheritance block also merges `inp_flags`:
+`newinp->inp_flags |= listener_inp->inp_flags & 0xc0ff4487`. Decoded
+against 11.0-era flag values, the mask is the receive-option set
+(INP_RECVOPTS|INP_RECVRETOPTS|INP_RECVDSTADDR|INP_RECVIF|INP_RECVTTL|
+INP_RECVTOS plus Sony bits) - the standard control-options inheritance for
+an accepted socket. It does **not** include INP_TIMEWAIT (0x01000000) or
+INP_DROPPED (0x04000000), so it cannot propagate the converted listener's
+disconnect state into the new connection. Also benign.
+
+### The 2MSL timer on the converted tp (14.22 ELF, 2026-12-15)
+
+`tcp_timer_activate` (`0xffffffff8052a180`) dispatches timer bits through a
+jump table (`0xffffffff815faffc`): TT_2MSL (bit 0x10) -> thunk
+`0xffffffff804693a0` -> **`tcp_timer_2msl` = `0xffffffff80529730`**.
+
+Its entry path:
+- locks `inp+0x180`, reads `[inp+0xf8]` (timer state word): if bit 1 is not
+  set, it unlocks and returns - no work;
+- clears bit 1, then `test byte [inp+0x6f], 5` (INP_TIMEWAIT|INP_DROPPED) and
+  bails on either;
+- otherwise it computes the remaining 2MSL idle time from `tp+0x208`,
+  `tp+0x20c`, `tp+0xac` and the global defaults: if time remains it re-arms
+  the same callout (`callout_reset` with `rcx = 0xffffffff804693a0`);
+- on timeout it calls `0xffffffff80cecf10` - **`tcp_close`** - which takes
+  `inp = [tp+0x30]`, calls `0xffffffff80585440` on it (in_pcbdrop: set
+  INP_DROPPED, unhash), zeroes `t_state` at `[tp+0x38]`, calls
+  `soisdisconnected(so)` (`0xffffffff80716690`, via `[inp+0x58]` =
+  inp_socket), and if `INP_SOCKREF` (0x08000000) is set, clears it and
+  releases the socket reference.
+
+**Correction after anchoring the function boundary:** `tcp_close` is
+`0xffffffff80cecf10`..`0xffffffff80ced02c` (0x120 bytes, ends in `ret` +
+nops). It does **not** clear `inp->inp_ppcb` and does **not** free the
+tcpcb - it returns the tp to the caller. So the 2MSL timer path leaves
+the inp DROPPED/unhashed and the socket DISCONNECTED, but does not free
+the tcpcb while the listener still points at it. The earlier
+"delayed UAF" wording was too strong; this is consistent with P118's
+observed survival, and the timer path is now a weak lead, not a UAF
+candidate. The same-port reconnect triple fault still has no explained
+mechanism.
+
+### syncache_expand's use of the stale listener tp (14.22 ELF, 2026-12-15)
+
+Anchored reading of the post-`sonewconn` block (`0xffffffff8054a2ac` onward):
+the new tp is set to `TCPS_SYN_RECEIVED` and initialized from the syncache
+entry, then fields are inherited from the listener's tp
+(`[[lso+0x18]+0x30]`):
+
+- the congestion-control object at `+0x240` is compared and swapped with
+  proper refcounting - `lock xadd [cc+0x70], -1` releases the old one and
+  the method callbacks at `+0x38`/`+0x40` are validated before being called;
+- flag words `[tp+0x3c] & 0x1004`, `[tp+0x21c]`, `[tp+0x298]` are copied;
+- timing integers `[tp+0x200]`, `[+0x204]`, `[+0x208]`, `[+0x20c]` are copied.
+
+Nothing here installs an unrefcounted pointer into the new connection, so
+the stale tp is consumed as integers/flags plus a properly refcounted cc
+switch. This does not explain the triple fault either; the crash mechanism
+remains open.
+
+## Console results (2026-12-15, evening)
+
+**Backlog discriminator (19:18 run, measured):** with `listen(8, 1)` the
+same-tuple reconnect completed (`CONNECT2 ok`) on the converted listener
+and the console stayed UP (ping verified minutes later), while the same
+shape with backlog 4096 (and the default) triple-faulted. The crash
+therefore requires the completed connection to be successfully inserted
+into the accept queue; the over-qlimit abort path is survivable. Next
+arms: sweep the backlog upward to find the smallest qlimit that crashes,
+and arm `accept` immediately after `CONNECT2`.
+
+**Timing correction (18:44 run, timestamped ping watcher):** `SHUT_WR2` and
+`listen` returned at 18:44:35.4, the same-tuple reconnect completed
+(`CONNECT2 ok`) at 18:44:41.8, and the console stopped answering ping at
+18:44:42.5 - **0.6 s after the reconnect, 7 s after the conversion**, with
+no data sent by the peer. So the crash is synchronous with the completed
+connection on the converted listener, NOT the 2MSL timer. The fault is in
+the SYN-completion path (syncache_expand -> sonewconn -> queue insert).
+
+**Harness bug fixed: child ROP chain overflow.** `mkChild` in
+`tools/probes.js` reserved only 0x600 bytes of chain headroom on a 0x1000
+stack. The longer arms (P134/P135/P138 - rcvbuf set+get with UDP reports
+plus the park loop) need ~200 qwords = 0x640+, so child A silently wrote
+past its stack into the next allocation and died before its first
+datagram. Fixed: STACK 0x2000, chain base at stack+0x1000 (0x1000 bytes of
+headroom). After the fix the long arms deliver full UDP telemetry.
+
+**P134 with `rcvbuf_pre=4096` (measured):** `SHUT_WR=0`, `SHUT_WR2=-1`,
+`listen=-1`, `accept=-1`, process alive. Readback confirmed the kernel
+stored 0x1000. So planting SO_RCVBUF=4096 *before* the conversion makes
+the second shutdown and the listen fail. This re-reads the earlier
+"RCVBUF=4096 survives the reconnect" result: it survived because the
+conversion never happened, not because of a queue-limit abort.
+
+**P139 (no rcvbuf lever, settle 2 s, backlog 4096) - console crash:**
+telemetry `SHUT_WR=0`, `SHUT_WR2=0`, `listen=0` (gate passed), `fcntl=2`,
+`accept=-1` (queue empty at +2 s). Connector: `CONNECT2 ok` at +8 s
+(same-tuple SYN answered by the converted listener), pokes ok for ~20 s,
+then peer RST and the console stopped answering ping (~25 s after the
+second shutdown). So the 4096 backlog did not prevent the triple fault.
+The crash timing is again in the 2MSL window, but the anchored static read
+of `tcp_close` showed no tcpcb free there, so the mechanism is still
+unattributed. Console left down; needs a power cycle.
+
+## Session 2026-12-15 late (bench tooling + abort-branch attempt)
+
+**Crash without accept [M].** P142 run: gate passed (pid 86: SHUT_WR=0,
+SHUT_RDWR=0, listen=0), connector CONNECTED, `CONNECT2 ok` at 19:45:14.8,
+ping DOWN at 19:45:15.7 (~0.9 s later) - with `accept_at=300`, so child C's
+accept is excluded. The crash is the SYN-completion path, not accept.
+
+**`sonewconn`'s real queue check [M].** At `0xffffffff807107b6`:
+`cmpl %r13d, %r12d; jbe insert` with `r13 = (so_qlimit*3)/2`, `r12 = so_qlen`
+- the abort needs `qlen > 1.5*qlimit`, not `qlen+1 > qlimit`. So P141's
+backlog=1 with an empty queue still took the insert path; its stated
+discriminator was invalid.
+
+**`solisten_proto` (`0xffffffff80711270`) [M].** `so_qlimit [so+0x70] =
+min(backlog, somaxconn)` (negative -> somaxconn), then `so_options |= 2`
+(SO_ACCEPTCONN) at `so+8`. So `listen(fd,0)` really sets qlimit=0.
+
+**Abort branch not reachable via a second connector [M].** P143
+(backlog=0) with a queue filler (`tools/tcp_fill.py`): the filler never
+completed a connection while the converted listener was up (~6 s window) -
+only the same 4-tuple gets SYN-ACKs. The converted inp is still effectively
+bound to the old tuple; a fresh-tuple SYN is not answered. So `qlen` cannot
+be raised externally; CONNECT2 again ran the insert path and crashed (gate
+passed, CONNECT2 ok at 20:07:47.9, DOWN at 20:07:49.1, ~1.2 s later).
+
+**`syncache_expand` read completed [I].** `0xffffffff80549cce`..`a2ac`:
+standard connection setup from the syncache entry (ports, flags, timestamps,
+options, error/drop paths) plus exactly two listener inheritances - the
+`inp_flags` mask 0xc0ff4487 and the `in6p_options` deep copy. No
+unrefcounted pointer, no alias. The fault mechanism is still unattributed.
+
+**`accept1` (`kern_accept4` = `0xffffffff80739890`) early rejection [M/I].**
+1. fget on the fd;
+2. `if (!(so->so_options & SO_ACCEPTCONN))` -> EINVAL (`testb $2, 8(so)`);
+3. file type check `[fp+0x20] == 0xf`;
+4. `so_state [so+0x10] & 0x20000` -> takes SOCK lock `[so+0xf0]`, clears the
+   bit, returns 0xa7 (167 - nonstandard errno, not EWOULDBLOCK);
+5. `& 0x100` (NBIO) with empty queue -> EWOULDBLOCK (0x23);
+6. `so_error [so+0x76]` -> returned and cleared;
+7. `[so+0x118] & 0x20` -> ECONNABORTED (0x35);
+8. SO_RCVTIMEO path via `[so+0x178]&0x4000`, `[so+0x188]`, `[so+0x4a8]`.
+
+**New bench tools:** `tools/elf_disasm.py` (anchored 14.22 ELF disassembly
+with symbol map), `tools/tcp_fill.py` (queue filler that reconnects on RST).
+
 ## Honest odds
 
 The SA-26:102 shape has demonstrated kernel memory corruption - the rarest

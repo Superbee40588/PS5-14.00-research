@@ -361,8 +361,8 @@ target-offset reasoning.
 | `accept` | 30 | 3 | `0xffffffff807399f0` | accept loopback peer |
 | `getsockname` | 32 | 3 | `0xffffffff8073b960` | ephemeral port |
 | `socket` | 97 | 3 | `0xffffffff80738280` | AF_INET stream |
-| `connect` | 98 | 3 | `0xffffffff80739bd0` | 127.0.0.1 |
-| `bind` | 104 | 3 | `0xffffffff80738e10` | 127.0.0.1:0 |
+| `connect` | 98 | 3 | `0xffffffff80739bd0` | <redacted-ip> |
+| `bind` | 104 | 3 | `0xffffffff80738e10` | <redacted-ip>:0 |
 | `setsockopt` | 105 | 5 | `0xffffffff8073b4f0` | SNDBUF/RCVBUF/RCVTIMEO |
 | `listen` | 106 | 2 | `0xffffffff80739160` | listen |
 | `fchmod` | 124 | 2 | `0xffffffff80b08650` | 0444 on a shm fd |
@@ -379,7 +379,7 @@ target-offset reasoning.
 ### 2.2 Sandbox notes
 
 - **Loopback TCP works.** probe64/65 used `socket(AF_INET, SOCK_STREAM)`,
-  `bind(127.0.0.1:0)`, `listen`, `getsockname`, `connect`, `accept`, and the
+  `bind(<redacted-ip>:0)`, `listen`, `getsockname`, `connect`, `accept`, and the
   whole chain completed. `sendfile` returned 0 and `sbytes=0x154e8`.
 - **`sendfile` works on a vnode fd opened `O_RDONLY`.** The handler uses
   `fget_read(... CAP_PREAD)`, so the fd only needs read+seek rights; no
@@ -578,7 +578,7 @@ Expected fds on the current harness (probe64/65 shape): `srv=5`, `cli=8`,
 |---:|---|---|---|
 | 0 | `shm_unlink` 483 | `"/probe198"` | cleanup |
 | 1 | `socket` 97 | `2,1,0` | `srv` (5) |
-| 2 | `bind` 104 | `srv, 127.0.0.1:0, 16` | 0 |
+| 2 | `bind` 104 | `srv, <redacted-ip>:0, 16` | 0 |
 | 3 | `listen` 106 | `srv, 1` | 0 |
 | 4 | `getsockname` 32 | `srv, saOut, &len` | 0, port in `saOut` |
 | 5 | `socket` 97 | `2,1,0` | `cli` (8) |

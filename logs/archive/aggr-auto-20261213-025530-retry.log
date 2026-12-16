@@ -13,4 +13,4 @@
 [LOG] beacon STRING_SCAN hits=1|idx=1518|off=28|val=0x0000001001be4340
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1516
->> DNS uef.np.dl.playstation.net. from 192.0.2.10
+>> DNS uef.np.dl.playstation.net. from <redacted-ip>

@@ -6,13 +6,13 @@
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797143793249 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797143793249 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797143793249 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100eda
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
@@ -43,4 +43,4 @@
 [LOG] beacon STAGE_LOCATED table=0x0000001001beadb0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a65980|backing=0x00000010002a9000|signature=1
 [LOG] beacon VERDICT STAGE_STOP|STRERROR_GOT
 [LOG] beacon STAGE_VALIDATE branch=string|checks=72|V1=0x0000001001a1b8a4|C1=0x0000001001a1b8f4|A1=0x0000001001a1b944|V2=0x0000001001a1b994|C2=0x0000001001a1b9e4|A2=0x0000001001a1ba34|emitBeacon=0x0000001001a1c40c
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

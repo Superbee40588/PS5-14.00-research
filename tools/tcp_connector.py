@@ -8,6 +8,7 @@ Closing early would deliver a FIN/RST and change the socket state under test.
 
 usage: tcp_connector.py <ip> <port> [bytes] [retry_seconds] [close_after] [rst]
                          [poke_interval] [connect2_after] [local_port]
+                         [rst2_after]
   retry_seconds  how long to keep trying to connect (default 60)
   close_after    seconds to keep the connection after sending (default: never)
   rst            1 = abortive close (SO_LINGER 0) so the peer sees RST
@@ -21,6 +22,10 @@ usage: tcp_connector.py <ip> <port> [bytes] [retry_seconds] [close_after] [rst]
                  matches the converted socket's still-hashed 4-tuple.
   local_port     fixed local source port for both connections (default:
                  ephemeral). Required for connect2 to reuse the 4-tuple.
+  rst2_after     if > 0, abortively close (SO_LINGER 0 -> RST) the second
+                 connection N seconds after CONNECT2 succeeded, so a queued
+                 connection is torn down from the peer side while the probe
+                 is parked on the converted listener.
 
 Markers are 16-byte records written by the probe:
   'M','K', step, 0,0,0,0,0, <8-byte value little-endian>
@@ -41,12 +46,14 @@ rst = bool(int(sys.argv[6])) if len(sys.argv) > 6 else False
 poke = float(sys.argv[7]) if len(sys.argv) > 7 else 0.0
 connect2_after = float(sys.argv[8]) if len(sys.argv) > 8 else 0.0
 local_port = int(sys.argv[9]) if len(sys.argv) > 9 else 0
+rst2_after = float(sys.argv[10]) if len(sys.argv) > 10 else 0.0
 
-def make_conn():
+def make_conn(bind_port=None):
     c = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
     c.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
-    if local_port:
-        c.bind(('', local_port))
+    bp = bind_port if bind_port else local_port
+    if bp:
+        c.bind(('', bp))
     c.settimeout(1.0)
     c.connect((ip, port))
     return c
@@ -63,9 +70,15 @@ if s is None:
     print("CONNECTOR_FAILED no listener at %s:%d" % (ip, port), flush=True)
     sys.exit(1)
 
+# The port the OS actually assigned to the first connection - the reconnect
+# must reuse exactly this one for the SYN to match the converted 4-tuple.
+first_lport = s.getsockname()[1]
+
 print("CONNECTED %s:%d at %.3f" % (ip, port, time.time()), flush=True)
 connect_at = time.time()
 connect2_done = False
+connect2_at = None
+rst2_done = False
 try:
     try:
         s.sendall(b"A" * nbytes)
@@ -90,12 +103,42 @@ try:
                 pass
             s = None
             eof = True
+            # The first socket may linger in LAST_ACK (the converted listener
+            # does not ACK its FIN), so the local port stays bound for a
+            # moment. Retry the bind/connect for a few seconds instead of
+            # giving up on the first EADDRINUSE.
+            deadline2 = time.time() + 15.0
+            last_exc = None
+            while time.time() < deadline2:
+                try:
+                    s = make_conn(first_lport)
+                    eof = False
+                    connect2_at = time.time()
+                    print("CONNECT2 %.3f ok (same-port SYN answered)" % time.time(), flush=True)
+                    break
+                except OSError as exc:
+                    last_exc = exc
+                    time.sleep(0.25)
+            if s is None:
+                print("CONNECT2 %.3f refused=%s" % (time.time(), last_exc), flush=True)
+        if rst2_after and connect2_at and not rst2_done and s is not None and time.time() - connect2_at >= rst2_after:
+            # Abortive close of the second connection: the queued connection
+            # on the converted listener is torn down from the peer side (RST)
+            # while the probe is parked. The probe's later accept() then runs
+            # against a half-destroyed queue entry.
+            rst2_done = True
             try:
-                s = make_conn()
-                eof = False
-                print("CONNECT2 %.3f ok (same-port SYN answered)" % time.time(), flush=True)
-            except OSError as exc:
-                print("CONNECT2 %.3f refused=%s" % (time.time(), exc), flush=True)
+                s.setsockopt(socket.SOL_SOCKET, socket.SO_LINGER,
+                             struct.pack('ii', 1, 0))
+            except OSError:
+                pass
+            print("RST2 %.3f abortive close of second connection" % time.time(), flush=True)
+            try:
+                s.close()
+            except OSError:
+                pass
+            s = None
+            eof = True
         if s is None:
             time.sleep(0.2)
             continue

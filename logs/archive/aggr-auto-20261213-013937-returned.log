@@ -24,5 +24,5 @@
 [LOG] beacon READER_FIELDS ap=0x0000000813c61b28|backing=0x0000001000382640|promise=0x00000010009e16c0
 [LOG] beacon POC_R0 hex=0x000000000000016d|sval=365
 [LOG] beacon WINNER idx=40|table=0x0000001001a235d0|wrapper=0x0000001001adf710|tableOff=0x00000000000035d0|stringIdx=1514|dashIdx=1515
->> DNS ps5.np.playstation.net. from 192.0.2.10
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
+>> DNS feature.api.playstation.com. from <redacted-ip>

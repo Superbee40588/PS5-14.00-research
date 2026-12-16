@@ -262,11 +262,11 @@ class Handler(BaseHTTPRequestHandler):
         host = self.headers.get('Host', '')
         if self.server.public_origin:
             parsed = urlsplit(self.server.public_origin)
-            if host == parsed.netloc and self.client_address[0] == '127.0.0.1':
+            if host == parsed.netloc and self.client_address[0] == '<redacted-ip>':
                 origin = self.headers.get('Origin')
                 return not origin or origin == self.server.public_origin
         port = self.server.server_port
-        allowed = {f'127.0.0.1:{port}', f'localhost:{port}', f'{self.server.server_address[0]}:{port}'}
+        allowed = {f'<redacted-ip>:{port}', f'localhost:{port}', f'{self.server.server_address[0]}:{port}'}
         if host not in allowed:
             return False
         origin = self.headers.get('Origin')
@@ -278,7 +278,7 @@ class Handler(BaseHTTPRequestHandler):
         return secrets.compare_digest(self.headers.get('X-Dashboard-Key', ''), self.server.dashboard_key)
 
     def client_ip(self):
-        if self.server.public_origin and self.client_address[0] == '127.0.0.1':
+        if self.server.public_origin and self.client_address[0] == '<redacted-ip>':
             try:
                 return str(ipaddress.ip_address(self.headers.get('X-Real-IP', '')))
             except ValueError:
@@ -756,7 +756,7 @@ class Handler(BaseHTTPRequestHandler):
 
 def arguments(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument('--host', default='127.0.0.1', help='Loopback default; explicitly choose laptop LAN IPv4 for PS5 tests')
+    parser.add_argument('--host', default='<redacted-ip>', help='Loopback default; explicitly choose laptop LAN IPv4 for PS5 tests')
     parser.add_argument('--port', type=int, default=8765)
     parser.add_argument('--data-dir', type=Path, default=ROOT / 'data')
     parser.add_argument('--public-origin', help='Exact HTTPS origin, accepted only from the loopback reverse proxy')
@@ -767,7 +767,7 @@ def arguments(argv=None):
         parser.error('Choose an explicit private/loopback IPv4, not a public or wildcard bind')
     if args.public_origin:
         parsed = urlsplit(args.public_origin)
-        if args.host != '127.0.0.1' or parsed.scheme != 'https' or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or not args.dashboard_key_file:
+        if args.host != '<redacted-ip>' or parsed.scheme != 'https' or not parsed.netloc or parsed.path or parsed.query or parsed.fragment or not args.dashboard_key_file:
             parser.error('Public origin requires loopback binding, an exact HTTPS origin and a dashboard key file')
     return args
 

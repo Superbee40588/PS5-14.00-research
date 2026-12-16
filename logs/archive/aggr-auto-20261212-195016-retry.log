@@ -16,4 +16,4 @@
 [LOG] beacon STRING_SCAN hits=1|idx=1517|off=28|val=0x0000001001be8420
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

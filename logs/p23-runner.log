@@ -13,7 +13,7 @@
 2026-12-12 20:04:01 run P23_msync_dmem_devpager attempt 3: waiting for console page load
 2026-12-12 20:04:01 waiting for a page load... if the User's Guide is hung, reopen it once now.
 2026-12-12 20:04:31 waiting for a page load... if the User's Guide is hung, reopen it once now.
-2026-12-12 20:04:47 RETURNED P23_msync_dmem_devpager: POC_T24 hex=0xffffffffffffffff|sval=0 | POC_T55 hex=0x0000000000000000|sval=0 | PROBE_CALL group=ms_inv3|i=0|slot=31|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=map5|i=0|slot=27|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=ms_syncinv3|i=0|slot=37|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=unmap0|i=0|slot=53|ret=0|hex=0x0000000000000000 | POC_R0 hex=0x00000000000001c0|sval=448 | POC_T36 hex=0xffffffffffffffff|sval=0 -> C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-200447-returned.log
+2026-12-12 20:04:47 RETURNED P23_msync_dmem_devpager: POC_T24 hex=0xffffffffffffffff|sval=0 | POC_T55 hex=0x0000000000000000|sval=0 | PROBE_CALL group=ms_inv3|i=0|slot=31|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=map5|i=0|slot=27|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=ms_syncinv3|i=0|slot=37|ret=0|hex=0xffffffffffffffff | PROBE_CALL group=unmap0|i=0|slot=53|ret=0|hex=0x0000000000000000 | POC_R0 hex=0x00000000000001c0|sval=448 | POC_T36 hex=0xffffffffffffffff|sval=0 -> C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\logs\archive\probe-20261212-200447-returned.log
 2026-12-12 20:04:47 PROBE_RUNNER done (stopped early)
 PROBE                  OUTCOME          TRY    SCORE  SUMMARY
 ----------------------------------------------------------------------------------------------------------------------

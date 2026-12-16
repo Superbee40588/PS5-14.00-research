@@ -52,7 +52,7 @@ reject `SS_ISDISCONNECTED`.
 `tcp_accept_shutdown_listen` in tools/probes.js:
 socket(5) -> bind 0.0.0.0:33831 -> listen(5,4) -> accept -> 8, then
 shutdown(8, SHUT_RDWR) -> listen(8,1).
-The PC side runs `tools/tcp_connector.py 192.168.1.184 33831 8192` which
+The PC side runs `tools/tcp_connector.py <redacted-ip> 33831 8192` which
 queues 8 KiB on the accepted socket. `spec.stage = "race"` switches to a
 thr_new child looping `listen(8)` while the parent calls `shutdown(8)`.
 

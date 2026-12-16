@@ -285,7 +285,7 @@ the callout; the **first** is the peer stored in `owner+0x448`.
 No `+0x444` trick needed; the free is inside the kernel timer, the use is
 our syscall, and both are on different CPUs by construction.
 
-1. Listener `Ls` on 127.0.0.1; `T=connect(Ls)`; `A=accept(Ls)`; leave `A`
+1. Listener `Ls` on <redacted-ip>; `T=connect(Ls)`; `A=accept(Ls)`; leave `A`
    open so it never sends a FIN. `T` is ESTABLISHED.
 2. `socketpair(U,P)`; `netcontrol(1, 0x20000024, {fdU, fdT, -1}, 12)` →
    `T+0x448=U`, `U+0x448=T`, `T+0x444=fdU`; callout not armed.

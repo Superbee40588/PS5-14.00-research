@@ -13,4 +13,4 @@
 [LOG] beacon STRING_SCAN hits=1|idx=1518|off=28|val=0x0000001002ef0160
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1546
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1518|want=1546
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>

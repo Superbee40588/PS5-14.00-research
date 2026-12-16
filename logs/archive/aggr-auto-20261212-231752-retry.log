@@ -6,4 +6,4 @@
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100b54
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

@@ -463,7 +463,7 @@ and `research/subagent_imo_grow_design.md`; the ioctl first pass is in
    `payload.probe103.js` (**selected, benign**) does `MCAST_JOIN_GROUP (80)`
    with `struct group_req {u32 ifindex; sockaddr_storage group}` then
    `IP_MSFILTER (74)` with the same ifindex/group for ifindex 1..4 (group
-   232.1.1.1, source 127.0.0.1). **Probe103 result:** join1..4=0 and
+   232.1.1.1, source <redacted-ip>). **Probe103 result:** join1..4=0 and
    msf1..4=0, `errno=0` — the handler reaches the 128-byte malloc/copyin.
    **Correction:** 11.4 frees the kss after parsing, so it is a *transient*
    reclaim during the setsockopt, not a persistent one. `payload.probe104.js`

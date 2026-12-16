@@ -7,12 +7,12 @@
 [LOG] GET /document/en/ps5/src/firmware/impl.js?v=1797148176449 200
 [LOG] GET /document/en/ps5/src/webkit/arw.js?v=1797148176449 200
 [LOG] GET /document/en/ps5/src/native/boot.js?v=1797148176449 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/native/rop.js?v=1797148176449 200
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797148176449 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797148176449 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797148176449 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon SETUP independentContexts=1700|pregrown=1|dash=10|headers=0,32|sets=3|getterPairs=1700|thenStages=12|postChecks=72|controls=ok
 [LOG] beacon LOG [+] trigger armed
@@ -32,4 +32,4 @@
 [LOG] beacon WINNER idx=40|table=0x0000001001a13350|wrapper=0x0000001001ad37c0|tableOff=0x0000000000003350|stringIdx=1516|dashIdx=1517
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

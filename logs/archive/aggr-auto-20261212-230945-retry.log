@@ -5,4 +5,4 @@
 [LOG] beacon RESOLVE faces=2
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOG [+] trigger armed
->> DNS feature.api.playstation.com. from 192.0.2.10
+>> DNS feature.api.playstation.com. from <redacted-ip>

@@ -24,5 +24,5 @@
 [LOG] beacon CAL_TARGET page0=0x0000001001a24000|slot=0|table=0x0000001001a240d0
 [LOG] beacon STRING_SCAN hits=1|idx=1517|off=28|val=0x0000001001bf4310
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1

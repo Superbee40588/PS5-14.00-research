@@ -49,7 +49,7 @@ Write-Host "`n== LAN address =="
 Write-Host $Ip
 
 Write-Host "`n== DNS =="
-nslookup manuals.playstation.net 127.0.0.1 2>&1 | Select-Object -Last 6
+nslookup manuals.playstation.net <redacted-ip> 2>&1 | Select-Object -Last 6
 
 Write-Host "`n== HTTPS =="
 $paths = @(
@@ -60,6 +60,6 @@ $paths = @(
     "/document/en/ps5/src/webkit/arw.js"
 )
 foreach ($p in $paths) {
-    $code = curl.exe -k -s -o NUL -w "%{http_code}" "https://127.0.0.1:$Port$p"
+    $code = curl.exe -k -s -o NUL -w "%{http_code}" "https://<redacted-ip>:$Port$p"
     "$code $p"
 }

@@ -5,6 +5,6 @@
 [LOG] beacon LOG [-] verdict: INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon VERDICT INCONCLUSIVE_THENABLE_TABLE_RANGE
 [LOG] beacon LOG [+] trigger armed
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] beacon RESOLVE faces=2
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

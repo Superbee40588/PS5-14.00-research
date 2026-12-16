@@ -2,7 +2,7 @@
 //
 // Validates the race's inputs without risking a double free:
 //   round 0: listen = socket(AF_INET, SOCK_STREAM, 0)
-//   round 1: bind(127.0.0.1:0) / getsockname / listen(1)
+//   round 1: bind(<redacted-ip>:0) / getsockname / listen(1)
 //   round 2: client = socket(AF_INET, SOCK_STREAM, 0)
 //   round 3: connect / accept / SO_LINGER(1,1)
 //   round 4: reqs[2].fd = client; aio_submit_cmd(MULTI_READ, reqs, 3);
@@ -65,7 +65,7 @@ function poc_prepare() {
   p188_info_len = malloc(4);
   p188_addr_len = malloc(4);
 
-  // sockaddr_in: sin_len=0, sin_family=AF_INET, sin_port=0, sin_addr=127.0.0.1
+  // sockaddr_in: sin_len=0, sin_family=AF_INET, sin_port=0, sin_addr=<redacted-ip>
   write8(p188_server, 0);
   write8(p188_server + 1, p188_AF_INET);
   write16(p188_server + 2, 0);

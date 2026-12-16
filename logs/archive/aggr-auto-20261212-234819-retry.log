@@ -6,4 +6,4 @@
 [LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
 [LOG] beacon STRING_SCAN hits=1|idx=1510|off=28|val=0x00000010013aac40
 [LOG] beacon LOAD_ENTER arm=trigger
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

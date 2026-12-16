@@ -1,38 +1,38 @@
 ----------------------------------------
-Exception occurred during processing of request from ('192.0.2.10', 51360)
+Exception occurred during processing of request from ('<redacted-ip>', 51360)
 Traceback (most recent call last):
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 318, in _handle_request_noblock
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 318, in _handle_request_noblock
     self.process_request(request, client_address)
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 349, in process_request
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 349, in process_request
     self.finish_request(request, client_address)
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 362, in finish_request
     self.RequestHandlerClass(request, client_address, self)
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 672, in __init__
     super().__init__(*args, **kwargs)
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 766, in __init__
     self.handle()
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 436, in handle
     self.handle_one_request()
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 424, in handle_one_request
     method()
-  File "C:\Users\user\OneDrive\Documents\Default Project\ps5-1400-bench\galberik-userland\host.py", line 41, in do_GET
+  File "C:\Users\benso\OneDrive\Documents\Default Project\ps5-1400-bench\galberik-userland\host.py", line 41, in do_GET
     return super().do_GET()
            ^^^^^^^^^^^^^^^^
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 676, in do_GET
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 676, in do_GET
     f = self.send_head()
         ^^^^^^^^^^^^^^^^
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 771, in send_head
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 771, in send_head
     self.end_headers()
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 538, in end_headers
     self.flush_headers()
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\http\server.py", line 542, in flush_headers
     self.wfile.write(b"".join(self._headers_buffer))
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\socketserver.py", line 845, in write
     self._sock.sendall(b)
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1210, in sendall
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1210, in sendall
     v = self.send(byte_view[count:])
         ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
-  File "C:\Users\user\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1179, in send
+  File "C:\Users\benso\AppData\Local\Programs\Python\Python312\Lib\ssl.py", line 1179, in send
     return self._sslobj.write(data)
            ^^^^^^^^^^^^^^^^^^^^^^^^
 ssl.SSLEOFError: EOF occurred in violation of protocol (_ssl.c:2427)

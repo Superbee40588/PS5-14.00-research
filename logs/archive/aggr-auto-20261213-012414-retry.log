@@ -1,8 +1,8 @@
-﻿>> DNS ps5.np.playstation.net. from 192.0.2.10
+﻿>> DNS ps5.np.playstation.net. from <redacted-ip>
 [UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15
 [LOG] GET /document/en/ps5/ 200
 [LOG] GET /document/en/ps5/src/main.js?v=1797143248360 200
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>
 [LOG] GET /document/en/ps5/src/core.js?v=1797143248419 200
 [LOG] GET /document/en/ps5/src/firmware/offsets/14.00.js?v=1797143248419 200
 [LOG] GET /document/en/ps5/src/firmware/calibration/14.00.js?v=1797143248419 200

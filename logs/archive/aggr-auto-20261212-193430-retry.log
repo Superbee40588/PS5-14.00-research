@@ -12,4 +12,4 @@
 [LOG] beacon WINNER idx=40|table=0x0000001001a273f0|wrapper=0x0000001001ae37a0|tableOff=0x00000000000033f0|stringIdx=1516|dashIdx=1517
 [LOG] beacon VERDICT INCONCLUSIVE_CAL_INDEX_DRIFT|got=1517|want=1516
 [LOG] beacon SCAN_ENTER resolved=true|then=true|thenJob=true|faceSpray=2000|strings=1700|copies=1700|stages=12
->> DNS telemetry-console.api.playstation.com. from 192.0.2.10
+>> DNS telemetry-console.api.playstation.com. from <redacted-ip>

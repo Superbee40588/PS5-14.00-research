@@ -289,7 +289,7 @@ landscape report; it is a 2019 fix, not a 2026 batch item.
 Use a scratch file you own, `chmod 0444`, known contents, inside the app
 sandbox (never `/system`, `app0` or a shared library):
 
-1. `socket/bind 127.0.0.1:0/listen/getsockname/connect/accept`.
+1. `socket/bind <redacted-ip>:0/listen/getsockname/connect/accept`.
 2. `open(scratch, O_RDONLY)`.
 3. `setsockopt(SO_SNDBUF, n+65536)` on the sender, `SO_RCVBUF 65536` on
    the receiver.
@@ -306,7 +306,7 @@ the font file; use a scratch file for repeats.)
 This only tests the missing check; it does **not** trigger corruption on
 the 11.x layout and must not be extended into an accept/kevent loop.
 
-1. `L = socket(AF_INET, SOCK_STREAM); bind(L, 127.0.0.1:0); listen(L, 1)`.
+1. `L = socket(AF_INET, SOCK_STREAM); bind(L, <redacted-ip>:0); listen(L, 1)`.
 2. `getsockname(L)`; `S = socket(...); connect(S, addr)`; `A = accept(L)`.
 3. `shutdown(S, SHUT_WR)`; sleep ~100 ms so the peer ACKs our FIN and `S`
    reaches `FIN_WAIT_2` (the peer stays open, so no FIN comes back).

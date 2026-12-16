@@ -11,7 +11,7 @@
 [LOG] GET /document/en/ps5/src/native/call.js?v=1797123534081 200
 [LOG] GET /document/en/ps5/src/native/arena.js?v=1797123534081 200
 [LOG] GET /document/en/ps5/src/userland.js?v=1797123534081 200
->> DNS manuals.playstation.net. from 192.0.2.10
+>> DNS manuals.playstation.net. from <redacted-ip>
 >> Matched Request - manuals.playstation.net.
 [LOG] beacon BOOT rev=packed-winnerview-self-read1|arm=trigger|pairs=1700|faceSpray=2000|backend=classic-bmalloc|earlyStringIdx=1509|earlyDashIdx=1510|stageBiasCells=11|keyNonce=0x00100bba
 [LOG] beacon RESOLVE faces=2

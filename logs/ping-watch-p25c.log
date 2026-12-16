@@ -1,4 +1,4 @@
-﻿2026-12-12 23:05:09 START P25c watch 192.0.2.10
+﻿2026-12-12 23:05:09 START P25c watch <redacted-ip>
 2026-12-12 23:05:09 alive=True
 2026-12-12 23:05:11 alive=True
 2026-12-12 23:05:13 alive=True

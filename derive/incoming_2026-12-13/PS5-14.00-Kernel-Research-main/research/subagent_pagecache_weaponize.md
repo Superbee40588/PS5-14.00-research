@@ -609,7 +609,7 @@ variant if the base shifts):
 ```
 shm_unlink("/p199")
 socket(AF_INET, SOCK_STREAM)                  -> srv = 5
-bind(srv, 127.0.0.1:0); listen(srv, 1); getsockname(srv, saOut, &len)
+bind(srv, <redacted-ip>:0); listen(srv, 1); getsockname(srv, saOut, &len)
 socket(AF_INET, SOCK_STREAM)                  -> cli = 8
 connect(cli, saOut, 16); accept(srv)          -> conn = 9
 shm_open("/p199", O_CREAT|O_RDWR=0x202, 0600) -> fd = 10

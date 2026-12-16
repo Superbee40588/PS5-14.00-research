@@ -293,7 +293,7 @@ recvfrom(fd, reply, 4096, MSG_DONTWAIT=0x80, 0, 0)     -> len > request
 | `rtm_addrs` (u32) | 12 | `RTA_DST(1)` + `RTA_AUTHOR(0x40)` = `0x41` |
 | `rtm_seq` (u32) | 20 | any, e.g. `0x1234` |
 | DST `sa_len`/`sa_family` | 0x98 / 0x99 | `88` (or 16) / `AF_INET` |
-| DST `sin_addr` | 0x9c | the console's own interface IPv4, or `127.0.0.1` |
+| DST `sin_addr` | 0x9c | the console's own interface IPv4, or `<redacted-ip>` |
 | AUTHOR `sa_len` | 0x98 + DST_LEN | **`0xff`** |
 | AUTHOR `sa_family` | +1 | `AF_INET6` = 28 |
 
@@ -506,7 +506,7 @@ Sequence: `socket(17,3,0)` → `setsockopt(fd, 0xffff, 0x20, &{int 5}, 16)` →
 
 Build `msg` exactly as §5.2. Use the console's own IPv4 for `RTA_DST`
 (`get_current_ip()` already exists in `document/en/ps5/src/userland.js`
-L282–317); fall back to `127.0.0.1`.
+L282–317); fall back to `<redacted-ip>`.
 
 **Expected positive signals, in order of strength:**
 

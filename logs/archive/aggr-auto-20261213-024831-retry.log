@@ -42,5 +42,5 @@
 [LOG] beacon POC_R4 hex=0xffffffffffffffff|sval=0
 [LOG] beacon POC_R2 hex=0x0000000000000000|sval=0
 [LOG] beacon KR_HEX @1a0=0000893ba8c9ffff7818f212a4c9ffff0000000000000000f812d601a4c9ffff
->> DNS ps5.np.playstation.net. from 192.0.2.10
+>> DNS ps5.np.playstation.net. from <redacted-ip>
 [LOG] beacon KR_HEX @060=0000000000000000000000000000000000000000000000000100000000000000
