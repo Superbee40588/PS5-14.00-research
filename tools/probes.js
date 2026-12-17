@@ -371,11 +371,11 @@ var AGGR_PROBES = {
     var TO_B = (s.timeout_b !== undefined) ? s.timeout_b : 5000;
     var STACK = 0x1000;
 
-    var ARR_A = A.malloc(NFDS * 8); A.zero(ARR_A, NFDS * 8);
+    var ARR_A = A.malloc(8); A.zero(ARR_A, 8);
     var ARR_B = A.malloc(NFDS * 8); A.zero(ARR_B, NFDS * 8);
+    A.write32(ARR_A, KFD);
+    A.write16(ARR_A + 4, 1);                  // POLLIN
     for (var i = 0; i < NFDS; i++) {
-      A.write32(ARR_A + i * 8, (i === 0) ? KFD : PFD);
-      A.write16(ARR_A + i * 8 + 4, 1);        // POLLIN
       A.write32(ARR_B + i * 8, PFD);
       A.write16(ARR_B + i * 8 + 4, 1);
     }
@@ -387,7 +387,7 @@ var AGGR_PROBES = {
     var tsB = A.malloc(16); A.zero(tsB, 16);
     A.write64(tsB + 8, (TO_B + 500) * 1000000);
 
-    var mkPollChild = function (arr, timeoutMs, marker) {
+    var mkPollChild = function (arr, nfds, timeoutMs, marker) {
       var stack = A.malloc(STACK);
       A.zero(stack, STACK);
       var L = stack + STACK - 0x100;
@@ -396,7 +396,7 @@ var AGGR_PROBES = {
       var em = function (v) { A.write64(L + q, v); q += 8; };
       em(T.pop_rax); em(209);                // SYS_poll
       em(T.pop_rdi); em(arr);
-      em(T.pop_rsi); em(NFDS);
+      em(T.pop_rsi); em(nfds);
       em(T.pop_rdx); em(timeoutMs);
       em(T.pop_rcx); em(0);
       em(T.pop_r8); em(0);
@@ -413,8 +413,8 @@ var AGGR_PROBES = {
       A.write64(param + 48, ctid);            // child_tid
       return param;
     };
-    var pA = mkPollChild(ARR_A, TO_A, mA);
-    var pB = mkPollChild(ARR_B, TO_B, mB);
+    var pA = mkPollChild(ARR_A, 1, TO_A, mA);
+    var pB = mkPollChild(ARR_B, NFDS, TO_B, mB);
 
     A.meta.probe_start = A.callsLen() + 1;
     A.push(A.syscall(362, []));               // kqueue -> KFD
