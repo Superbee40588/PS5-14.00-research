@@ -1120,6 +1120,13 @@ free and the COW copies overwritten with 0xbb afterwards, the second DMA
 still returns the PAT sentinel - the GPU PTE keeps pointing at the freed
 object pages. The DMA executes; only the reclaim is missing.
 
+KERNEL READ CONFIRMED in-harness (2026-12-17): reclaiming the freed pages
+with marker-filled pipe buffers and DMA-ing again returns the marker in
+the readback - stale PTE + executing DMA + reclaim + content readback,
+end to end. Next: spray kernel objects for real kernel data, and test the
+write path (LATEGPUW mprotect + WRITE_DATA aimed at a reclaimed pipe
+buffer, read back from the pipe).
+
 ### dev_pager unlink primitive - static shape (2026-12-17)
 
 CVE-2026-49418: `msync(MS_INVALIDATE)` on an unmanaged device-object
