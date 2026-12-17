@@ -1151,6 +1151,21 @@ needs to be located in the 14.22 ELF; plinks is the pager-link list,
 not the page list, but the compiler emits the same checked-unlink
 sequence.
 
+### kqueue UAF: CFI-gated call primitive (2026-12-17)
+
+Follow-up on the poll/close UAF after the unlink turned out bounded:
+`knote()` (0xffffffff8051c460) contains indirect calls (`call rbx`,
+`call r15`) that are CFI-gated - the target is range-checked against the
+CFI jump table (`cmp rax, 0x8ca` / `0x53`) before the call. The call
+target comes from the knote's function-pointer field ([kn+8]) and the
+first argument is `rdi = [kn+0x28]`. If a freed kqueue is reclaimed with
+controlled data and the wakeup path walks our fake knote, we get a
+CFI-valid call of a kernel function with a controlled rdi - the same
+class as the corpus' CFI-valid write thunk (0x80472868: mov [rdi], esi).
+That is a plausible kernel-write route: pick a CFI-valid function that
+stores through rdi. Remaining work: confirm the knote list walk can be
+steered from the reclaimed kqueue, and find a CFI-valid store gadget.
+
 ### kqueue poll/close UAF -> write chain (plan, 2026-12-17)
 
 CVE-2026-45251: poll(2) holds no reference to the fd's object. Close the fd
