@@ -1,0 +1,22 @@
+[
+ {
+  "name": "gpu_stop12",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "map",
+   "kids": 0,
+   "stop": 12
+  },
+  "note": "bisect: CMD shm_open + ftruncate"
+ },
+ {
+  "name": "gpu_stop13",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "map",
+   "kids": 0,
+   "stop": 13
+  },
+  "note": "bisect: + write PM4 into CMD shm"
+ }
+]

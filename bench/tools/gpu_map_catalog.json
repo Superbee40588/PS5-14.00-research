@@ -1,0 +1,11 @@
+[
+ {
+  "name": "gpu_map",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "map",
+   "kids": 0
+  },
+  "note": "safe: fd/VA validation with measured fd map (cmd=8, pipe=9)"
+ }
+]

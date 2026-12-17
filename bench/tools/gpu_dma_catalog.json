@@ -1,0 +1,10 @@
+[
+ {
+  "name": "gpu_dma",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "dma"
+  },
+  "note": "DMA self-test: PM4 copies a 0x5a-filled live page to DST; no stale PTE, no free, no spray"
+ }
+]

@@ -1,0 +1,182 @@
+# GPU stale-PTE probe - reconstruction notes (2026-12-16)
+
+Draft: `tools/gpu_probe_draft.js` (`gpu_stale_read`).
+Source of truth: `PS5-14.00-research/findings/ps5-14.00-kernel-read.md` (the
+original probe source is gone - not in the workspace, git history or Downloads).
+
+Merge into the bench: `AGGR_PROBES.gpu_stale_read = AGGR_PROBES_GPU.gpu_stale_read;`
+then run with `AGGR_PROBE=gpu_stale_read` and, for the first boots,
+`AGGR_SKIP=namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,ipmi`
+so no earlier block consumes fds before the probe.
+
+## Documented constants (verbatim from the write-up)
+
+| Item | Value |
+|---|---|
+| Victim mapping `P` | `0x600100000`, 4 pages (`SZ = 0x4000`) |
+| Readback `DST` | `0x600010000` |
+| Command buffer `CMD` | `0x600000000` |
+| Shared fill mapping `FILL` | `0x600200000` |
+| Protections | `PROT_RW = 0x3`, `PROT_GPU_READ = 0x10`, `PROT_GPU_WRITE = 0x20` |
+| PM4 header | `pm4_type3_header(0x50, 6)` + `dma_data_header() = 0x8c00c000` |
+| IB descriptor | `0xc0023f00`, command pointer, `7` |
+| ioctl | `0xc0108102`, arg `{0, 1, ibd}` |
+| Reclaim | 64-128 `thr_new` threads parked in blocking `select()`, 15-100 ms settle |
+| Slide gate | `(K >> 32) == 0 && (K & 0xffff) == 0xc8f0`, anchor `0xffffffff83b5fa20` |
+| Frame anchors | `S-0xffffffff80e32b24`, `sleepqRA-0xffffffff80e472c7`, `SP80-0xffffffff80e4710c` |
+
+## Reconstruction decisions (NOT in the write-up - review before console)
+
+1. **How memory outside the stage gets its bytes.** `write64()` only writes
+   inside the stage arena (`arena.js` `stage_offset`), so no JS store can touch
+   `P`/`CMD`/`DST`. Everything is done with syscalls: the victim object is
+   filled with the PAT sentinel through `write(shm_fd, PATBUF, 0x1000) x4`,
+   and `CMD` is a second shm object filled through its fd, then mapped
+   GPU-readable at `0x600000000`.
+2. **PM4 packet layout.** 7 dwords total, which matches the IB size `7`:
+   `[0]=0xC0065000` (header), `[1]=0x8C00C000` (dma_data control),
+   `[2..3]=P`, `[4..5]=DST`, `[6]=0x4000`. The write-up's wording ("header
+   combined with dma_data_header") could instead mean `[0]=0xCC06D000`; the
+   draft notes that alternative.
+3. **IB array entry dw3 = `0x80000000 | 7`.** The corpus `/dev/gc` audit
+   (`research/subagent_gc_audit.md` §5) shows the driver masks the qword and
+   ORs `vmid<<56`, so the valid bit is cosmetic and the size field is what
+   counts; the template's `0x80000000` is kept for fidelity.
+4. **fd map.** Lowest free fd is assumed to be 5 at probe start (the KASLR
+   block closes its socket). Order: victim shm 5 -> CMD shm 6 (opened while 5
+   is held) -> `/dev/gc` 5 after `close(5)` -> pipe 7/8. All are spec
+   overrides, and every return is dumped as `PROBE_CALL` for verification.
+5. **DST protections** `0x33` (RW + GPU_R + GPU_W) on an anon private mapping,
+   and **CMD** `0x13`. The write-up does not state them.
+6. **When the GPU PTE is installed.** Assumed at `mmap(PROT_GPU_READ)` time
+   (the paragraph in §2.1 reads that way), so no warm-up submit is needed
+   before the COW/free. `CMD2` is not used by the draft.
+7. **GPU is asynchronous.** A `nanosleep` (default 100 ms) runs between the
+   ioctl and the readback; there is no fence in the chain.
+8. **Getting the readback out.** `DST` cannot be hexdumped directly (the
+   generic hook only reads the stage), so the chain copies it through a pipe
+   (`write(pipe_w, DST, 0x1000)` + `read(pipe_r, DUMP, 0x1000)` x4) and the
+   16 KiB is dumped as 256 `PROBE_BUF` entries (`dst00..dstff`, 0x40 each -
+   the hook's per-buffer cap).
+9. **Spray size.** The stage heap is 64 KiB (`STAGE_SIZE=0x20000`, heap
+   from `0x10000`). A parked child never returns from `select` and syscall
+   entry switches to the kernel stack, so all children share ONE user stack
+   by default (`shared_stack`); that fits 24 threads (spec-tunable, 32 still
+   fits) instead of the 8 of the per-child-stack version. The write-up used
+   64-128 - going higher needs the stacks moved out of the stage.
+
+## Stage budget (kids=24, shared 0x1000 stack)
+
+stack 0x1000 + params/ctid ~0xB40 + DUMP 0x4000 + PATBUF 0x1000 +
+EEBUF 0x1000 + packet/IB/arg/timespecs ~0x120 = ~0x7160 of 0x10000.
+
+## Self-test harness (2026-12-16)
+
+`gpu_probe_selftest.html` (workspace root) embeds the draft and runs it
+against a mock `A` (arena allocator, `to_bigint`/`to_number` checks exactly
+like `core.js`, call recorder) in the in-app browser. It caught a real bug:
+the push helper was named `P`, colliding with the victim address constant
+`P = 0x600100000`, which surfaced on console as
+`STAGE_STOP|value must be a safe integer or BigInt`. Helper renamed to
+`pushC`; map arm now builds `OK calls=16 heap_used=20640`.
+
+## First on-console measurements (2026-12-16)
+
+`gpu_stop1` and `gpu_stop10` returned (archive
+`probe-20261216-222734-returned.log`, `probe-20261216-222543-returned.log`):
+
+- `shm_open(SHM_ANON)` -> **fd 5** (the fd map is right)
+- `ftruncate(fd, 0x4000)` -> 0
+- `write(fd, PATBUF, 0x1000)` x4 -> 0x1000 each
+- `mmap(FILL=0x600200000, ...)` -> **0x600200000 exactly** (the VA is free)
+- `mlock(P, 0x4000)` -> 0
+- COW `mprotect(P, 0x4000, RW|GPU_R)` -> 0
+
+No hang through call 10. `gpu_stop12` returned: `shm_open #2` landed on
+**fd 8**, not 6 (fds 6/7 are already open in WebContent), so
+`ftruncate(6, ...)` returned -1 and the PM4 `write(6, ...)` went into a
+foreign fd and blocked that pivot (the `stop13` hangs). Corrected fd map:
+victim shm 5, CMD shm 8, `/dev/gc` 5, pipe 9/10.
+
+Full map arm then RETURNED (`probe-20261216-224138-returned.log`):
+`mmap FILL -> 0x600200000`, `mmap P -> 0x600100000`,
+`shm_open #2 -> 8`, `ftruncate(8) -> 0`, `mmap DST -> 0x600010000`.
+The whole victim setup + CMD + DST mapping is validated; the next run is
+the read arm (free + spray + PM4 submit).
+
+First full read arm (`probe-20261216-224302-returned.log`): the complete
+chain executed - `ftruncate(0)` freed the pages, 8 `thr_new` children were
+created (all ret 0), `/dev/gc` opened on fd 5, and the **ioctl submit
+returned 0** (IB accepted and committed). The pipe copy-back also worked.
+But every DST chunk read back zero, which is ambiguous: no DMA at all, or
+a DMA that hit zero-filled kstack pages. The probe now poisons DST with
+0xee through the pipe before the submit: 0xee = the GPU never executed the
+packet, 0x41 = DMA ran and nothing reclaimed, anything else = reclaimed
+kernel data.
+
+## Packet format correction (2026-12-17)
+
+The working builder in `ps5-freebsd-loader-main/source/gpu.c`
+(`pm4_build_dma_data`) encodes **count-1** in the type-3 header:
+`((3)<<30) | ((count-1)<<16) | (opcode<<8)`. For DMA_DATA (0x50, count 6)
+that is **0xC0055000**, not the 0xC0065000 used so far. A wrong count makes
+the CP misparse the stream and fault the channel - which fits every hang
+seen after the first submit. Its control dword 0x8C00C000, descriptor
+`{0xc0023f00, lo, hi, size_dwords}` and submit `{0,1,&ibd}` all match the
+draft.
+
+## Next step: NOP IB before DMA (from hardware_results.md)
+
+The corpus' probe458 shows a user IB whose fetch faults **kills the
+channel and crashes the browser** - the same shape as our post-pivot
+hangs on the full/dma arms. The descriptor format
+`{0xc0023f00, lo, hi, size}` is hardware-confirmed (the kernel ORs the
+vmid into dword3), and the IB address is fetched as a GPU VA in the
+process vmid (our CMD page is GPU-mapped, a plain malloc page is not).
+
+Before another DMA attempt, submit a **NOP-only IB** (CMD filled with
+`0x80000000`, the driver's own NOP): no DMA address exists to fault. If
+that returns cleanly, IB fetch + execution works and the DMA packet is
+the remaining suspect; if it hangs, the IB delivery itself is broken.
+
+## Missing initialization: loader comparison (2026-12-17)
+
+Comparing the draft with the working `ps5-freebsd-loader-main/source/gpu.c`:
+
+1. **GPU buffers are DMEM-backed there.** The loader allocates every GPU
+   buffer with `sceKernelAllocateMainDirectMemory` +
+   `sceKernelMapNamedDirectMemory` (PROT_GPU_READ/WRITE), and the corpus
+   says "a game's IB is normally a DMEM VA". Our CMD/IB is an ordinary shm
+   mapping at 0x600000000 with GPU_R via gbase - whether the CP can fetch a
+   non-DMEM VA is exactly the unproven part. `/dev/dmem0` is openable from
+   WebContent (P34 mapped it), so a DMEM-backed CMD is potentially
+   reachable.
+2. **GPU VA is window-relative, not identity.** `gpu_get_relative_va`
+   computes `va - gvmspace_start_va` before walking the GPU page tables.
+   The GPU VA space is a window of the process VA space, so our IB address
+   may need the same conversion - and `start_va` is unknown to us.
+3. **The loader is not sandbox-only.** It already has kernel R/W
+   (`kernel_setlong` on the GPU PTE, `kernel_copyout` for the walk), so its
+   submit context is privileged - it does not prove the WebContent path.
+
+No more submits until this is resolved: every IB submit hangs.
+
+## Open questions before trusting a hit
+
+- Does the exploit's `0x600...` VA region stay free in this harness
+  (hint-only mmap; the returns will show if it moved)?
+- Is `shm_open(SHM_ANON)` here really `(char*)1` on 14.00?
+- Does `mprotect` accept `PROT_GPU_WRITE` on a stale entry after the object
+  was truncated (the `LATEGPUW` attr-only path)? That is the write path and is
+  off by default.
+- Cache coherence: the CPU read of `DST` right after the GPU DMA may be stale.
+
+## Suggested test order
+
+1. `mode=map`, `kids=0`: validates fd numbers, mapping VAs and the
+   mlock/mprotect returns without freeing anything or touching the GPU.
+2. `mode=full`, `write_path=false`, `kids=8`: the read path (documented as
+   safe). Expect either PAT (no reclaim), kernel pointers in the frame at
+   `DST+0x34b8` (reclaim) - classify with the slide gate.
+3. Only after a clean read: `write_path=true` and a DMA write packet. The
+   write-up warns this has hard-locked the console before.

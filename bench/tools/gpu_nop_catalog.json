@@ -1,0 +1,11 @@
+[
+ {
+  "name": "gpu_nop",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "dma",
+   "ib_nop": true
+  },
+  "note": "NOP-only IB: proves IB fetch+execution with no DMA address that can fault"
+ }
+]

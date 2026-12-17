@@ -1,0 +1,10 @@
+[
+ {
+  "name": "gpu_read24",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full"
+  },
+  "note": "full read arm, 24-thread shared-stack spray, DST poisoned, write_path off"
+ }
+]
