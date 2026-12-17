@@ -1,0 +1,15 @@
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x00000008132181fb|stage=0x00000010002a9000
+[LOG] beacon READER client=0x000000100015c140|backing=0x0000001000382640|module=0x0000000810760000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x00000008132181fb|stage=0x00000010002a9000
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon POC_DUMP n=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef91a678|result=0x0000012600000000|delta=0
+[LOG] beacon LOG [+] pid = 294
+[LOG] beacon ROUNDTRIP_GATE ap=0x00000008138a5ab0|slot2=0x0000000810f40b60|capture=0x00000008132181fb|pivot=0x000000081321821e|exact=1
+[LOG] beacon POC_R0 hex=0x0000000000000126|sval=294
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000081321821e|stage=0x00000010002a9000
+[LOG] beacon READER_IN face=0x000000100015c140|backing=0x0000001000382640
+[LOG] beacon CAL_ADD_EXIT tableNow=0x0000001001a200d0|opBefore=0|opAfter=1|disarmed=1
+>> DNS telemetry-console.api.playstation.com. from 0.0.0.0
+>> DNS telemetry-console.api.playstation.com. from 0.0.0.0
+>> DNS telemetry-console.api.playstation.com. from 0.0.0.0

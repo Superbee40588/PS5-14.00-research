@@ -1,0 +1,3 @@
+>> DNS telemetry-console.api.playstation.com. from 0.0.0.0
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef28a678|result=0x000001e400000000|delta=0

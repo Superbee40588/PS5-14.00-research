@@ -1,0 +1,5 @@
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007ef01e678|result=0x000001b300000000|delta=0
+[LOG] beacon POC_DUMP n=29
+[LOG] beacon POC_R1 hex=0x0000000000000005|sval=5
+[LOG] beacon POC_R3 hex=0x0000000000000000|sval=0

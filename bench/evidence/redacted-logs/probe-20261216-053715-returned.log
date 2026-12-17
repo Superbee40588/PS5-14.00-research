@@ -1,0 +1,20 @@
+[LOG] beacon POC_DUMP n=1
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon PIVOT_POST pivot=0x00000007efade678|result=0x0000007900000000|delta=0
+[LOG] beacon PC_PRE pass=1|mode=capture|target=0x00000008293701fb|stage=0x00000010003cb000
+[LOG] beacon PROBE_SELECT name=thr_new_aio_entry_uaf|have=true
+[LOG] beacon CAL_DROP had=1|removed=1|still=0|disarmed=1
+[LOG] beacon READER_FIELDS ap=0x0000000829b05b28|backing=0x000000100027a640|promise=0x00000010009e5a40
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x00000008293701fb|stage=0x00000010003cb000
+[LOG] beacon VERDICT 121
+[LOG] beacon POC_R0 hex=0x0000000000000079|sval=121
+[LOG] beacon SETTER_RETURN pass=1|returned=1
+[LOG] beacon LOG [+] pid = 121
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000082937021e|stage=0x00000010003cb000
+[LOG] beacon STAGE_LOCATED table=0x0000001001dc6ef0|op=1|max=512|set=0x00000010001ecee0|face=0x0000001001a65500|backing=0x00000010003cb000|signature=1
+[LOG] beacon KR_REPLY slot=-1|len=0
+[LOG] beacon PROBE_ENTER name=thr_new_aio_entry_uaf|spec={"stage": "race2", "kids": 8}
+[LOG] beacon READER_MODULE module=0x00000008268b8000
+[LOG] beacon ROUNDTRIP_GATE ap=0x00000008299fdab0|slot2=0x0000000827098b60|capture=0x00000008293701fb|pivot=0x000000082937021e|exact=1
+[LOG] beacon READER_IN face=0x00000010002deae0|backing=0x000000100027a640
+[UA] Mozilla/5.0 (PlayStation; PlayStation 5/14.00) AppleWebKit/605.1.15 (KHTML, like Gecko) Version/17.0 Safari/605.1.15

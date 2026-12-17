@@ -1,0 +1,15 @@
+[LOG] beacon POC_DUMP n=1
+[LOG] beacon POC_R0 hex=0x000000000000011c|sval=284
+[LOG] beacon READER_MODULE module=0x00000008097e8000
+[LOG] beacon SETTER_RETURN pass=2|returned=1
+[LOG] beacon LOG [+] pid = 284
+[LOG] beacon PC_PRE pass=2|mode=pivot|target=0x000000080c2a021e|stage=0x00000010002c3000
+[LOG] beacon PC_PRE pass=0|mode=capture|target=0x000000080c2a01fb|stage=0x00000010002c3000
+[LOG] beacon READER_FIELDS ap=0x000000080ca35b28|backing=0x0000001000382640|promise=0x00000010019912c0
+[LOG] beacon PIVOT_POST pivot=0x00000007ef0a2678|result=0x0000011c00000000|delta=0
+[LOG] beacon READER client=0x000000100010c800|backing=0x0000001000382640|module=0x00000008097e8000|targets=1|restored=1|xomSkipped=1
+[LOG] beacon SETTER_RETURN pass=0|returned=1
+[LOG] beacon PROBE_ENTER name=tcp_accept_shutdown_listen|spec={"port": 33857, "uport": 33901, "stage": "finwait2child", "settle": 0.3, "wait": 0}
+[LOG] beacon VERDICT 284
+[LOG] beacon KR_REPLY slot=-1|len=0
+[LOG] beacon CTX_SCAN tag=CAL_PRE|mode=baseline|hits=|baseline=1700|scanned=1700|unexpected=
