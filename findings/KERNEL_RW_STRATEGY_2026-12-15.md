@@ -1366,4 +1366,46 @@ not useful.
    can equally aim at credential caps (bit 62) or static gate variables,
    which may pay off earlier than the sysctl detour.
 
+## Session 2026-12-17 evening (console: kqueue-spray heap leak)
+
+**Probe-harness fixes (bench, measured)**
+- `BEACON_CAPACITY = 128`: the hook emitted the PROBE_CALL block and the
+  256-entry DST dump in ONE unflushed batch, so every PROBE_BUF was silently
+  dropped. Fixed in `build_recon_stage.py`: flush before the buffer block and
+  after every buffer. Dumps now arrive.
+- `setrlimit(RLIMIT_NOFILE, 1024)` from the sandbox returned **0** - the fd
+  limit can be raised. It is no longer a constraint for sprays.
+- `gpu_stale_read` gained `kq_spray` (kqueue syscall 362).
+
+**Kqueue-spray results (gpu_kq_leak, warm-up read arm)**
+- 32 kqueues: all succeeded (fds 12..43); DST stayed PAT - no reclaim.
+- 80 kqueues with the raised fd limit: still no reclaim, every page PAT.
+- Earlier runs in the same boot: the `thr_new` kstack spray DID reclaim one
+  of the four freed pages (kernel stack contents incl. `__stack_chk_guard`
+  `0xffffffffd133c310` -> that boot's slide `0x4d7e0000`). So page-granular
+  kernel allocations do take the freed pages; the 320-byte kqueue slab
+  pages do not (cached free slots, or slabs from other pages).
+
+**Interpretation:** kqueue slabs are a poor reclaim target for this read.
+The 320-bin needs to be exhausted (hundreds of allocations, beyond the
+one-pivot ROP budget of ~190 calls) or a different reclaim object is
+needed.
+
+**The address-feedback problem (new, structural).** Even when a dump leaks
+a heap address, the one-pivot plan cannot use it: the ROP chain is fixed at
+build time and has no arithmetic or memory-to-immediate dataflow into later
+call arguments. Consequences:
+- KASLR slide CAN be used across runs: the slide is stable per boot, so a
+  first run's leaked slide can be baked into a second run's payload (each
+  Guide reload is a fresh WebContent process, same boot).
+- Heap addresses CANNOT: two kstack leaks in one boot differed
+  (`0xffffa4ac...` vs `0xffffa4a8...`), so a leaked heap pointer is stale by
+  the next process.
+- Possible same-plan dataflow: a leaked qword in a stage buffer can be
+  routed through a pipe into a kernel-read buffer (e.g. the GPU IB
+  descriptor's src address). The GPU then DMAs from a runtime-chosen kernel
+  address into DST - a VA-selective kernel read. No arithmetic, but the
+  leaked value itself is a valid address of interest.
+
+
 

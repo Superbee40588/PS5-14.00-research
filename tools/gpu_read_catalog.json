@@ -1,0 +1,28 @@
+[
+ {
+  "name": "gpu_kq_leak",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "warmup": true,
+   "pipe_spray": 0,
+   "kq_spray": 80,
+   "set_nofile": true,
+   "nofile": 1024,
+   "refresh_check": false
+  },
+  "note": "warm-up DMA, COW/free, setrlimit(NOFILE,1024) then 80 kqueue sprays, second DMA; scan DST for kqueue self-pointers at +0x88/+0xe8. PAT = no reclaim; kq data = reclaim"
+ },
+ {
+  "name": "gpu_kq_leak_pipe",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "warmup": true,
+   "pipe_spray": 16,
+   "kq_spray": 0,
+   "refresh_check": false
+  },
+  "note": "positive control: the proven pipe-marker reclaim arm (no kqueue spray)"
+ }
+]
