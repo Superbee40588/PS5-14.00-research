@@ -1138,3 +1138,40 @@ satisfy. The analogous page-list unlink (the actual 49418 site) still
 needs to be located in the 14.22 ELF; plinks is the pager-link list,
 not the page list, but the compiler emits the same checked-unlink
 sequence.
+
+### kqueue poll/close UAF -> write chain (plan, 2026-12-17)
+
+CVE-2026-45251: poll(2) holds no reference to the fd's object. Close the fd
+from another thread while poll blocks, and on poll timeout `selfdfree`
+does `TAILQ_REMOVE(&si_tdlist)` on the freed selinfo - no consistency
+checks, so with reclaimed contents it performs `[next+8] = prev` and
+`[prev] = next`: a fully steerable 8-byte write pair.
+
+Layout (corpus): `struct kqueue` 0x128 bytes (general malloc, M_KQUEUE),
+`kq_sel` at +0x48, `si_tdlist` = first 16 bytes of the selinfo.
+The earlier "zone isolation" verdict was based on a dedicated-UMA model;
+malloc types share size-class arenas, so same-size general-zone sprays
+(kevent changelist 32*n, recvmsg iov 16*n) can reclaim the freed kqueue -
+the 14.10 handoff listed this spray as never tried.
+
+Chain: WebContent creates a kqueue -> child thread blocks in poll ->
+parent closes the fd -> spray the freed 0x128 slot with {next=target-8,
+prev=value} at kq_sel -> poll timeout triggers the unlink write. With the
+deterministic KASLR slide (have) aim at the verified sysctl OID
+(`oid_kind` at +0x17) to obtain arbitrary kernel R/W.
+Needed: exact malloc bucket of 0x128 on 14.00, reclaim timing, and a
+spray that reliably lands in it. Next: derive the bucket from the 14.22
+ELF (kqueue allocation call site).
+
+Bucket derivation (2026-12-17): the kernel uses jemalloc-style size
+classes (8,16,...,256,320,384,448,512). 0x128 = 296 rounds up to the
+**320-byte bin**. `kevent(kq, changelist, 10, ...)` allocates
+10*32 = 320 bytes in M_TEMP - the same bin. Each `struct kevent` is
+32 bytes {ident, filter, flags, fflags, data, udata}, so the 320-byte
+spray is fully data-controlled. With kq_sel at +0x48: offset 0x48
+(= entry 2 + 8) is prev = filter|flags<<16|fflags<<32, and offset 0x50
+(= entry 2 + 0x10) is next = data. Both are arbitrary 64-bit values:
+next = target-8 (data field), prev = value (filter/flags/fflags).
+So the write [next+8] = prev becomes [target] = value with no address
+constraints beyond the two fields. Remaining work: the poll/close race
+timing and making the 320 spray land in the freed slot.
