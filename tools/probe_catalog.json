@@ -6080,7 +6080,7 @@
    "timeout": 25,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Cheap sandbox wideners in one pivot. For /, /dev, /system, /app0: open(path, O_RDONLY|O_DIRECTORY=0x20000) then open(path, O_RDONLY|O_CREAT|O_DIRECTORY=0x20200). Normal fail + O_CREAT success = CVE-2026-127746 permission bypass (192.168.1.x). /dev/fd/0 plain open tests whether fdescfs is mounted (CVE-2026-127745 prerequisite). Calls are dumped in order i=0..8; no blocking calls, cannot hang."
+   "note": "Cheap sandbox wideners in one pivot. For /, /dev, /system, /app0: open(path, O_RDONLY|O_DIRECTORY=0x20000) then open(path, O_RDONLY|O_CREAT|O_DIRECTORY=0x20200). Normal fail + O_CREAT success = CVE-2026-127746 permission bypass (the console). /dev/fd/0 plain open tests whether fdescfs is mounted (CVE-2026-127745 prerequisite). Calls are dumped in order i=0..8; no blocking calls, cannot hang."
   },
   {
    "name": "P89_fdesc_trunc",
