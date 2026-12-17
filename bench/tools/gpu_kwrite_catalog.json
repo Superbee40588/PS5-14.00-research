@@ -1,11 +1,12 @@
 [
  {
-  "name": "gpu_kwrite",
+  "name": "gpu_kwrite_dst",
   "probe": "gpu_stale_read",
   "spec": {
    "mode": "full",
-   "kwrite": true
+   "kwrite": true,
+   "kwrite_target": "dst"
   },
-  "note": "LATEGPUW + WRITE_DATA through the stale PTE into reclaimed pipe buffers; pipe readback proves the write"
+  "note": "control: second WRITE_DATA aims at DST; p_after reads DST - deadbeef proves IB2 executes"
  }
 ]
