@@ -1167,17 +1167,21 @@ stores through rdi. Layout facts from the disassembly: `[kn+8]` is the
 call target, `[kn+0x28]` becomes rdi, and the knote list head is at the
 start of the kqueue.
 
-CORRECTION (2026-12-17): the CFI check is per-signature - the table at
-0xffffffff8046d260 with 0x8ca entries is an 18 KB trampoline region for
-kqueue filter-event handlers only. The call primitive can therefore
-invoke a filter handler with a controlled knote/hook, NOT an arbitrary
-kernel store function. Weaker than first stated; value depends on what
-a filter handler does with a fake hook.
-Remaining requirements: (a) a heap address leak to
-know where the fake knote lives - the now-working GPU stale-PTE read can
-provide kernel heap pointers; (b) steering the knlist walk from the
-reclaimed kqueue; (c) something useful a callable filter handler can do
-with controlled arguments.
+CORRECTION (2026-12-17): the CFI check is against the kernel's general
+CFI call table at 0xffffffff8046d260 with 0x8ca entries (2251 unique
+trampoline targets; 1284 of them touch rdi in their first 48
+instructions). The call primitive can therefore invoke a large set of
+kernel functions with a controlled rdi - not just filter handlers. A
+capstone scan of the targets found 280 that store through rdi (or a
+register aliased from it) within their first 40 instructions, e.g.
+0xffffffff80ec4a40 `mov [rdi], 1`, 0xffffffff80ed4820
+`mov byte [rdi+0x122], 0`, 0xffffffff80e23a90 `mov [rdi+0x18], 0`.
+That is a constant-write-to-controlled-address primitive.
+Remaining requirements: (a) a heap address leak to know where the fake
+knote lives - the now-working GPU stale-PTE read can provide kernel heap
+pointers; (b) steering the knlist walk from the reclaimed kqueue;
+(c) picking a store whose constant is useful (e.g. flipping the sysctl
+oid_kind at oid+0x17).
 
 ### kqueue poll/close UAF -> write chain (plan, 2026-12-17)
 
