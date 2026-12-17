@@ -1407,5 +1407,30 @@ call arguments. Consequences:
   address into DST - a VA-selective kernel read. No arithmetic, but the
   leaked value itself is a valid address of interest.
 
+### Pre-fill result and why small-malloc reclaim is impractical (2026-12-17)
+
+`gpu_kq_leak_pre` (60 kqueues before the free, 60 after, fd limit raised):
+no kqueue reclaim again; the `thr_new` kstack took page 0x3000 (same
+`__stack_chk_guard` 0xffffffffd133c310, same boot). The pre-fill did not
+force the 320 bin onto fresh pages.
+
+Reading `malloc` (0x80e34bd0) explains it: for sizes below the kmem
+threshold the allocator picks a slab from pre-mapped arena space indexed by
+size class (and a NUMA/zone selector); it only calls `kmem_malloc` when the
+arena itself must grow. The malloc arena grew during WebContent startup, so
+small allocations - kqueue slabs included - are served from that existing
+mapped space and never reach the VM free list where our freed pages sit.
+Exhausting the arena from a one-pivot ROP chain (hundreds of KB) is not
+feasible.
+
+Consequence: cross-type reclaim of small malloc objects (the kqueue 0x128,
+knote, namedobj 0x20/0x18, IPv6 pktopts, ...) cannot be forced from this
+bench. Only page-granular kernel allocations reliably take the freed
+pages: pipe buffers (controlled content, unknown address), kthread stacks
+(uncontrolled content, address leaked only in the dump), and similar.
+Any UAF route that depends on reclaiming a small-malloc object with
+controlled data is therefore blocked on this setup, independent of the bug.
+
+
 
 
