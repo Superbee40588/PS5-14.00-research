@@ -252,6 +252,18 @@ Next increment: make the second packet write to DST (not P) and read DST
 back. If DST changes, the second IB executes and only the P aim remains;
 if not, the second submit is the blocker.
 
+## GPU write blocked (2026-12-17)
+
+Control run: the second packet aimed at DST itself still left DST = PAT
+(p_after), i.e. the WRITE_DATA did not execute even though the submit
+ioctl returned 0. This matches the corpus verdict for the gc ring:
+"GPU mem write BLOCKED - WRITE_DATA, COPY_DATA reg->mem, RELEASE_MEM,
+DMA fill all fail on proven-mapped pages". GPU reads execute (proven by
+the DMA marker readback); GPU writes do not.
+
+Conclusion: the GPU stale-PTE route yields a kernel READ, not a kernel
+write. The write hunt belongs to the kernel-bug tracks (dev_pager etc.).
+
 ## Open questions before trusting a hit
 
 - Does the exploit's `0x600...` VA region stay free in this harness
