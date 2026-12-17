@@ -844,3 +844,273 @@ completed queue, backlog=1 still takes the TAILQ_INSERT path, so the
 earlier backlog=1 survival cannot be attributed to the abort path - it is
 confounded and needs the backlog sweep before it is used as a
 discriminator.
+
+### Backlog sweep: backlog=2 crashes (2026-12-16)
+
+P146 = the P142 shape with `backlog=2` and `accept_at=+9 s`, no-poke
+connector (same-tuple reconnect at +8 s), one runner only. Measured:
+
+- child A UDP telemetry reached the oracle: SHUT_WR=0, marker write=16,
+  getpid=87, SHUT_RDWR=0, **listen=0** (the gate passed);
+- connector: CONNECTED, 8192 bytes queued, **CONNECT2 ok** at
+  12:17:29.6;
+- console stopped answering ping ~1.4 s later (first miss 12:17:31,
+  three misses by 12:17:37) and stayed down;
+- no accept telemetry (slot tag 0x108) arrived, so the crash beat child
+  C's accept at +9 s.
+
+So `backlog=2` crashes.
+
+P147 = the same shape with `backlog=8`: child A telemetry was
+SHUT_WR=0, marker write=16, getpid=83, SHUT_RDWR=0, **listen=0**; the
+connector CONNECTED at 12:23:38.5, queued 8192 bytes, **CONNECT2 ok** at
+12:23:46.9; the console stopped answering ping at 12:23:49 (~2 s later)
+and stayed down. No accept telemetry for pid 83. So `backlog=8` crashes
+too. An earlier backlog=8 attempt (pid 80) had SHUT_RDWR=-1 and listen=-1
+because the connector was not live at conversion; it is discarded, not a
+result.
+
+Pattern so far: backlog=0, 2 and 8 crash; **backlog=1 is the lone
+survivor** and remains unexplained by the qlimit gate. Next: either
+backlog=64 to finish the sweep, or a clean backlog=1 re-run to see
+whether the outlier reproduces.
+
+A clean backlog=1 re-run (P141, same connector shape) crashed too:
+pid 80, SHUT_WR=0, marker write=16, SHUT_RDWR=0, **listen=0**,
+CONNECT2 ok at 12:26:54.9, console down by 12:26:56. The earlier
+backlog=1 survival did **not** reproduce, so the backlog discriminator is
+dead: with a completed same-tuple reconnect, backlog=0, 1, 2 and 8 all
+crash. `backlog=64` was not run and is no longer informative for the
+abort/insert question.
+
+### accept+RST teardown arm (2026-12-16)
+
+P140 with the connector on its real port (33913), no poke, same-tuple
+reconnect at +8 s and an abortive RST at +1 s after CONNECT2: gate passed
+(SHUT_WR=0, SHUT_RDWR=0, **listen=0**), CONNECTED at 12:45:18.5,
+**CONNECT2 ok** at 12:45:26.8, RST2 at 12:45:27.8, and the console stopped
+answering ping at 12:45:28-34. No accept telemetry (slot tag 0x108)
+arrived. Tearing the queued connection down from the peer side 1 s after
+completion does **not** avoid the triple fault, so the fatal step is at or
+before the completed queue state, not the queued connection's later
+lifetime.
+
+### accept timing: accept is not required for the crash (2026-12-16)
+
+P150 (`accept_at=7`, no RST, connector on the correct port): gate passed,
+accept telemetry (tag 0x108) returned **-1 at 12:48:53.2**, i.e. ~1.4 s
+*before* CONNECT2 at 12:48:54.6, and the console still crashed right after
+CONNECT2. So accept is not required for the crash, and `accept_at=7` is
+still too early: child C starts ~2 s before child A's `listen`. An accept
+that actually runs after CONNECT2 needs `accept_at` ~8.5.
+
+P151 (`accept_at=8.5`): pid 87, gate passed, CONNECTED at 12:53:07.2,
+CONNECT2 ok at 12:53:15.5, and the console went down at 12:53:16 with no
+accept telemetry (no tag 0x108 after the gate). An earlier pid 80 run in
+the same boot had SHUT_RDWR=-1/listen=-1 (connector not live at
+conversion) and is discarded. The accept never reports before the crash
+at any tested timing, so SA-26:102 is a reliable DoS but has not yielded a
+primitive; further backlog/accept/RST shaping is not paying off.
+
+### AIO entry-UAF harness fixed (2026-12-16)
+
+The `thr_new_aio_entry_uaf` race2 child chain had three bugs: it parked in
+a `pop_rsp` spin (starving the process and preventing the dump), its stack
+had only 0x90 bytes of chain headroom, and the barrier WAKE was issued
+before the children could block in WAIT. Fixed in tools/probes.js: 0x2000
+child stack with 0x200 headroom, a blocking `nanosleep` park, 0.5 s before
+WAKE and 0.5 s after the feed. `RESC` is now poisoned with `0xdeadbeef` and
+the child markers are included in `probe_bufs` (the old
+`probe_bufs_extra` was consumed by nothing).
+
+With `kids=1`, the child now runs: the concurrent `aio_multi_delete`
+returned **EBUSY (0x80020010)** at the immediate-after-WAKE timing, so the
+double-free window was not hit.
+
+Staggered follow-up (`kids=4`, deletes at 0-3 ms after the wake): all four
+`RESC` slots returned **EBUSY (0x80020010)**, and all four markers dumped.
+So the pending guard covers at least the first 3 ms after the feed. A
+later delete would run after completion (a normal free), not during the
+worker's release, so this shape does not reach the entry-UAF window. The
+AIO entry-UAF race needs a different synchronization point - or a
+different bug - before it can produce a double-free.
+
+Two further probes closed the remaining timing ideas:
+
+- `aio_error` sampled 24 times immediately after the feed: every sample
+  returned 0. The completion is already retired before userland can
+  observe it, so there is no post-feed window to aim a delete at.
+- Two children deleting the same pending entry concurrently (no feed):
+  both `RESC` slots returned **EBUSY (0x80020010)**. The pending guard
+  holds even for simultaneous deletes, so this is not the double-free
+  shape either.
+
+### Sandbox-widener survey: fdescfs is mounted, no writable target (2026-12-16)
+
+- The FreeBSD advisory index is current through SA-26:104 (2026-12-02);
+  no batch has appeared since the 2026-12-06 post-14.00 sweep.
+- `P88_fs_survey` [M]: `/dev/fd/0` opens (fd 11), so fdescfs is mounted
+  and CVE-2026-127745 is reachable in principle. `open(O_CREAT|O_DIRECTORY)`
+  on `/` and `/dev` succeeds, but `/system` and `/app0` still return -1,
+  so no permission bypass was demonstrated on an inaccessible path.
+- `P89`/`P90_fdesc_trunc_paths` [M]: no writable scratch file exists at
+  `/tmp`, `/var/tmp`, `/dev/shm`, `/data`, `/user`, `/home`, `/app0`, the
+  app-data root, or cwd - every create/open returned -1. Without a file we
+  can read but not write, the fdescfs truncate bypass cannot be exercised.
+  Parked; it needs a writable-but-unwritable-to-us target to be useful.
+
+### rtsock_msg_buffer (CVE-2026-3038) (2026-12-16)
+
+Located in the 14.22 ELF at `0xffffffff80d09dd0` (612 bytes) through the
+function map. The address loop computes `dlen = SA_SIZE(sa)` from
+`sa->sa_len` and compares it against the remaining reply length before the
+`memcpy` (`sub r12d, r15d; jl skip` at `0xffffffff80d09f10`). No unchecked
+stack copy was found. A `sa_len=0xff` request therefore over-reads the
+source sockaddr into the reply - the AF_ROUTE KASLR leak already in use -
+rather than producing the advisory's 127-byte stack overflow. Treat the
+overflow as patched/not present on 14.22 and keep the leak as the working
+primitive.
+
+### IPV6_MSFILTER handler static read (2026-12-16)
+
+Located `in6_mcast_group_join_source` at `0xffffffff80b0e9a0` (613 bytes)
+in the 14.22 ELF. The handler takes the multicast lock, walks the group
+list, saves an object pointer, then **unlocks around the user copy**
+(`0xffffffff80b0ea7d` unlock, `0xffffffff80b0ea8c` call, `0xffffffff80b0ea9f`
+relock). After relocking it reads the saved result pointer at
+`[rbp-0x70]`, dereferences `[rax+0x30]`, and increments the refcount at
+`+0x30` (`0xffffffff80b0eaa4-0xeab5`). That is the SA-26:29 lock-drop/UAF
+shape, and IPV6_MSFILTER reachability from WebContent was already confirmed
+by the V14 corpus.
+
+Follow-up on the lifetime question: the callee at `0xffffffff806c7440`
+increments the object's refcount at `+0x28` and only then stores it to the
+caller's out pointer (`0xffffffff806c75f5`/`0xffffffff806c75fd`, and
+`0xffffffff806c7729`/`0xffffffff806c7807`). So the post-relock dereference
+is on an already-referenced mcast entry, and `[obj+0x30]` is a sub-object
+whose refcount is bumped at `+0x30`. This particular lock-drop is not a
+UAF. MSFILTER still needs a different mechanism or concrete evidence
+before it is worth a console probe.
+
+### kqueueex (141) first refcount pass (2026-12-16)
+
+`sys_kqueueex` is at `0xffffffff8051b8a0`. It allocates a kqueue object,
+`crhold`s the caller's cred at `0xffffffff8051ba0c`, and stores it at
+`obj+0xf0`. The `copyinstr` error path then calls `crfree` on `obj+0xf0`
+at `0xffffffff8051ba8c` (`crfree` is `0xffffffff804b15c0`, confirmed by
+its `lock xadd [rdi], -1` + free-subobjects body) before freeing the
+object and dropping the file reference. The P2JB missing-`crfree` bug is
+therefore fixed in this build. No new refcount imbalance was found in the
+first pass; a deeper audit of the post-install error paths is still
+needed before calling the surface clean.
+
+### blockpool_* (653-657, 671) (2026-12-16)
+
+Already read end to end in the V14 corpus (`BLOCKPOOL_ROUTE_14_10.md`).
+`653 blockpool_open` returns a control-only cdev descriptor;
+`654/655/657/673` all require an existing vm_map entry whose object class
+is `0xb`, and no userland path creates such a mapping. The route is
+closed at the entry, not at the exploit step. No new work.
+
+### dynlib_* first pass (2026-12-16)
+
+`sys_dynlib_unload_prx` at `0xffffffff80553930`: takes the sx lock at
+`dynlib_state+0x70`, looks up the handle, saves `obj+0x20`, rejects
+`obj+0x11d & 0x20`, calls the unload helper at `0xffffffff80d51700`, and
+only removes the table entry when the saved `obj+0x20` value is 1.
+Every path reaches `sx_xunlock`; no missing unlock or free was seen in
+the handler. A deeper audit needs the ref semantics of the helpers
+`0xffffffff805a2ad0`, `0xffffffff805a2aa0`, `0xffffffff805a2e90`,
+`0xffffffff805a2a20` and `0xffffffff80d51700`.
+
+Helper follow-up: `0xffffffff805a2a20` is an IDT entry release - it clears
+`entry+0x10`, bumps the entry generation at `+0x28`, and decrements the
+table count at `table+0x22c`; `0xffffffff805a2ad0` looks the entry up and
+returns it with `entry+0x10` copied out. The release is table removal, not
+a lookup refcount drop, and it runs only when `obj+0x20 == 1`. The
+`obj+0x11d & 0x20` early-error path therefore does not leak: the entry is
+meant to stay in the table. First pass is clean; no refcount bug found.
+
+### jitshm_alias (534) first pass (2026-12-16)
+
+`sys_jitshm_alias` at `0xffffffff80912100`: allocates, validates the
+arguments, copies in, and drops file references with
+`lock xadd [file+0x28], -1` + `fdesc_release_last_ref` on both the success
+and error paths seen in the call scan.
+
+Full path walk: the file reference at `[rbp-0x38]` is dropped exactly
+once on every path after allocation. The two object references stored in
+the 0x18-byte r14 wrapper (`[r13]` via `0xffffffff8066a910`, and `[r13+8]`
+with `lock add [rax+0x20], 1`) are released in the cleanup at
+`0xffffffff80912185` if the later fd-install step fails, or transferred to
+the fd through `finit` on success. No refcount imbalance found.
+
+### soisconnected located (2026-12-16)
+
+A byte scan for `inc dword [reg+0x68]` / `dec dword [reg+0x6c]` pairs
+(so_qlen / so_q0len) leaves exactly one socket function:
+`0xffffffff80716110`, 0x4b0 bytes, named heuristically
+`socket_listen_remove_from_list` in the function map. It removes the
+socket from the incomplete queue at `head+0x38` (`tqh_last` +0x40),
+inserts it into `so_comp` at +0x48, and has the qlen/q0len pair at
+`0xffffffff80716391`/`0xffffffff80716370`. That is `soisconnected`. It is
+the right target for a Unicorn harness, but the harness needs a valid
+synthetic head/child (qstate, list linkage, sockbuf selinfo) and stubs
+for the mutex and wakeup helpers before it will run.
+
+Harness result (`tools/emu_test_soisconnected.py`): with a synthetic
+head/child, `soisconnected` moves the child from `so_incomp` (+0x38) to
+`so_comp` (+0x48), qlen 0->1, q0len 1->0, and returns with no fault even
+when the sockbuf wakeup flags are set and the real `sorwakeup` runs. The
+accept-queue move itself is structurally sound in emulation; the triple
+fault is therefore in something Unicorn does not model here (TCP timer,
+stale tp consumer, or concurrency), not in the queue linkage.
+
+`soisdisconnected` (`0xffffffff80716690`, the call `tcp_close` makes) was
+read next: it locks `so+0xf0`, sets `SS_ISDISCONNECTED`, clears state bits,
+calls `0xffffffff80b2ee90(so)`, flushes `so_snd` under `so+0x238` via
+`0xffffffff80b30090`, then wakes `so+0x74`. It never touches `so_comp`.
+The tcp_close disconnect path is not the accept-queue corruptor either.
+
+### Kernel-read -> kernel-write path (plan, 2026-12-16)
+
+The stale GPU PTE that gives the proven kernel read can be made
+GPU-writable after the reclaim by an attribute-only `mprotect`
+(`gbase_vm_set_attr_range`, `0xffffffff80bf8810`), which rewrites the
+existing PTEs in place. A PM4 DMA packet can then write through them into
+the reclaimed kernel page. This is the shortest route from the proven
+read to a kernel write.
+
+The original probe source is not in the workspace, git history or
+Downloads - only the write-up. Reconstructing it from
+`ps5-14.00-kernel-read.md` has started. Syscall numbers from the 13.60
+sysent names: ioctl 54, munmap 73, mprotect 74, select 93, mlock 203,
+nanosleep 240, thr_new 455, mmap 477, ftruncate 480, shm_open 482.
+
+Caveats from the write-up: the upper part of the frame is unreliable for
+GPU writes (only `S..S+0x80` is trusted), and write experiments on this
+primitive have hard-locked the console before. The read path is safe;
+the write path is not.
+
+Draft completed (2026-12-16): `ps5-1400-bench/tools/gpu_probe_draft.js`
+(`gpu_stale_read`) + `gpu_probe_notes.md`. It implements the documented
+sequence (shm fill -> FILL/P maps -> mlock -> COW mprotect -> truncate ->
+thr_new/select spray -> PM4 DMA_DATA submit -> pipe copy of DST into the
+stage for the dump). Key reconstructed choices: CMD is a second shm
+object filled through its fd; PM4 packet is 7 dwords
+(`0xC0065000, 0x8C00C000, P, DST, 0x4000`); IB dw3 = `0x80000000|7`;
+fd map 5/6/5/7-8; DST prot `0x33`. Not run on console. First test should
+be `mode=map` (safe), then the read path, only then the write path.
+
+Evening results (2026-12-16, after the first full-arm return): every later
+run of the full/dma arms and the NOP-only IB arm hung at the pivot or at
+PROBE_ENTER, with heavy WebKit calibration drift in between. A NOP-only IB
+(the driver's own 0x80000000 filler, no DMA address that could fault) also
+hung, so the blocker is the IB submission/execution path itself, not the
+DMA packet fields. The one submit that returned 0 never wrote DST, which
+fits a wedged GPU channel whose ring stops advancing. CPU-side plumbing
+(fd map, fixed VAs, mlock, COW mprotect) is measured-good. Next: check the
+GPU ring/channel state before another submit (fresh boot only, and read
+the ring pointer via the kernel-read primitive if it can be re-established),
+or treat this primitive as needing the original probe's exact GPU
+initialization, which the write-up does not document.
