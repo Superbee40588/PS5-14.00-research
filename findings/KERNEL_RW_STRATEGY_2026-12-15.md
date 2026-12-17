@@ -1467,6 +1467,13 @@ would be the positive signal. 0x18 and 0x20 are the same 32-byte bin, so a
 successful double free there would be a same-bin, fully controlled-content
 primitive, but it is unproven.
 
+Console attempt 2026-12-17: `P47_namedobj_race` ran through many cycles
+and produced only calibration failures and post-pivot hangs (console up,
+no panic). No child-delete return was ever dumped, so the TOCTOU remains
+untested rather than negative. The race probe is unreliable on this bench
+as written; it needs a marker/dumper that survives the child's hang.
+
+
 
 
 
