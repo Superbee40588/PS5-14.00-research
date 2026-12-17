@@ -1229,3 +1229,141 @@ freed kqueue does NOT steer those writes; the earlier "fully steerable"
 claim is retracted. The kqueue UAF may still be exploitable through the
 freed kqueue's other fields (e.g. a fake knote list walked by the poll
 wakeup path), but that is a different, unproven design.
+
+### kqueue wakeup path mapped (2026-12-17, 14.22 ELF static) [I]
+
+The wakeup path was traced end to end in the 14.22 ELF. Offsets are 14.22
+and must be re-verified on 14.00 before console use; the 14.00 corpus guess
+(kq_sel +0x48, kq_lock +0) disagrees with the 14.22 binary and is not
+trusted.
+
+`struct kqueue` (malloc 0x128, M_KQUEUE, from `sys_kqueue` 0x8051b610):
+- +0x18 kq_lock (mtx; `mtx_init(kq+0x18)` and every lock site)
+- +0x20 kq_refcnt (int; `incl` in poll acquire, `lock xadd -1` release)
+- +0x38/+0x40 kq_head TAILQ (tqh_first / tqh_last)
+- +0x48 kq_count (int; `kqueue_knote_acquire_ref` skips selrecord if != 0)
+- +0x50 kq_sel.si_tdlist (selinfo starts here; `selrecord(td, kq+0x50)`)
+- +0x60 kq_sel.si_note knlist: head +0x60, kl_lock +0x68, kl_unlock +0x70,
+  assert_locked +0x78, assert_unlocked +0x80, kl_lockarg +0x88 (= kq),
+  autodestroy +0x90
+- +0x98 kq_sel.si_mtx (pointer; selwakeup locks [si_mtx+0x18])
+- +0xa8 kq_fdp, +0xb0 kq_state (int), +0xb4/+0xb8 and +0xc0/+0xc8 two
+  count/array pairs cleared on close
+- +0xd0 kq_task (struct task): ta_func +0xe0, ta_context +0xe8 (= kq)
+- +0xf0 kq_cred, +0x120 released on close, total 0x128
+
+selinfo layout from `selrecord`/`selwakeup`/`sys_kqueue`: si_tdlist at +0,
+si_note knlist at +0x10, si_mtx at +0x48. The selfd elements live in the
+per-thread pool at td+0x68 (0x58 bytes; mtx +0x38, cv +0x40), confirming the
+2026-12-17 correction.
+
+**The knlist walk is a taskqueue task.** `knote_enqueue` (0x8051abc0),
+after queueing the knote on kq_head and incrementing kq_count:
+- if kq_sel.si_note head [kq+0x60] != 0 and !(kq_state & 0x20):
+  `taskqueue_enqueue(kqueue_taskq, kq+0xd0)`; set kq_state |= 0x20.
+The task function is the thunk at 0x80473fa8 -> 0x8051d7b0:
+`mtx_lock(global); mtx_lock(kq+0x18); knlist_walk(kq+0x60, hint=0,
+islocked=1); kq_state &= ~0x20; if (kq_state & 0x40) wakeup(&kq_state);
+mtx_unlock(kq+0x18); mtx_unlock(global)`.
+
+The taskqueue worker is itself CFI-checked: it loads ta_func from
+[task+0x10], validates it against the general table (same 0x8ca range
+check), loads ta_context from [task+0x18] and calls `ta_func(ta_context)`.
+**After a kqueue reclaim, both the CFI-valid target and the rdi argument
+come from attacker-controlled memory** - stronger than the knlist-walk
+variant, where the lock call is skipped (islocked=1) and the per-knote
+f_event call always passes rdi = kn.
+
+**Close drains the task, so this needs a race.** `kqueue_close`
+(0x8051d9a0) checks kq_state & 0x20 under kq_lock; if set it sets 0x40 and
+msleeps on &kq_state with wmesg "kqtqdr" (string at 0xffffffff81590f31),
+which is an unbounded sleep (sbt=0), until the task clears 0x20 and wakes
+it. The exploitable window is therefore between close's unlock (after the
+drain check, ~0x8051dcce) and the free (~0x8051de38): a concurrent
+`knote_enqueue` on this kq can enqueue the task after the check and before
+the free. Saturating the kqueue taskqueue with many prior tasks widens the
+time between enqueue and the worker running our task, which is the reclaim
+window. Triggering knote_enqueue concurrently is easy: a knote owned by
+the kq on a pipe/socket fires when the peer writes.
+
+### General CFI table structure (2026-12-17) [I]
+
+The check is `idx = (0xffffffff8046d260 - target) ror 3; idx <= 0x8ca`:
+because targets are 8-aligned, `ror 3` is a division by 8, so this is a
+plain range check over 8-byte trampolines in
+[0xffffffff80468c10, 0xffffffff8046d260). Each trampoline is
+`jmp rel32; int3*3` to the real function - 2251 valid entries. Any
+8-aligned address in the range passes, which is why the check is cheap.
+The scanner `tools/cfi_scan.py` enumerates all trampolines, resolves the
+functions and classifies stores through rdi (first- and second-order,
+with a short intra-block dataflow).
+
+Results from the 0x600-byte scan window: 2251 entries -> ~2100 unique
+functions; ~332 have at least one store through rdi/alias in their first
+120 instructions, with ~700 first-order and hundreds of second-order store
+sites. Notable exact gadgets (function address = real entry):
+- 0xffffffff806b1ea0: `or dword [ [rdi]+0x78 ], 0x40` - a full dword
+  read-modify-write of the target. With rdi = fake object and [rdi] =
+  oid_kind-0x78 it sets CTLFLAG_WR (0x40000000) on the sysctl OID. All
+  other accesses are to the fake object or to OID-struct fields; the tail
+  calls two helpers on the fake object whose state machine reads
+  [rbx+0x12c+idx*4], so the fake object must be built carefully.
+- No CFI target was found that safely ORs 0x10 (CTLFLAG_ANYBODY) into an
+  OID-adjacent address; the only second-order `or [ptr+0x128], 0x10`
+  (0x80c94060) dereferences a pointer chain that is not controllable from
+  the OID.
+
+### Sysctl write permission, read exactly (2026-12-17) [I]
+
+`sys_sysctl` (0x807611f0) -> sysctl_root (0x80760da0). For a write
+(req.newptr != 0) the checks are, in order:
+1. `oid_kind & 0x40000000` (CTLFLAG_WR) must be set, else error;
+2. if `oid_kind & 0x08000000` (SECURE): a prison allow check with the
+   caller's cred;
+3. else if `oid_kind & 0x10000000` (ANYBODY): allowed;
+4. else `priv_check(td, PRIV_SYSCTL_WRITE-ish 0xf1/0xf2)`.
+So OR 0x40 alone is NOT enough for an unprivileged WebContent process; the
+top byte needs 0x40|0x10 (0x80 -> 0xD0 keeps RD and works for reads too),
+or the target OID must already have ANYBODY. CTLFLAG_RD does not need to
+be cleared.
+
+### Static sysctl tree scan (2026-12-17) [I]
+
+`tools/oid_scan.py` enumerates the 2791 static sysctl_oid structs in the
+14.22 ELF by structure (name pointer into rodata, plausible kind, handler
+in text). 13 have CTLFLAG_ANYBODY; most already have WR too. The two
+ANYBODY-without-WR OIDs are:
+- `ptc` 0xffffffff81d13468 kind=0x90040009 arg1=0 handler=0x80478a48;
+- `contentversion` 0xffffffff827a4f98 kind=0x90040001 arg1=0
+  handler=0x80479010.
+`ptc` is interesting: its handler (0x8074ae60) takes req->newptr as a
+function pointer, validates it against a 4-entry CFI table ending at
+0xffffffff80471d58 and calls it with (req, curthread+0xcc0, 8). The four
+allowed targets are 0x80760cc0, 0x80761140, 0x80ae2fc0, 0x80ae2ff0. If
+`ptc`'s kind gets WR (one OR 0x40), WebContent can invoke that dispatch.
+`contentversion` reads *(int*)arg1 with arg1=0, so a call would fault -
+not useful.
+
+### Next actions from this analysis (ranked)
+
+1. **Heap leak first.** Every strong gadget needs rdi to point at
+   attacker-controlled memory. The proven GPU stale-PTE read can leak
+   kernel heap pointers; use it to locate a sprayed `struct kqueue`.
+2. **Win the kq task race.** Setup: kqueue K with a knote owned by K on a
+   pipe; another thread polls/kevents K so kq_sel.si_note [K+0x60] is
+   non-empty; close(K) races a pipe write that runs `knote_enqueue(K)`.
+   Saturate the kqueue taskqueue so the task waits. Reclaim the 0x128 slot
+   with a 320-byte `kevent()` changelist spray (fully data-controlled).
+3. **Fake-object gadget.** Build the fake object for 0x806b1ea0
+   (`or dword [[rdi]+0x78], 0x40`) and validate it in the Unicorn harness
+   before any console run. It needs [rbx]=target-0x78, zeros in its state
+   machine words [rbx+0x12c+idx*4], and benign values at +0x80/+0x310/
+   +0x320.
+4. **ANYBODY problem.** Either find a safe `or [ptr+X], 0x10` gadget
+   (none yet; the one at 0x80c94060 derefs NULL at the OID), or target an
+   OID that already has ANYBODY (`ptc` after step 3).
+5. Keep the OID target as one option only: a repeatable bit-set primitive
+   can equally aim at credential caps (bit 62) or static gate variables,
+   which may pay off earlier than the sysctl detour.
+
+
