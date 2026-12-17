@@ -1,0 +1,10 @@
+[
+ {
+  "name": "gpu_dmem_cmd",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "dmem_cmd"
+  },
+  "note": "CMD backed by /dev/dmem0 (vmid-covered VA) + WRITE_DATA marker into poisoned DST"
+ }
+]

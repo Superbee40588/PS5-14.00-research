@@ -1,0 +1,10 @@
+[
+ {
+  "name": "gpu_pm4_write",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "pm4_write"
+  },
+  "note": "WRITE_DATA (dst_sel=2 memory) marker into poisoned DST: proves the CP executes our IB"
+ }
+]

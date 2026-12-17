@@ -139,6 +139,29 @@ Before another DMA attempt, submit a **NOP-only IB** (CMD filled with
 that returns cleanly, IB fetch + execution works and the DMA packet is
 the remaining suspect; if it hangs, the IB delivery itself is broken.
 
+Result 2026-12-17: NOP-only and `WRITE_DATA` (dst_sel=2 memory, the form
+the corpus executed on hardware) both hung on every pivot too, with no
+return. Three distinct packet types hanging points at IB delivery
+(CMD mapping / GPU VA), not the packet contents. Next candidates: CMD
+backed by `/dev/dmem0` (openable from WebContent) and the window-relative
+GPU VA (`va - gvmspace_start_va`).
+
+Prepared next (2026-12-17): `gpu_dmem_cmd` - CMD backed by `/dev/dmem0`
+(the VA class the GPU's vmid page table covers) instead of shm, packet
+written into it through a pipe, then the WRITE_DATA marker into poisoned
+DST. Sandbox-verified; not yet run.
+
+Measured fd map in dmem mode (from the first dmem run's PROBE_CALLs):
+`/dev/dmem0 -> 8`, pipe -> `5/9`, `/dev/gc -> 28` (many fds are open at
+probe time). `mmap(0x600000000, MAP_SHARED, dmem_fd)` succeeds. The rerun
+with these numbers did not get a clean load (pivot hangs), so the DMEM
+question is still open.
+
+Resolved 2026-12-17 from the 14.22 kernel: `ref_gbase_gvmsw_open`
+(0xffffffff80bfaea0) calls the VA range allocator with start 0 and size
+0x1000000000000 (2^48), so the GPU VA window is [0, 2^48) - start_va is 0
+and GPU VA == process VA. The IB address needs no window conversion.
+
 ## Missing initialization: loader comparison (2026-12-17)
 
 Comparing the draft with the working `ps5-freebsd-loader-main/source/gpu.c`:
