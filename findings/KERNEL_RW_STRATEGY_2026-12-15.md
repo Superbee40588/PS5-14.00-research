@@ -1115,6 +1115,11 @@ the ring pointer via the kernel-read primitive if it can be re-established),
 or treat this primitive as needing the original probe's exact GPU
 initialization, which the write-up does not document.
 
+Staleness confirmed in-harness (2026-12-17): with a warm-up DMA before the
+free and the COW copies overwritten with 0xbb afterwards, the second DMA
+still returns the PAT sentinel - the GPU PTE keeps pointing at the freed
+object pages. The DMA executes; only the reclaim is missing.
+
 ### dev_pager unlink primitive - static shape (2026-12-17)
 
 CVE-2026-49418: `msync(MS_INVALIDATE)` on an unmanaged device-object
@@ -1175,3 +1180,13 @@ next = target-8 (data field), prev = value (filter/flags/fflags).
 So the write [next+8] = prev becomes [target] = value with no address
 constraints beyond the two fields. Remaining work: the poll/close race
 timing and making the 320 spray land in the freed slot.
+
+CORRECTION (2026-12-17, from selrecord disassembly at 0xffffffff806f8120):
+the selfd element is taken from a per-thread pool (td+0x68), and sf_link
+lives in that thread-owned selfd - not in the selinfo. For a single
+waiter the TAILQ_REMOVE in selfdfree therefore writes fixed values into
+the freed selinfo: [kq_sel] = 0 and [kq_sel+8] = kq_sel. Reclaiming the
+freed kqueue does NOT steer those writes; the earlier "fully steerable"
+claim is retracted. The kqueue UAF may still be exploitable through the
+freed kqueue's other fields (e.g. a fake knote list walked by the poll
+wakeup path), but that is a different, unproven design.
