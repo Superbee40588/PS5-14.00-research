@@ -1431,6 +1431,22 @@ pages: pipe buffers (controlled content, unknown address), kthread stacks
 Any UAF route that depends on reclaiming a small-malloc object with
 controlled data is therefore blocked on this setup, independent of the bug.
 
+CORRECTION, same day: that last sentence is too strong. It blocks the
+*address leak* through the GPU read, not a UAF reclaim. A freed kqueue
+goes back to the 320-bin freelist and the next 320-byte allocation reuses
+it without touching the VM free list at all. Whether a 320-byte M_TEMP
+allocation (`kevent` changelist) can reclaim it depends only on malloc
+zone/subzone assignment, which is still unresolved: the 500h/500k/500o
+corpus runs sprayed 256B and 512B iovs at a 0x128 (320) object - the wrong
+size class - so their "zone isolation" verdict does not test the actual
+pair. The malloc disassembly indexes zones by size class plus a per-type
+selector byte that malloc_init leaves 0, which is consistent with types
+sharing a zone per class; needs a console test or a 320-class spray to
+settle.
+
+SMAP is ON (14.22 ELF: 17 stac / 46 clac in text, in the copyin/copyout
+region), so userland memory cannot be used as a fake kernel object.
+
 
 
 
