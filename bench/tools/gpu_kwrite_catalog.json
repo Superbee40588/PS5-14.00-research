@@ -1,0 +1,11 @@
+[
+ {
+  "name": "gpu_kwrite",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "kwrite": true
+  },
+  "note": "LATEGPUW + WRITE_DATA through the stale PTE into reclaimed pipe buffers; pipe readback proves the write"
+ }
+]

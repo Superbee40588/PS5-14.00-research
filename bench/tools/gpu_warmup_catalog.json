@@ -1,0 +1,13 @@
+[
+ {
+  "name": "gpu_pipe_spray",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "warmup": true,
+   "kids": 0,
+   "pipe_spray": 16
+  },
+  "note": "reclaim via 16 pipe buffers (16 KiB each, marker-filled) instead of thread stacks"
+ }
+]

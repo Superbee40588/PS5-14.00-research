@@ -184,6 +184,74 @@ Comparing the draft with the working `ps5-freebsd-loader-main/source/gpu.c`:
 
 No more submits until this is resolved: every IB submit hangs.
 
+## Warm-up confirmed (2026-12-17)
+
+`gpu_warmup` (a DMA submit while P is still alive, then the COW/free/spray and
+the same DMA again) **returned** - the first submit arm in this harness to do
+so without hanging - and DST read back the PAT sentinel (`0x4141...`), not the
+0xee poison. So the GPU executed the packet and the DMA ran. The write-up's
+wording was right: the GPU *fault* establishes the PTEs, so a pre-free GPU
+touch is required. PAT in DST means the reclaim missed on that sample;
+kernel data appearing there (while the CPU COW copies still hold PAT) would
+prove the GPU PTE is stale rather than refreshed.
+
+## Staleness confirmed (2026-12-17)
+
+`gpu_refresh` overwrites P's COW copies with 0xbb through the pipe after the
+free (all 8 pipe calls returned 0x1000 in the confirming sample,
+`probe-20261217-140433-returned.log`), then DMAs again. DST came back PAT,
+not 0xbb: the GPU PTE still points at the freed object pages. The stale-PTE
+mechanism is confirmed in this harness; only the reclaim is missing.
+
+Reclaim attempts after that: 24/32/64/96-thread shared-stack sprays and a
+variant that munmaps FILL before the truncate - every sample still PAT.
+Hypothesis for the zero hit rate: the kstack allocations may be served from
+cached UMA/kmem pages (earlier sprays warmed them) rather than fresh pages
+from the free list. Next lever: check vm_thread_new / kstack allocation in
+the 14.22 ELF for a cache, or force fresh pages another way.
+
+Checked: vm_thread_new (0xffffffff80743450) takes its stack pages through
+plain vm_page_grab (0xffffffff80db7990) - no dedicated cache - so the
+allocator's queue order is the likely reason our freed pages are never the
+ones picked.
+
+Next reclaim candidate: pipe buffers. Each pipe created after the free
+allocates a 16 KiB kernel buffer (fresh pages from the free list) whose
+contents we control by writing to the pipe. If DST then shows our marker,
+the stale read is proven with controlled data rather than kstack guesses.
+
+## Kernel read confirmed in-harness (2026-12-17)
+
+`gpu_pipe_spray` (warm-up DMA, COW/free, 16 marker-filled pipe buffers,
+second DMA) returned three times with the pipe marker `0x4d4d4d4d...` in
+the DST dump (`probe-20261217-142351`, `-142459`, `-142541`). That is the
+full primitive end to end: stale GPU PTE + executing PM4 DMA + reclaim of
+the freed physical pages by kernel allocations + readback of their
+contents. Pipe buffers (16 KiB each, fully controlled) are a reliable
+reclaim; thread stacks were not (their pages are zero-filled and the
+allocator did not pick our pages).
+
+Practical consequences:
+- kernel read = works; to read *kernel* data, spray objects whose contents
+  matter (kstacks for frames, file slabs, etc.) - with the pipe marker as a
+  positive control in the same run.
+- kernel write is now testable: LATEGPUW attr-only mprotect + a
+  WRITE_DATA packet aimed at P writes into whatever reclaimed the page.
+  Aim it at one of our own pipe buffers first and read it back from the
+  pipe: that proves a GPU-driven kernel write with no guesswork.
+
+## kwrite first results (2026-12-17)
+
+`gpu_kwrite` returned with the fd map matching (gc 8, CMD shm 9, warm-up
+ioctl 0, LATEGPUW mprotect 0, second ioctl 0), yet neither the 16 pipe
+buffers nor `p_after` (the COW copies, read back through the pipe) showed
+the 0xdeadbeef marker. So the WRITE_DATA either did not execute or wrote
+to a page outside the read-back set - the test is inconclusive, not
+negative.
+Next increment: make the second packet write to DST (not P) and read DST
+back. If DST changes, the second IB executes and only the P aim remains;
+if not, the second submit is the blocker.
+
 ## Open questions before trusting a hit
 
 - Does the exploit's `0x600...` VA region stay free in this harness

@@ -1,0 +1,12 @@
+[
+ {
+  "name": "gpu_refresh",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "warmup": true,
+   "kids": 16
+  },
+  "note": "staleness discriminator: COW copies overwritten with 0xbb after the free; DST PAT => stale GPU PTE, 0xbb => refreshed"
+ }
+]
