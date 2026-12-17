@@ -7,6 +7,19 @@ kernel threads). **Status:** kernel R/W not achieved - the kernel half is active
 research: socket-family corruption leads, AIO, and static analysis against the
 13.60 live dump and a 14.22 kernel image.
 
+## Latest checkpoint - 2026-12-17
+
+| Item | State |
+|---|---|
+| Kernel **read** | **confirmed in-harness** - stale GPU PTE + PM4 DMA reads reclaimed physical pages (pipe-buffer reclaim, controlled marker readback) |
+| KASLR | deterministic per-boot slide via `PF_ROUTE` `RTM_GET` over-read |
+| GPU memory **write** | blocked - `NOP`/`DMA_DATA`/`WRITE_DATA` packets do not execute in the gc ring |
+| Next strongest write lead | knote CFI call primitive: 2251 CFI-valid targets, 280 reachable functions store through a controlled `rdi` |
+| Kernel write | **not achieved** |
+
+Details: `findings/KERNEL_RW_STRATEGY_2026-12-15.md`,
+`bench/tools/gpu_probe_notes.md`.
+
 ## Layout
 
 | Path | Contents |
@@ -19,6 +32,20 @@ research: socket-family corruption leads, AIO, and static analysis against the
 
 Claims are graded **[M]** measured on the console, **[R]** reported, **[I]** inferred
 from static analysis. Kernel R/W has not been demonstrated.
+
+## Attribution
+
+**Original work in this repository:** the bench framework (`probe_runner.py`,
+`build_recon_stage.py`, catalogs, the probes added to `probes.js`), the GPU
+probe reconstruction and its measurements (`bench/tools/gpu_probe_notes.md`),
+the SA-26:102 characterization, the static analysis against the 14.22 kernel
+ELF, and all findings documents under `findings/`.
+
+**Derived / third-party:** `galberik-userland/` is the WebKit entry harness
+built on the upstream Galberik Userland project (MIT). Background research
+draws on the public PS5 kernel research corpus (MotoSquid's PS5-14.00-Kernel-
+Research, pastawithpesto's PS5-14.10 research) and FreeBSD source knowledge.
+Kernel binaries are not included.
 
 ## Privacy
 
