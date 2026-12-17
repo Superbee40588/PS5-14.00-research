@@ -346,6 +346,97 @@ var AGGR_PROBES = {
   },
 
   // ---------------------------------------------------------------
+  // kqueue poll/close UAF: does a 320-byte M_TEMP poll array reclaim the
+  // freed kqueue (0x128 -> 320 bin)?
+  //
+  //   parent: kqueue() [kq_fd], pipe() [pipe_fd],
+  //           thr_new A(poll: entry0 = kq_fd, 39x pipe_fd, 1.5 s),
+  //           100 ms, close(kq_fd), thr_new B(poll: 40x pipe_fd, 5 s),
+  //           5.5 s
+  //
+  // A sleeps with its selfd linked into kq_sel. close() frees the kqueue
+  // (poll holds no file reference while sleeping). At A's timeout the
+  // TAILQ_REMOVE in selfdfree writes [kq_sel]=0 and [kq_sel+8]=kq_sel.
+  // If B's 320-byte pollfd array reclaimed the kq slot, those writes hit
+  // entries 10/11 of B's array; B's copyout of revents then shows 0xffff
+  // (top half of kq_sel) instead of 0. Positive = M_TEMP shares the
+  // M_KQUEUE bin. Negative is ambiguous between seldrain and no-reclaim.
+  kq_poll_reclaim: function (A) {
+    var s = A.spec || {};
+    var T = native_context.targets;
+    var NFDS = 40;
+    var KFD = (s.kq_fd !== undefined) ? s.kq_fd : 5;
+    var PFD = (s.pipe_fd !== undefined) ? s.pipe_fd : 6;
+    var TO_A = (s.timeout_a !== undefined) ? s.timeout_a : 1500;
+    var TO_B = (s.timeout_b !== undefined) ? s.timeout_b : 5000;
+    var STACK = 0x1000;
+
+    var ARR_A = A.malloc(NFDS * 8); A.zero(ARR_A, NFDS * 8);
+    var ARR_B = A.malloc(NFDS * 8); A.zero(ARR_B, NFDS * 8);
+    for (var i = 0; i < NFDS; i++) {
+      A.write32(ARR_A + i * 8, (i === 0) ? KFD : PFD);
+      A.write16(ARR_A + i * 8 + 4, 1);        // POLLIN
+      A.write32(ARR_B + i * 8, PFD);
+      A.write16(ARR_B + i * 8 + 4, 1);
+    }
+    var PIPEFDS = A.malloc(8); A.zero(PIPEFDS, 8);
+    var mA = A.malloc(8); A.write64(mA, 0xdeadbeef);
+    var mB = A.malloc(8); A.write64(mB, 0xdeadbeef);
+    var tsA = A.malloc(16); A.zero(tsA, 16);
+    A.write64(tsA + 8, 100 * 1000000);        // 100 ms
+    var tsB = A.malloc(16); A.zero(tsB, 16);
+    A.write64(tsB + 8, (TO_B + 500) * 1000000);
+
+    var mkPollChild = function (arr, timeoutMs, marker) {
+      var stack = A.malloc(STACK);
+      A.zero(stack, STACK);
+      var L = stack + STACK - 0x100;
+      for (var j = 0; j < STACK; j += 8) A.write64(stack + j, L);
+      var q = 0;
+      var em = function (v) { A.write64(L + q, v); q += 8; };
+      em(T.pop_rax); em(209);                // SYS_poll
+      em(T.pop_rdi); em(arr);
+      em(T.pop_rsi); em(NFDS);
+      em(T.pop_rdx); em(timeoutMs);
+      em(T.pop_rcx); em(0);
+      em(T.pop_r8); em(0);
+      em(T.syscall_wrapper);
+      em(T.pop_rdi); em(marker);
+      em(T.store_rax);                       // marker = poll return
+      var park = q;
+      em(T.pop_rsp); em(L + park);            // spin forever
+      var param = A.malloc(0x68); A.zero(param, 0x68);
+      A.write64(param, T.pop_rsp);            // start_func
+      A.write64(param + 16, stack);           // stack_base
+      A.write64(param + 24, STACK);           // stack_size
+      var ctid = A.malloc(8); A.zero(ctid, 8);
+      A.write64(param + 48, ctid);            // child_tid
+      return param;
+    };
+    var pA = mkPollChild(ARR_A, TO_A, mA);
+    var pB = mkPollChild(ARR_B, TO_B, mB);
+
+    A.meta.probe_start = A.callsLen() + 1;
+    A.push(A.syscall(362, []));               // kqueue -> KFD
+    A.push(A.syscall(42, [PIPEFDS]));         // pipe -> PFD/PFD+1
+    A.push(A.syscall(455, [pA, 0x68]));       // thread A: poll(kq)
+    A.push(A.syscall(240, [tsA, 0]));         // 100 ms
+    A.push(A.syscall(6, [KFD]));              // free the kqueue
+    A.push(A.syscall(455, [pB, 0x68]));       // thread B: 320-byte array
+    A.push(A.syscall(240, [tsB, 0]));         // past both timeouts
+    A.meta.probe_count = A.callsLen() - A.meta.probe_start + 1;
+    A.meta.probe_bufs = {
+      arrB00: { ptr: ARR_B, size: 0x40 },
+      arrB40: { ptr: ARR_B + 0x40, size: 0x40 },
+      arrB80: { ptr: ARR_B + 0x80, size: 0x40 },
+      arrBC0: { ptr: ARR_B + 0xc0, size: 0x40 },
+      mA: { ptr: mA, size: 8 },
+      mB: { ptr: mB, size: 8 },
+      pipefds: { ptr: PIPEFDS, size: 8 }
+    };
+  },
+
+  // ---------------------------------------------------------------
   // thr_new(455) child -> futex WAKE concurrency proof.
   //
   // The child sleeps 1s, then does _umtx_op(UMTX_OP_WAKE=3, 1) on a futex;

@@ -1,0 +1,10 @@
+[
+ {
+  "name": "kq_poll_reclaim",
+  "probe": "kq_poll_reclaim",
+  "spec": {},
+  "note": "poll(kq)+close race; thread B's 320-byte pollfd array may reclaim the freed kqueue; A's timeout TAILQ write into entry 11 shows up as revents=0xffff. Positive proves M_TEMP/M_KQUEUE bin sharing",
+  "retries": 6,
+  "hangs": 2
+ }
+]

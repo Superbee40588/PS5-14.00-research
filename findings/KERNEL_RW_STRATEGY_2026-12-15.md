@@ -1447,6 +1447,32 @@ settle.
 SMAP is ON (14.22 ELF: 17 stac / 46 clac in text, in the copyin/copyout
 region), so userland memory cannot be used as a fake kernel object.
 
+### namedobj same-bin double-free (2026-12-17 static audit) [I]
+
+`sys_namedobj_create` (0x80ceee40): name = malloc(0x20) + copyin(0x20 user
+bytes) - fully controlled; entry = malloc(0x18) with [0]=name, [8]=user
+value; id = idtable_alloc; idtable_insert. `sys_namedobj_delete`
+(0x80ceefc0): lookup (0x805a2e90, own lock) -> release (0x805a2a20, own
+lock) -> free(entry[0]) -> free(entry). The lookup and the release are
+separately locked, and nothing guards a second delete: the console P20 run
+measured del1=0 AND del2=0 for the same id. The second delete frees the
+same 0x20 name and 0x18 entry again.
+
+Why this is the most promising same-type route: 0x18 and 0x20 both round
+to the 32-byte bin, so a double-freed chunk can come back as either a name
+or an entry. If a live entry is later overlapped by a name allocation, the
+name copyin rewrites the entry's [0], [8] and the generation/refcount
+words with attacker bytes - turning the next delete into free(arbitrary
+pointer) plus a use of the forged entry. That is an arbitrary-free +
+controlled-reclaim primitive built entirely from one malloc type, with no
+cross-subzone assumption.
+
+Next console step: after create(id) + delete(id) x2, allocate namedobjs
+and observe aliasing through delete return codes / a panic address; the
+existing `thr_new_namedobj_race` probe plus the P20/P21 results are the
+starting point.
+
+
 
 
 
