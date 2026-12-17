@@ -1114,3 +1114,27 @@ GPU ring/channel state before another submit (fresh boot only, and read
 the ring pointer via the kernel-read primitive if it can be re-established),
 or treat this primitive as needing the original probe's exact GPU
 initialization, which the write-up does not document.
+
+### dev_pager unlink primitive - static shape (2026-12-17)
+
+CVE-2026-49418: `msync(MS_INVALIDATE)` on an unmanaged device-object
+mapping marks pages invalid without removing them from the pager page
+list; a refault re-inserts them; object destruction then frees the same
+page twice. The exploitable part is the list unlink of the stale/freed
+linkage, which is a safe-unlink:
+
+`plinks_remove_link` (0xffffffff8094e650) shows the idiom:
+- `[next+8] == link` and `[prev] == link` must hold (else kernel printf +
+  `ud2` panic),
+- then `next->prev = prev` and `prev->next = next`,
+- then the link is freed.
+
+So the primitive is two coupled 8-byte writes where both the target
+addresses and the written values derive from the stale link, gated by
+two checks. To steer it: the link address must be known (we have a
+deterministic KASLR slide), the freed link must be reclaimed with
+controlled contents, and the two check sites must read values we can
+satisfy. The analogous page-list unlink (the actual 49418 site) still
+needs to be located in the 14.22 ELF; plinks is the pager-link list,
+not the page list, but the compiler emits the same checked-unlink
+sequence.
