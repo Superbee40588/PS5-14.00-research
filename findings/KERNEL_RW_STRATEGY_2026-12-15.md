@@ -1163,8 +1163,21 @@ controlled data and the wakeup path walks our fake knote, we get a
 CFI-valid call of a kernel function with a controlled rdi - the same
 class as the corpus' CFI-valid write thunk (0x80472868: mov [rdi], esi).
 That is a plausible kernel-write route: pick a CFI-valid function that
-stores through rdi. Remaining work: confirm the knote list walk can be
-steered from the reclaimed kqueue, and find a CFI-valid store gadget.
+stores through rdi. Layout facts from the disassembly: `[kn+8]` is the
+call target, `[kn+0x28]` becomes rdi, and the knote list head is at the
+start of the kqueue.
+
+CORRECTION (2026-12-17): the CFI check is per-signature - the table at
+0xffffffff8046d260 with 0x8ca entries is an 18 KB trampoline region for
+kqueue filter-event handlers only. The call primitive can therefore
+invoke a filter handler with a controlled knote/hook, NOT an arbitrary
+kernel store function. Weaker than first stated; value depends on what
+a filter handler does with a fake hook.
+Remaining requirements: (a) a heap address leak to
+know where the fake knote lives - the now-working GPU stale-PTE read can
+provide kernel heap pointers; (b) steering the knlist walk from the
+reclaimed kqueue; (c) something useful a callable filter handler can do
+with controlled arguments.
 
 ### kqueue poll/close UAF -> write chain (plan, 2026-12-17)
 
