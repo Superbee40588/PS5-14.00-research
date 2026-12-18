@@ -178,7 +178,7 @@
    "rank": 147,
    "probe": "thr_new_namedobj_race",
    "retries": 12,
-   "hangs": 3,
+   "hangs": 8,
    "timeout": 30,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {
@@ -5743,7 +5743,7 @@
    "timeout": 30,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Reachability for FreeBSD-SA-26:102 (listen/shutdown TCP race, fixed 2026-12-02, AFTER our Sep-9-2026 kernel): socket(5), bind <redacted-ip>:0x8421, listen, socket(6), connect, accept, shutdown(6), listen(6). All returns dumped. connect=0 => loopback TCP works and the race shape is buildable."
+   "note": "Reachability for FreeBSD-SA-26:102 (listen/shutdown TCP race, fixed 2026-12-02, AFTER our Sep-9-2026 kernel): socket(5), bind 127.0.0.1:0x8421, listen, socket(6), connect, accept, shutdown(6), listen(6). All returns dumped. connect=0 => loopback TCP works and the race shape is buildable."
   },
   {
    "name": "P73_tcp_setup",
@@ -5756,7 +5756,7 @@
    "spec": {
     "stage": "setup"
    },
-   "note": "TCP loopback setup only: socket(5), fcntl NONBLOCK, bind <redacted-ip>:0x8421, listen(5), socket(6), fcntl, connect(6). All returns dumped. If this returns and the full variant wedges, the hang is in shutdown/listen - the SA-26:102 shape."
+   "note": "TCP loopback setup only: socket(5), fcntl NONBLOCK, bind 127.0.0.1:0x8421, listen(5), socket(6), fcntl, connect(6). All returns dumped. If this returns and the full variant wedges, the hang is in shutdown/listen - the SA-26:102 shape."
   },
   {
    "name": "P74_tcp_listen_only",
@@ -5769,7 +5769,7 @@
    "spec": {
     "calls": 4
    },
-   "note": "TCP bisect: only socket(5), fcntl NONBLOCK, bind <redacted-ip>:0x8421, listen(5). Returns are dumped. A hang here means bind/listen (or fd assumptions) are the blocker, not connect."
+   "note": "TCP bisect: only socket(5), fcntl NONBLOCK, bind 127.0.0.1:0x8421, listen(5). Returns are dumped. A hang here means bind/listen (or fd assumptions) are the blocker, not connect."
   },
   {
    "name": "P75_tcp_connect",
@@ -5782,7 +5782,7 @@
    "spec": {
     "calls": 7
    },
-   "note": "TCP bisect through connect: socket(5), fcntl, bind, listen, socket(6), fcntl, connect(6) to our own <redacted-ip> listener. P74 proved the first four return (socket=5, bind=0, listen=0). A hang here pins it on the second socket/fcntl/connect; a return gives the connect result."
+   "note": "TCP bisect through connect: socket(5), fcntl, bind, listen, socket(6), fcntl, connect(6) to our own 127.0.0.1 listener. P74 proved the first four return (socket=5, bind=0, listen=0). A hang here pins it on the second socket/fcntl/connect; a return gives the connect result."
   },
   {
    "name": "P76_tcp_shutdown_only",
@@ -5885,7 +5885,7 @@
    "spec": {
     "mode": "leak"
    },
-   "note": "CVE-2019-5607 positive test: TCP socket fd5 bound to <redacted-ip>:0x8431; socketpair; sendmsg with valid SCM_RIGHTS(fd5) plus a malformed second cmsg; close(5); socket(); bind same addr. Second bind -1 (EADDRINUSE) = reference leaked => the UAF primitive is real. 0 = not leaked."
+   "note": "CVE-2019-5607 positive test: TCP socket fd5 bound to 127.0.0.1:0x8431; socketpair; sendmsg with valid SCM_RIGHTS(fd5) plus a malformed second cmsg; close(5); socket(); bind same addr. Second bind -1 (EADDRINUSE) = reference leaked => the UAF primitive is real. 0 = not leaked."
   },
   {
    "name": "P85_scm_leak_ordered",
@@ -5898,7 +5898,7 @@
    "spec": {
     "mode": "leak"
    },
-   "note": "Corrected CVE-2019-5607 leak test with measured fd order: socketpair first -> 5,8; TCP socket -> 9; bind(9,<redacted-ip>:0x8431); sendmsg(5, SCM_RIGHTS[9] + malformed cmsg); close(9); socket -> 9; bind(9) again. -1 (EADDRINUSE) = leaked reference => UAF primitive real. 0 = not leaked."
+   "note": "Corrected CVE-2019-5607 leak test with measured fd order: socketpair first -> 5,8; TCP socket -> 9; bind(9,127.0.0.1:0x8431); sendmsg(5, SCM_RIGHTS[9] + malformed cmsg); close(9); socket -> 9; bind(9) again. -1 (EADDRINUSE) = leaked reference => UAF primitive real. 0 = not leaked."
   },
   {
    "name": "P86_scm_leak_validbad",
@@ -6069,7 +6069,7 @@
    "timeout": 25,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Loopback TCP reachability gate for CVE-2026-127748 (sendfile + MSG_OOB page-cache write). Non-blocking listener: socket->5, fcntl(O_NONBLOCK), bind <redacted-ip>:0x8425, listen, socket->6, connect(6), accept(5) non-blocking. i=5 connect 0 and i=6 accept>=0 means the console can build a local connected TCP pair needed by the sf_buf/OOB shape. connect -1 => sandbox blocks it and the sendfile/OOB lane dies here. No hang possible (accept cannot block)."
+   "note": "Loopback TCP reachability gate for CVE-2026-127748 (sendfile + MSG_OOB page-cache write). Non-blocking listener: socket->5, fcntl(O_NONBLOCK), bind 127.0.0.1:0x8425, listen, socket->6, connect(6), accept(5) non-blocking. i=5 connect 0 and i=6 accept>=0 means the console can build a local connected TCP pair needed by the sf_buf/OOB shape. connect -1 => sandbox blocks it and the sendfile/OOB lane dies here. No hang possible (accept cannot block)."
   },
   {
    "name": "P88_fs_survey",
@@ -6080,7 +6080,7 @@
    "timeout": 25,
    "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
    "spec": {},
-   "note": "Cheap sandbox wideners in one pivot. For /, /dev, /system, /app0: open(path, O_RDONLY|O_DIRECTORY=0x20000) then open(path, O_RDONLY|O_CREAT|O_DIRECTORY=0x20200). Normal fail + O_CREAT success = CVE-2026-127746 permission bypass (the console). /dev/fd/0 plain open tests whether fdescfs is mounted (CVE-2026-127745 prerequisite). Calls are dumped in order i=0..8; no blocking calls, cannot hang."
+   "note": "Cheap sandbox wideners in one pivot. For /, /dev, /system, /app0: open(path, O_RDONLY|O_DIRECTORY=0x20000) then open(path, O_RDONLY|O_CREAT|O_DIRECTORY=0x20200). Normal fail + O_CREAT success = CVE-2026-127746 permission bypass (192.168.1.x). /dev/fd/0 plain open tests whether fdescfs is mounted (CVE-2026-127745 prerequisite). Calls are dumped in order i=0..8; no blocking calls, cannot hang."
   },
   {
    "name": "P89_fdesc_trunc",
@@ -6147,7 +6147,7 @@
     "settle": 2,
     "tail": 70
    },
-   "note": "Deterministic SA-26:102 gate, no PC connector needed (loopback self-connect). socket(5), bind <redacted-ip>:0x8421, listen(5,1), socket(6), nonblocking connect(6) -> EINPROGRESS, settle 2s (handshake ESTABLISHED), shutdown(6,SHUT_WR) (FIN_WAIT_1), settle 2s (peer ACK -> FIN_WAIT_2), shutdown(6,SHUT_RDWR) (tcp_usrclosed >= FIN_WAIT_2 -> soisdisconnected, SS_ISDISCONNECTED, TT_2MSL armed), listen(6,1) = the gate, then nanosleep 70s keeps the process alive through the timer. Expect listen=0 on a vulnerable kernel; a console drop ~60s after the second shutdown = TT_2MSL fired on a live process (corruption signal). No drop is NOT a negative: the timeout is tcp_finwait2_timeout only with fast recycle, else TP_MAXIDLE (~10 min)."
+   "note": "Deterministic SA-26:102 gate, no PC connector needed (loopback self-connect). socket(5), bind 127.0.0.1:0x8421, listen(5,1), socket(6), nonblocking connect(6) -> EINPROGRESS, settle 2s (handshake ESTABLISHED), shutdown(6,SHUT_WR) (FIN_WAIT_1), settle 2s (peer ACK -> FIN_WAIT_2), shutdown(6,SHUT_RDWR) (tcp_usrclosed >= FIN_WAIT_2 -> soisdisconnected, SS_ISDISCONNECTED, TT_2MSL armed), listen(6,1) = the gate, then nanosleep 70s keeps the process alive through the timer. Expect listen=0 on a vulnerable kernel; a console drop ~60s after the second shutdown = TT_2MSL fired on a live process (corruption signal). No drop is NOT a negative: the timeout is tcp_finwait2_timeout only with fast recycle, else TP_MAXIDLE (~10 min)."
   },
   {
    "name": "P94_tcp_settle_single",
@@ -6244,7 +6244,7 @@
     "stage": "finwait2",
     "settle": 0
    },
-   "note": "Zero-sleep FIN_WAIT_2 gate. On loopback the peer ACK may be processed synchronously inside shutdown(6,SHUT_WR), so after shutdown(6,SHUT_RDWR) the socket can already be in FIN_WAIT_2 -> soisdisconnected -> listen(6) passes the pre-fix check. Chain: socket(5), bind <redacted-ip>, listen(5,1), socket(6), connect(6), shutdown(6,SHUT_WR), shutdown(6,SHUT_RDWR), listen(6). If listen returns 0, gate proven with no blocking calls. If listen returns -1, the ACK did not complete synchronously and the settle arm (P93) is the right one."
+   "note": "Zero-sleep FIN_WAIT_2 gate. On loopback the peer ACK may be processed synchronously inside shutdown(6,SHUT_WR), so after shutdown(6,SHUT_RDWR) the socket can already be in FIN_WAIT_2 -> soisdisconnected -> listen(6) passes the pre-fix check. Chain: socket(5), bind 127.0.0.1, listen(5,1), socket(6), connect(6), shutdown(6,SHUT_WR), shutdown(6,SHUT_RDWR), listen(6). If listen returns 0, gate proven with no blocking calls. If listen returns -1, the ACK did not complete synchronously and the settle arm (P93) is the right one."
   },
   {
    "name": "P101_finwait2a",
@@ -6259,7 +6259,7 @@
     "settle": 1,
     "stop": 1
    },
-   "note": "Bisect arm A: socket(5), bind <redacted-ip>, listen(5,1), socket(6), connect(6), nanosleep 1, shutdown(6,SHUT_WR). Stops before SHUT_RDWR/listen. Dumps => the short FIN_WAIT_1 tail is safe and the hang begins later."
+   "note": "Bisect arm A: socket(5), bind 127.0.0.1, listen(5,1), socket(6), connect(6), nanosleep 1, shutdown(6,SHUT_WR). Stops before SHUT_RDWR/listen. Dumps => the short FIN_WAIT_1 tail is safe and the hang begins later."
   },
   {
    "name": "P102_finwait2b",
@@ -7066,7 +7066,7 @@
     "nonblock": true,
     "backlog": 0
    },
-   "note": "Forced-abort arm: listen(backlog=0) sets so_qlimit=0 (solisten_proto 0xffffffff80711270 stores min(backlog, somaxconn) at so+0x70), so with ONE completed connection queued on the converted listener the same-tuple reconnect hits sonewconn abort (qlen 1 > 1.5*0, check at 0xffffffff807107b6) instead of TAILQ_INSERT. Survive = the insert is the fatal step; crash = the fault is in the handshake/inheritance or the abort path. accept_at=300 keeps child C out of the window. Connector A: tcp_connector 33915 ... 8 ; filler: tcp_fill.py <redacted-ip> 33915"
+   "note": "Forced-abort arm: listen(backlog=0) sets so_qlimit=0 (solisten_proto 0xffffffff80711270 stores min(backlog, somaxconn) at so+0x70), so with ONE completed connection queued on the converted listener the same-tuple reconnect hits sonewconn abort (qlen 1 > 1.5*0, check at 0xffffffff807107b6) instead of TAILQ_INSERT. Survive = the insert is the fatal step; crash = the fault is in the handshake/inheritance or the abort path. accept_at=300 keeps child C out of the window. Connector A: tcp_connector 33915 ... 8 ; filler: tcp_fill.py 192.168.1.184 33915"
   },
   {
    "name": "P144_finwait2_rdwr_noaccept",
@@ -7089,6 +7089,71 @@
     "backlog": 1
    },
    "note": "Single variable vs P142: SHUT_RDWR flushes so_rcv (sorflush) instead of a second SHUT_WR, so the PC mbufs are gone at conversion. Survive = the crash needs the queued receive data; crash = the mbufs are irrelevant and the fault uses other franken-state. accept_at=300 keeps child C out. Connector: tcp_connector 33915 ... 8"
+  },
+  {
+   "name": "P145_finwait2_drain_noaccept",
+   "rank": 214,
+   "probe": "tcp_accept_shutdown_listen",
+   "retries": 40,
+   "hangs": 8,
+   "timeout": 240,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "port": 33915,
+    "uport": 33901,
+    "stage": "finwait2child",
+    "settle": 2,
+    "wait": 0,
+    "disconnect": "wr",
+    "race2": true,
+    "accept_at": 300,
+    "nonblock": true,
+    "backlog": 1,
+    "drain": true
+   },
+   "note": "Bisect of the wr/rdwr split: recv() drains the peer data before the conversion, so so_rcv is empty WITHOUT sorflush. wr crashes, rdwr survives. Crash here = the queued mbufs themselves are the factor; survive = the SHUT_RDWR flush side effects (not the data) are. accept_at=300 keeps child C out. Connector: tcp_connector 33915 8192 ... 8"
+  },
+  {
+   "name": "P50d_aio_entry_uaf_measure",
+   "rank": 215,
+   "probe": "thr_new_aio_entry_uaf",
+   "retries": 12,
+   "hangs": 3,
+   "timeout": 30,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "stage": "measure"
+   },
+   "note": "AIO entry-UAF measurement: socketpair, submit a blocked read, park 100ms, 662-delete while pending. Dump SV (real fds), idbuf, resc. resc=0x10 EBUSY = delete refuses pending entries (race needs the completion window); resc=0 = entry freed under the worker."
+  },
+  {
+   "name": "P50e_aio_entry_uaf_race",
+   "rank": 216,
+   "probe": "thr_new_aio_entry_uaf",
+   "retries": 12,
+   "hangs": 3,
+   "timeout": 40,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "stage": "race",
+    "rounds": 8
+   },
+   "note": "AIO entry-UAF timing sweep: 32 rounds of submit(blocked read) -> feed socketpair -> r%8 getpid delay -> 662-delete. resc[r]=0 means the delete freed the entry while the completion worker was still finishing it (double-free window). P50d measured fds 5/8 and EBUSY on pending deletes."
+  },
+  {
+   "name": "P50f_aio_entry_uaf_race2",
+   "rank": 217,
+   "probe": "thr_new_aio_entry_uaf",
+   "retries": 12,
+   "hangs": 3,
+   "timeout": 40,
+   "skip": "namedobj,reclaim,ipv6,pipe,sockpair,mmap,sysctl,thr_self,aio_init,notify,ipmi",
+   "spec": {
+    "stage": "race2",
+    "kids": 1,
+    "nodelete": true
+   },
+   "note": "Two-thread AIO entry-UAF: 8 barrier-synced thr_new children each 662-delete the id while the parent feeds the socketpair (completing the read). Children store their delete return in markers; resc[k]/marker=0 means a child freed the entry concurrently with the completion worker (double-free window). P50e showed same-thread deletes are always EBUSY."
   }
  ]
 }
