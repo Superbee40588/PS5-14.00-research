@@ -1886,6 +1886,19 @@ From `filedesc_grow_table` (`0xffffffff8093acc0`) and `fdalloc` (`0xffffffff8093
   qword at `table + 8 + N*0x30 + 8`.
 - `dup` identified: sysent slot 41 -> thunk `0xffffffff8046dc28` -> `sys_dup`
   `0xffffffff80937b40` -> tail-jump to `kern_dup` `0xffffffff80937890`.
+- Forged-file target map (14.22): `struct file` has `f_data` at +0x00, `f_ops` at +0x08,
+  `f_count` at +0x28. The shm fileops table is at `0xffffffff8277fc98` (same address as
+  Moto's 14.00 `P714_SHMOPS`), `fo_close` at +0x38. shm `fo_ioctl` (`0x80a1bb40`): reads
+  `f_data = *(u64*)fp`, cmd `0x4004a101` returns the dword at `f_data+0xbc` to user, cmd
+  `0x4004a100` returns `f_data+0xb8 != 0`. That is why the public payload aims fake
+  `f_data` at `target - 0xbc` - it turns the shm ioctl into an arbitrary kernel read.
+- ROP budget: `ROP_H 0x4000`, `ROP_LIMIT ROP_H+0x7C00` -> at most 0x7C00 bytes of chain
+  (~170 dup calls). A 200-dup plan stops with `STAGE_STOP|ROP_TOO_LONG|36880`.
+- `gpu_fdtable_160` run (2026-12-18): RETURNED; the dup storm grew the fd table (a dup
+  returned fd 97), but the DMA dump of the single victim page still read the 0x41 fill -
+  the page was never reused by any allocation during the run. Added a `victim_pages`
+  knob (SZ multiplier) so the next arm frees 8 pages for the same one-page fd-table
+  allocation to land on.
 
 **P62g (16 knotes, prewrite): 6/6 RETURNED, `peererr=0`** - all 16 kqueues attached
 (fds 9..24 logged), so the wakeup call is long, yet the close still never lands inside the
@@ -2014,6 +2027,21 @@ More 13.60 material read (2026-12-18, batch 3 - `AIO_FAMILY_13_60_DECODE`,
 - **HV/Relapse context**: Relapse is the kernel stage for 7.00-13.60 and Byepervisor-Reborn
   the HV stage for 13.60 - that is the other 13.60 console's stack, not our 14.00 bench. It
   explains why the 13.60 community had full-text access: HV defeat + kernel text dump.
+
+Batch 4 (`EXPLOIT_SURFACE_ANALYSIS_13.60`, `SYSENT_TAIL_677_734_CONTRACTS_13_60`):
+
+- The 13.60 exploit-surface draft is explicitly historical: its headline CVE-2019-5607
+  (SCM_RIGHTS fd leak) claim was superseded by the same project's corrected binary audit.
+  Our 14.00 result already closed that lane (only an empty-SCM_RIGHTS NULL-page DoS). Its
+  other hypotheses (IPv6 setsockopt race, SO_SNDBUF TOCTOU, UMTX_OP_SHM CVE-2024-43102) are
+  13.60-only and were never verified on 14.x. Our 14.00 measurement closed the UMTX_OP_SHM
+  one: op 25 is `_usem2`, op 26 ENOSYS - the 13.60-era SHM assumptions do not survive to
+  14.00.
+- Sysent bookkeeping: the 13.60 *captured* table is the 679-entry compat table; the
+  735-entry native table exists only as a CSV. Our 14.22 ELF has native sysent at
+  `0xffffffff810aa958` (**737 entries**) and compat at `0xffffffff810a20c8` (679). So
+  13.60 -> 14.22: native 735 -> 737, compat unchanged at 679 - and the 14.10 live dispatch
+  ended at 676, so the console's dispatch is not simply the whole table.
 
 - **mdbg(601) table recovered (2026-12-18).** 14.22 native sysent located by scanning rw
   segments for 48-byte-strided thunk pointers: `0xffffffff810aa958`, **737 entries**
