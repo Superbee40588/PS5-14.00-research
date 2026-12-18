@@ -1994,6 +1994,17 @@ More 13.60 material read (2026-12-18, batch 3 - `AIO_FAMILY_13_60_DECODE`,
   the HV stage for 13.60 - that is the other 13.60 console's stack, not our 14.00 bench. It
   explains why the 13.60 community had full-text access: HV defeat + kernel text dump.
 
+- **mdbg(601) table recovered (2026-12-18).** 14.22 native sysent located by scanning rw
+  segments for 48-byte-strided thunk pointers: `0xffffffff810aa958`, **737 entries**
+  (13.60 native table: 735; 14.10 live dispatch: 677). Slot 601 -> thunk `0x8046e1a8` ->
+  handler `0x80ecdbf0`, which does `cmp rcx,0x27; ja ENOSYS` and jumps through the 40-entry
+  table at `0x81c89010`. Cross-check against the nine 13.60 mappings the corpus could
+  attribute: 0x05/0x06 are ENOSYS in both, 0x24/0x25 share a target in both, and
+  0x07/0x09/0x0c/0x0d/0x10/0x11/0x12 are all distinct bodies in both - the multiplexer is
+  structurally stable 13.60 -> 14.22. The 31 unattributed 13.60 commands can now be read
+  from the 14.22 table. (Careful: `0x80eca0dd` is a different mdbg dispatcher with a
+  64+-entry table at `0x81c88f0c` - not sys 601.)
+
 ### Prior art: MotoSquid 14.00 Debug Settings unlock (2026-12-18, external)
 
 Public repo `MotoSquid/PS5-14.00-Debug-Menu` + `PS5-14.00-Kernel-Research` README, read
@@ -2028,6 +2039,26 @@ Why it matters to us:
    to our own `LOAD2`-style targets.
 4. It independently corroborates the 125-deep quarantine model and the EVFILT -15 write
    thunk lane from our strategy.
+
+### Bench bug fixed (2026-12-18): GPU probe dump phase
+
+`gpu_stale_read`'s buffer registration referenced an undefined `oracle` variable, so every
+GPU run since that block was added threw `POC_ERR Can't find variable: oracle` at the dump
+phase and lost all `PROBE_BUF` output even when the probe itself ran to completion. The dead
+block was removed. `BEACON_CAPACITY` was also raised 128 -> 512 (served
+`web-recon/.../arw.js` and the bench copy) so long GPU plans keep their dumps in the beacon
+stream.
+
+### GPU-driven kernel WRITE landed (2026-12-18) [M]
+
+`gpu_dma_write` (gpu_stale_read, kwrite + dma_write): socketpair-style victim shm mapped at
+P with GPU_R, COW split, freed, reclaimed by 16 pipe buffers filled 0x4d, LATEGPUW
+(`mprotect` adds GPU_W to the stale PTEs), then a DMA_DATA packet with src = DST (filled
+0x41 by the warm-up read) and dst = P. Result (VERDICT 130): `pk01 = 0x4141...` (the
+marker), all other pipes 0x4d, `p_after = 0x41`. The GPU wrote through the stale PTE into
+kernel memory. This is the write half of the MotoSquid primitive reproduced on our bench,
+with the same quarantine-irrelevant property (page-allocator reclaim, not malloc). Next:
+fd-table growth/reclaim and forged `struct file` placement, then the PTE remap.
 
 
 
