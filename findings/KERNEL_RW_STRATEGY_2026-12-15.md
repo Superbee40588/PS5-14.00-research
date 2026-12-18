@@ -1778,6 +1778,103 @@ Also this session: GPU `ksrc_sock` parked (hangs at the pivot every time; `sp2`/
 diagnostics are in place); QEMU kept (~1.2 GB, disk ~935 MB free - prune logs, not QEMU;
 next QEMU move is applying `tools/arena_extend_cave.py` to the kit image).
 
+### SOCK mutex (`socket+0xf0`) holders - 14.22 static scan (2026-12-18, next session)
+
+Method: region-by-region capstone scan of the whole 14.22 exec segment (13.5 MB, 25k mapped
+functions) for `lea rdi,[reg+0xf0]` within 6 instructions of a direct `call mtx_lock`
+(`0x806cf8d0`/`0x806d0770`); for each site, every direct call up to the first `mtx_unlock`
+(`0x806cfe70` family) was classified by symbol name and by 2-deep direct-call reachability to
+`sleepq_wait_block_thread_switch`/`msleep_spin_sbt`/`sbwait_timed_receive_locked_loop`.
+Text is disassembled in symbol-bounded regions (streaming), so no full-file capstone sweep
+(OOM at 13.5 MB).
+
+11 `mtx_lock(reg+0xf0)` sites in the entire text. Userland-reachable holders that matter:
+
+- `soclose` (close(2)) `0x80711451` / `0x80711571`: holds `S+0xf0` across the socket-list
+  teardown, taking global mutex `0x837b0b18` and making CFI-checked calls while held.
+- `soclose` last-reference path `0x80711658`: SOCK_LOCK is held into `sofree`
+  (`0x80710d90`); `sofree` **unlocks `S+0xf0` at `0x80710e57`**, then clears the peer
+  (`0x80710eba`/`0x80710ecc`), drains the callout (`0x80710ef0` on `S+0x450`), and only
+  later `0x80559920` (the socket zfree) - all AFTER the unlock.
+- `sonewconn` (accept side) `0x80710b74`: holds listener `+0xf0` across
+  `so_unlink_from_listen_queue_and_free` and a nested `mtx_lock`.
+- `sce_net_sock_connect_tcp_path_check` `0x80aea392`: holds `S+0xf0` across `rw_wlock_hard`
+  (a rw lock that can block for a long time if contended).
+- `tcp_pcb_teardown_and_release` `0x80ced008`, `tcp_tw_2msl_release_tw` `0x80931533`,
+  `raw_input_ext` `0x80c7daf7`: same lock in TCP teardown / input paths.
+- `kern_accept4` `0x80739b62`: locks `r14+0xf0` but makes no call while held - nothing to
+  park on there.
+- Non-socket holders (`ufs_indir...`, icmp6 output): irrelevant.
+
+Structural conclusions (these revise the parked-notifier plan in the handoff):
+
+1. An external helper holding `S+0xf0` **blocks `close(S)` itself** - `sofree` runs with
+   SOCK_LOCK held - so "helper holds `S+0xf0` while the racer frees S" cannot work.
+2. The only natural park is close's own hold: the notifier blocks on `S+0xf0` while close
+   frees S. But `sofree` unlocks before the zfree, so the woken notifier runs while S is
+   still allocated (peer clear / callout drain happen after the unlock); the racer's
+   `socket()` cannot realloc before the zfree, so the notifier always has a head start.
+   This is consistent with every oracle arm crashing.
+3. Revised directions: (a) time-slice the oracle to bracket when the race wins
+   (`P61k..P61o`, 10/30/60/120/200 ms); (b) use the peer half as a **persistent** oracle
+   (`0xa5` written into a live peer we own, read back later - survives zeroed realloc);
+   (c) aim at the wide in-flight peer window `0x80715b40`, which needs no `S+0xf0` parking.
+
+Bench code: `netctl_race` now stores per-stage racer returns in `rm_sock`/`rm0`/`rm_unreg`/
+`rm_close` (sentinels `0xdead0001..4`) so a returned run shows how far the racer got;
+`P61k..P61o` are the oracle time-slices. Peer oracle added on top: knobs `peer`/`peer_fd`/
+`link_ms` make the racer link its re-created socket to a persistent peer every round
+(`rm_link` marker), and the final `getsockopt(peer, SO_ERROR)` dumps `peererr`; `gap_ns`
+allows sub-ms notify gaps. Arms: `P61p` (1 ms gap, 2 s park), `P61q` (100 us gap, 1 s park).
+Catalog validates (172 probes) and the probe fragment parses.
+
+**P61k was run (2026-12-18 03:04) and CRASHED**: `hang(console_DOWN)` at attempt 4
+(PC_PRE pass=2, pivot), no POC dump. So the race wins in under 10 ms - end-of-park
+oracles can never return data for this shape, and the `P61l..P61o` ladder is stopped.
+Next oracle must either fire before the crash or be persistent across it (peer half:
+0xa5 written into a live peer we own, read back later).
+
+**P61p was run (2026-12-18 03:17) and HUNG 3/3** (`hang(console_up)`, page dead, console
+alive), no `peererr` dump. The per-round `cmd 0x24` peer-link churn is not survivable at a
+1 ms notify gap - likely lock churn between link (both sockets) and notify (S then peer).
+A link-once variant (link after spawn, not per round) or a different sibling window
+(`0x80715b40`, shutdown/close) avoids the per-round lock traffic.
+
+**Pivot to the wide peer window (2026-12-18).** New probe `netctl_peer_win` + arms
+`P62_netctl_peer_win` (close_ns 0), `P62a_..._20us`, `P62b_..._200us`: socketpair {5,8},
+cmd `0x20000024` link (callout delay 60 s so it cannot fire), T1 `shutdown(5)`, T2
+`close(8)` -> `socket()` -> fd 8, park, then `getsockopt(8, SO_ERROR)` as the `peererr`
+oracle. The 14.22 sequence is confirmed locally at `0x80716110`: peer captured
+`0x80716264`, wakeup call `0x80716291`, stale write `0x8071630c`, stale lock `0x8071631c`,
+CFI call `0x8071633e` (second block at `0x8071639d`+). Catalog 175 probes, fragment parses.
+This window spans a full wakeup call, so a reclaim has far more time than in notify.
+
+**P62 ran (2026-12-18 03:31) and RETURNED** (VERDICT 111) - the first non-fatal run of this
+bug family, and full machinery validation: `rm_shut=0` (shutdown(5) ok), `rm_close=0`
+(close(8) ok), `rm_sock2=8` (socket re-created fd 8), `sv={5,8}`, `peererr=0`. But
+`link24` returned -1: cmd `0x20000024` requires **ifindex < 0** (`ifp == NULL`, corpus
+`P108_IFINDEX = -1`) and its delay field is **microseconds**, with `-1` skipping the
+callout (`subagent_netcontrol_kernel_timer.md`, hardware_results 1865). The probe now
+uses ifindex -1 and delay -1 (no callout, no false-positive peer write), and
+`P62c_netctl_peer_validate` was added as the safe validation: with `no_close` the peer
+write into the live L must read back as `peererr=0xa5`.
+**P62c ran (03:37) and RETURNED with `peererr=0xa5`** - link=0, shutdown=0: the peer-write
+oracle is validated end to end. A second `P62` run also returned (`peererr=0`, no hit yet);
+the shape is non-fatal, so it can be repeated without reboot cost.
+**P62d (prewrite) and P62e (EVFILT_READ knote + prewrite)**: 6+6 cycles all RETURNED with
+`peererr=0` - every stage ran (link 0, prewrite 1 byte, shutdown 0, close 0, socket fd 8
+re-created), but the close never lands inside shutdown's capture->use window in 18 attempts.
+`knotes` knob added (each kqueue takes fd 9+ and is walked in the wakeup call) to lengthen
+the window; `P62g_netctl_peer_kn16` uses 16 knotes.
+**P62g (16 knotes, prewrite): 6/6 RETURNED, `peererr=0`** - all 16 kqueues attached
+(fds 9..24 logged), so the wakeup call is long, yet the close still never lands inside the
+capture->use window: 24 attempts of this shape, 0 hits, 0 crashes. Next lever: `close_spin`/
+`shut_spin` (getpid-call delays) to sweep the relative thread timing (`P62h` 16, `P62i` 64,
+`P62j` 256 spins).
+**P62h (16 spins before close): 6/6 RETURNED, `peererr=0`** - 30 attempts, no hit. The
+window is long but the two threads' relative timing is still not landing in it; the spin
+sweep (P62i/P62j) continues the search. The peer-write oracle itself is solid (P62c).
+
 
 
 
