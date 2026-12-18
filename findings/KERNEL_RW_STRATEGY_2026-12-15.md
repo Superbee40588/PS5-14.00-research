@@ -1899,6 +1899,13 @@ From `filedesc_grow_table` (`0xffffffff8093acc0`) and `fdalloc` (`0xffffffff8093
   the page was never reused by any allocation during the run. Added a `victim_pages`
   knob (SZ multiplier) so the next arm frees 8 pages for the same one-page fd-table
   allocation to land on.
+- `gpu_fdtable_160p8` run (2026-12-18, 8 marked victim pages, 120 dups): RETURNED; every
+  dumped page still read 0x41 - no reclaim of any victim page by the fd table. Cause: the
+  ROP emitter costs 17 qwords per call (rax + six arg pops + result store), so the
+  31.7 KB chain caps the fd table at ~256 entries (~12 KB), and UMA serves that size from
+  cached slabs instead of fresh VM pages. Next design: a lean call encoding
+  (`pop rax; pop rdi; wrapper`, no result store) to fit ~700 dups -> a ~49 KB table that
+  must come from the kmem/page path.
 
 **P62g (16 knotes, prewrite): 6/6 RETURNED, `peererr=0`** - all 16 kqueues attached
 (fds 9..24 logged), so the wakeup call is long, yet the close still never lands inside the
