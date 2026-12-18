@@ -1513,6 +1513,273 @@ array is freed at 0x805b9d74 after per-entry releases. `_aio_multi_delete`
 and `_aio_multi_cancel` (2.2-2.5 KB each) are not yet read in full; the
 P9-2 submit_cmd error path still needs a dedicated read.
 
+## Session 2026-12-17 late (continuation after the handoff)
+
+**AIO lane re-closed, with reasons [I, 14.22 ELF]**
+- `_aio_multi_delete` (0x805b86a0) already carries the 14.20 token fix: it captures
+  `[entry]` while holding the id read lock (capture 0x805b8bfc), drops it, re-looks-up
+  under the write lock and bails unless `[entry2] == token` (compare 0x805b8c26). The old
+  entry cannot be freed while the read lock is held, and the token is a 64-bit global
+  counter, so a 3-bit generation ABA cannot defeat it. The teardown (free entry+0x18,
+  +0x28, +0x30, then the entry) runs under the write lock.
+- P9-2 (`_aio_submit_cmd` 0x805bae30, error tail 0x805bb47f): after a failed identifier
+  copyout it re-looks-up the id under id_wlock and uses the result with no NULL check
+  (`movq 0x30(%r14)` at 0x805bb4bc) and no comparison against the group this call created
+  (`id_delete` at 0x805bb4a4, then the group is torn down). Sequentially it finds its own
+  group; a race needs the entry deleted and the slot generation wrapped inside the
+  window - unverified and panic-prone, not a clean primitive.
+- `sys_get_aio_debug_request_info` (0x805bbe50): copies {fd, nbytes, offset} from the
+  caller's own copyin'd SceAioRWRequest array - E+0x28 is the count*0x28 command array,
+  stored from the copyin buffer at 0x805bb0fb. Not a kernel-pointer leak; the 14.00
+  audit (subagent_aio_debug_siblings.md) reaches the same verdict for 726/727.
+
+**netgetsockinfo (102) 14.00 credential bypass - low value [I]**
+- 14.00 skips the ucred bit-62 check when `flags` has 0x10000 (fixed in 14.22 by a
+  second mask 0x7ffcef9c). The gated payload is a 0x20-byte copy from socket+0x4c0
+  (flag 0x2) or a global epoll walk (flag 0x20).
+- socket+0x4c0 is `socketName[32]` (14.00 corpus audit_socket_options.md: family at
+  +0x4f4; sosetopt 0x1202 and socketex write it). In 14.22 the builder does
+  `memcpy(record, sock+0x4c0, 0x20)` at 0x80aa7172 under `testb $2`.
+- `soalloc` (0x80710480) allocates the socket with flags 0x101 (includes M_ZERO), so the
+  name is zeroed at creation. The bypass therefore leaks only names that were set -
+  strings, not stale pointers. Not KASLR-grade; no console run spent on it.
+
+**kqueue task race - 14.22 window verified [I]**
+- `kqueue_close` (0x8051d9a0): the drain check on `kq_state & 0x20` (msleep "kqtqdr" if
+  set) happens under kq_lock; the lock is released at 0x8051dcce and the kq is freed at
+  0x8051de38 (`free(rbx, M_KQUEUE)`).
+- `knote_enqueue` (0x8051abc0): requires `[kq+0x60] != 0` and `kq_state & 0x20 == 0`,
+  calls `taskqueue_enqueue(kqueue_taskq, kq+0xd0)`, then sets 0x20.
+- An enqueue landing in (0x8051dcce, 0x8051de38) queues a task whose ta_func/ta_context
+  (kq+0xe0/+0xe8) are read after the free. Remaining blockers unchanged: race timing,
+  the unresolved 320-bin cross-type reclaim, and no way to observe the reclaim without
+  a heap leak.
+
+**kqueue reclaim spray correction [I, 14.22 ELF]**
+- `kern_kevent` (0x8051df30) contains no malloc at all (no call to 0x80e34bd0); the
+  changelist is consumed through a uio built by `sys_kevent` over the user buffer
+  (iovec {changelist, nchanges*32 capped}; cloneuio at 0x8051bd61/0x8051bd8a). So the
+  proposed "10-entry kevent changelist = 320-byte M_TEMP fill-then-free spray" does not
+  exist in this build. A 320-byte controlled allocation is still available elsewhere
+  (e.g. setsockopt IPV6_RTHDR allocates a user-length M_IP6OPT buffer with controlled
+  contents), and a persistent allocation may be better than fill-then-free: the worker
+  reads ta_func/ta_context after the kq is freed, so reclaimed live data is enough.
+
+**GPU va_read**
+- The va_read/va_patch_user plans have never returned; every executed attempt hangs
+  after the pivot. The warm-up arm's DST dumps show 0x4d pipe markers, so the
+  pipe-reclaim read path itself works - the likely blocker is the GC channel wedged by
+  an earlier GPU fault (the handoff's warning). A console reboot is the next step
+  before another attempt.
+- fd model is not stable across runs [M, 2026-12-17]: in the returned warm-up run the
+  first probe allocations are 8/9 (open /dev/gc = 8, CMD shm = 9, pipe = 10/11), i.e.
+  fds 5-7 were already held by the inline KASLR block; in a stop=1 run (only pipe())
+  the return was 5, i.e. fd 5 was free. So hardcoded fd maps in a probe spec
+  (fd_pipe=5, fd_gc=7, fd_cmd=8) are unreliable per run, and a wrong fd can block in
+  read/write - consistent with the va_read hangs. Fix direction: force determinism in
+  the plan (close 5-7 first, then allocate) rather than guessing.
+- The Sony pipe stub does not write an fd pair (corpus) - the stop=1 return of 5 and
+  the missing pipefds dump agree; the warm-up's pipe-marker reclaim still worked, so
+  the pair may be implicit (fd, fd+1) with fd returned.
+- Measured 2026-12-17 late with the fill-first kernel_src plan (returned run, fds off
+  by two): shm fill = 5, /dev/gc = 8, CMD shm = 9, DST shm = 10. fds 6/7 are consumed
+  by something else, so every spec must be calibrated against a returned run's
+  PROBE_CALL list, not assumed. The first kernel_src run used 6/7/8 and the ioctl went
+  to a non-gc fd (ret -1) while DST was mapped from /dev/gc.
+- kernel_src arm added: no pipe at all; DST is backed by its own shm object and read
+  back through that fd. IBA3 points at CMD+0x1c (the second 7-dword packet), so the
+  second IB is a DMA from a build-time source into DST.
+- PROVEN 2026-12-17 late [M]: with fd_shm=5, fd_gc=8, fd_cmd=9, fd_dst=10 and the
+  second IB DMA source = P (0x600100000), both ioctls return 0 and the DST readback
+  through its shm fd shows the 0x41 PAT from P (dst00/01/03 = 41414141...). So the
+  second submit executes, the DMA copies, and shm-backed readback observes GPU
+  writes. A NOP-only second IB also returns cleanly. A second DMA source = FILL
+  (MAP_SHARED victim mapping) black-screened the Guide instead - source mapping
+  choice matters (P is MAP_PRIVATE).
+- CLOSED 2026-12-17 late [M]: the kernel-VA test (kernel_src = &__stack_chk_guard,
+  0xffffffffd050c310 in that boot) black-screened the Guide exactly like FILL. The GPU
+  does not translate kernel VAs - the kernel (U/S=0) PTE faults it. VA-selective
+  kernel read through the GPU is dead; the GPU stays a page-granular stale-PTE read
+  over reclaimable user-page content only.
+
+**evf_* family static audit (2026-12-17 late) [I, 14.22 ELF]**
+- Handlers read: create 0x80ddaee0, delete 0x80ddb150, wait 0x80ddb2b0, trywait
+  0x80ddb460, set 0x80ddb580, clear 0x80ddb600, cancel 0x80ddb6b0, open 0x80ddb760,
+  close 0x80ddb8c0; plus the internal set/cancel/destroy/trywait (0x80dda940/ab70/
+  acb0/a870) and the common wait helper (0x80dda340).
+- Object: 0x58 bytes, mtx +0x20, cv +0x28, waiter TAILQ +0x38/+0x40, state word +0x48,
+  waiter count +0x4c, refcount +0x50, pid +0x54. The name is a separate 0x20 malloc
+  owned by the id-table entry.
+- No bug found in this pass: flags are whitelisted (create 0x133), ids are looked up
+  and revalidated under the id-table locks, the +0x50 refcount is only touched under
+  the name-table lock, free happens only on the last reference, and every waiter-list
+  unlink has the full prev/next integrity checks with panics. The wait helper is a
+  correct cv-timedwait_sig shape (waiter published, mutex dropped for the sleep,
+  reacquired, node removed, count decremented, broadcast on last waiter).
+
+**thr_*_ucontext family static audit (2026-12-17 late) [I, 14.22 ELF]**
+- sys_thr_suspend_ucontext 0x80641c80, sys_thr_resume_ucontext 0x80641eb0:
+  state machines only (tdfind by lwpid, thread lock, validate td_state/flags, set or
+  clear the suspend bit 0x20, wakeup, unlock). No user-data copy.
+- sys_thr_get_ucontext 0x80641f90: bzero of a 0x500 stack buffer, bounded fill from
+  the thread (0x80c1e970 writes only small offsets), then copyout 0x4c0 - no uninit
+  leak, no overflow.
+- sys_thr_set_ucontext 0x806421e0: 11-byte stub returning 0x4e (ENOSYS).
+- No bug found in this pass.
+
+**Sampling of other reachable surfaces (2026-12-17 late) [I, 14.22 ELF]**
+- getsockopt: sys_getsockopt 0x8073bc60 is a standard wrapper (copyin optlen,
+  non-negative check, sogetopt 0x807150d0, copyout optlen). sogetopt's generic
+  value path copies out min(optlen,4) from a 4-byte local (0x807156e2) - capped;
+  leak surface at worst, not corruption.
+- batch_map: sys_batch_map 0x80ce3940 validates every 0x20-byte descriptor
+  (16 KiB alignment, base+len overflow via `add/jb`, flag masking against the
+  process/cred mask, type dispatch 0..4), and the aux zone list is freed on all
+  exits. No unvalidated length reached a kernel destination.
+- mmap_dmem: sys_mmap_dmem 0x80ce5020 has the same pattern (flag whitelists
+  0xfffffc0c/0x9fdf2f, alignment, range and capability checks).
+- These three are consistent with the hardened-kernel picture: no direct
+  OOB/overflow in the sampled handlers.
+
+**kqueue task-race probe (2026-12-17 late) [code added, not yet calibrated]**
+- New probe `kq_task_race` in probes.js: socketpair + a writer child that loops
+  write(SP1, 1 byte) to keep the EVFILT_READ knote firing, then N x {kqueue,
+  kevent(EV_ADD on SP0), close} - each close is one race window. `no_close` is the
+  fd calibration mode; the catalog entries are `kq_task_cal` and `kq_task_race` in
+  kq_poll_catalog.json.
+- `knote` (0x8051c460) verified: it takes kq_lock, runs f_event, calls
+  knote_enqueue (0x8051c57a) and unlocks - so the enqueuer serialises against
+  close's unlock at 0x8051dcce exactly as the race model needs.
+- Status: kq_task_cal hung 3x (runner gave up); no calibration data yet. Next
+  step is a stop-bisect of the calibration plan (socketpair, thr_new, kqueue,
+  kevent) to find the hanging call before the race entry is usable.
+- Bisect result 2026-12-17 late [M]: stop=1 (socketpair only) returned - fd pair
+  {5,8}; stop=4 returned - open /dev/gc = 8, kqueue = 9, kevent(EV_ADD EVFILT_READ
+  on fd 5) = 0. So the calibration plan works end to end once the fds are right.
+- Race run [M]: kq_task_race with 30 close windows (writer child hammering the
+  knote) returned with no panic and no visible UAF. Either the race was not won
+  in 30 windows or a win was silent. Before more attempts, prove that the knlist
+  can still be non-empty in the window: kqueue_close detaches knotes in the
+  0xc0/0xc8 loops BEFORE the drain check, and knlist_destroy runs at 0xdd99 inside
+  the window - if the detach loops already emptied si_note (+0x60), knote_enqueue
+  can never pass its [kq+0x60] != 0 test and the race is unwinnable as designed.
+- CLOSED 2026-12-18 [I, 14.22 ELF]: the pre-unlock loop is knlist_remove
+  (0x8051cd20): it takes kq_lock, walks the knlist hash table (kl_hashtbl +0xc8,
+  kl_hmask +0xc0, or the +0xb8 head when unhashed), unlinks each knote and calls
+  f_detach. So the knlist is empty before the drain check, [kq+0x60] is 0 in the
+  window after 0x8051dcce, and knote_enqueue can never enqueue there. The
+  enqueue-after-drain-check design is unwinnable; the returned race run agrees.
+  Do not spend more console time on this race shape; a different kqueue UAF
+  would need a different window (e.g. a knote added concurrently after the
+  unlock), which is unproven.
+
+## Session 2026-12-18 (diff pass -> netcontrol notify UAF recovered; gpu_ksrc_sock made self-diagnosing)
+
+**Recovered lead: netcontrol(99) notify-path UAF (14.00-only, fixed in 14.22).**
+Source: `derive/incoming_2026-12-13/PS5-14.00-Kernel-Research-main/research/subagent_netcontrol.md`
+(that lineage had the 14.00 kernel ELF locally - `dump/kernel_1400/kernel_1400.elf` - so its
+14.00/Oct-27 pair is instruction-level; the image itself is not in this workspace).
+
+- 14.00 notify (`0x80cf3a70`) copies the slot's `struct socket *` under the table locks,
+  releases both locks, then uses the bare socket: `[S+0x76]=4`, read `[S+0x448]`,
+  `mtx_lock(S+0xf0)`, then `0x80b2d650(S, S+0x88)` and the same pair on the peer. `cmd 7`
+  (+ a concurrent `close`) can drop `f_count` to 0 in that gap -> use of a freed socket.
+- 14.22 fix, **re-verified in our own ELF** at `0xffffffff80cf6000`: `0x80cf60dc`
+  `lock addl $1, 0x28(%rbx)` (fhold on the file) before the locks drop; the socket then sits
+  in `r13` and is used at `0x80cf6178` (`movw $4, 0x76(%r13)`) and `0x80cf618c`
+  (`movq 0x448(%r13), %r14`). The peer at `r14` is still used without its own reference -
+  that is the in-flight peer window the corpus later chased, not this fix.
+- Reachability from WebContent is the one unprobed gate: the handler has no cred/authid/
+  capability check, `ifindex = -1` works for cmd 3/7, and `socketpair` is enough for the
+  register path. notify needs a real `if_index` (returns 5 for NULL ifp).
+- New bench probe `netctl_reach` (probes.js) + catalog `P60_netctl_reach`
+  (probe_catalog.json): balanced only - `netcontrol(-1,3,sv,8)`, `netcontrol(-1,7,sv,8)`,
+  then `netcontrol(i,0x20000010,dummy,4)` for i=1..8. No close, no race, refcount-balanced.
+  reg=0 and rel=0 -> lane open; reg=0xa3 -> the socket flag byte rejects WebContent sockets;
+  all -1/ENOSYS -> syscall 99 filtered.
+- If open, the race shape needs a notifier thread, a racer doing cmd 7 + close, a widened
+  gap (notify's `mtx_lock(S+0xf0)` can block on the freed object), and socket-zone reclaim.
+  The peer-link (`cmd 0x24`) follow-ons are probes 108-127 in the same tree.
+
+**gpu_ksrc_sock diagnostic fix.** The 2026-12-17 23:58 return had fd landmarks matching the
+spec (victim shm 5, /dev/gc 8, CMD 9, DST 10) and DST held exactly 0x41 (the warm-up's 256
+bytes = dst00-03), but the patch calls were ambiguous (socket write ret 0, lseek ret 8 rather
+than 8/8/28/28), so the PM4 rewrite cannot be trusted. probes.js now also dumps `sp2` (the
+real socketpair fd pair) and `pm4k` (the packet after the rewrite) for the ksrc_sock arm:
+one returned run calibrates the fds and shows whether `read()` landed. Needs a console
+power cycle first - the last three arms hung after PROBE_ENTER.
+
+**Bench results 2026-12-18 [M]:**
+- `P60_netctl_reach` RETURNED on 14.00: socketpair = {5,8}; `netcontrol(-1, 0x20000003, sv, 8)`
+  = **0**; `netcontrol(-1, 0x20000007, sv, 8)` = **0**; `notify(i, 0x20000010)` = **0** for
+  ifindex 1..4 and -1 for 5..8. So syscall 99 is in the WebContent allow-list, a socketpair
+  socket passes the register validation, and the netevent table is usable. The corpus's
+  notify-UAF premise is reachable from our sandbox - the race design is now the gate, not
+  reachability.
+- `gpu_ksrc_sock` PARKED: after a console power cycle it produced 4 calibration failures then
+  3 hangs after PROBE_ENTER/PC_PRE pass=2, with no returned run. Across both boots the arm has
+  now hung at the pivot every time it reached it; the strategy's "GPU fault wedges the
+  channel" remedy (reboot) did not change the outcome. No DST/sp2/pm4k data. Do not spend
+  more console runs on this arm until the pivot instability itself is understood.
+- `P61_netctl_race` (new probe: looping notify threads + racer looping
+  socket -> register(1,fd) -> unregister(1,fd) -> close(fd)): first execution reached
+  PROBE_ENTER and the console went DOWN (runner: hang(console_DOWN); no panic text captured).
+  Bisect so far - caveat: a falsy-zero bug in the probe made `"racers": 0` run one racer
+  until it was fixed on 2026-12-18, so the early "notifier-only" arms were not pure:
+  - getpid loop (1 thread) RETURNED cleanly -> the tight pop_rsp syscall loop shape is safe;
+  - slow notify loop (1 thread, 1 ms gap) RETURNED cleanly -> notify at low rate is safe;
+  - fast notify hammer (3 threads, no racer, after the fix) RETURNED (VERDICT 132) ->
+    hammering notify alone does NOT kill the console;
+  - racer + 1 notifier (getpid or slow notify) RETURNED;
+  - racer + 3 fast notifiers: console DOWN, twice.
+  So the console loss needs BOTH the register/unregister/close churn and the fast notify
+  hammer - the shape of the notify UAF firing, though still ambiguous with a lock-up in
+  that combination (no panic text has been captured; the runner detects "console down" by
+  ping). Next: racer + 1 fast notifier, and a no-free control (same threads, close removed
+  but with a non-leaking socket source) - if those return, the free is the required ingredient.
+  UPDATE: racer + 1 fast notifier = console DOWN. So one notifier suffices, and the crash
+  needs fast-notify use racing the register/unregister/close churn (3 fast notifiers alone
+  and racer + slow/getpid notifier both returned). No-free control (same threads, socket
+  opened once by the main plan, racer loops only register/unregister): RETURNED cleanly
+  (rm0=0, fd=5, VERDICT 89). With the close it crashes, without it it does not - the
+  free is the required ingredient, i.e. the measured signature of the notify UAF.
+  Determinism: P61g crashed 2/2 identical runs (2026-12-18).
+
+### Next session (handoff 2026-12-18 late)
+
+Start in `ps5-1400-bench`, probe family `netctl_race` (catalog `P61*`). State: the 14.00
+notify UAF crashes deterministically and only when the socket is freed (P61g 2/2 crash;
+no-free control returned), but the reclaim never lands inside the window - every oracle arm
+(P61i/P61j) crashed before the SO_ERROR readback.
+
+Goal: land the reclaim.
+1. **Parked-notifier widening.** notify does `[S+0x76]=4`, reads `[S+0x448]`, then
+   `mtx_lock(S+0xf0)`. If `S+0xf0` is held by a helper thread when notify arrives, the stale
+   notifier blocks inside the object and the racer's `close -> socket()` can reoccupy the
+   slot before notify continues on OUR socket. Static question first: which
+   userland-reachable syscall blocks while holding the SOCK mutex (`0xf0`)? Check
+   accept/soo_close/solisten paths in the 14.22 ELF (`tools/elf_disasm.py` +
+   `kernel-14.22-function-names.tsv`). If no path holds it, fall back to more notifiers and
+   a tighter close->socket window.
+2. **Oracle.** P61i/P61j already do `getsockopt(5, SO_ERROR)` after the park;
+   `soerr=4` means the stale notifier wrote into our live socket - the first controlled UAF
+   hit, to chase before any reclaim spray.
+3. **After the oracle hits:** content-controlled reclaim is limited (socket zone is
+   same-type), so look at the notifier's peer path (`[peer+0x76]=0xa5`, `mtx_lock(peer+0xf0)`,
+   `0x80b2d650(peer, peer+0x88)`) on a reallocated socket. The corpus peer-link work is
+   probes 108-127 in `derive/incoming_2026-12-13/PS5-14.00-Kernel-Research-main`.
+
+Bench recipes: `PS5_IP=192.168.1.184`; one runner at a time; reopen the Guide after every
+HANG; power-cycle after any `console_DOWN`. Catalog knobs (`tools/probe_catalog.json`):
+`notifiers`, `racers`, `fd`, `oracle`, `no_close`, `no_socket`, `gap_ms`, `warm_ms`,
+`op` (notify|getpid), `park_ms`. Do not repeat the plain crashing arm - it is already 6/6.
+
+Also this session: GPU `ksrc_sock` parked (hangs at the pivot every time; `sp2`/`pm4k`
+diagnostics are in place); QEMU kept (~1.2 GB, disk ~935 MB free - prune logs, not QEMU;
+next QEMU move is applying `tools/arena_extend_cave.py` to the kit image).
+
+
+
 
 
 
