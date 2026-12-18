@@ -1866,6 +1866,27 @@ the shape is non-fatal, so it can be repeated without reboot cost.
 re-created), but the close never lands inside shutdown's capture->use window in 18 attempts.
 `knotes` knob added (each kqueue takes fd 9+ and is walked in the wakeup call) to lengthen
 the window; `P62g_netctl_peer_kn16` uses 16 knotes.
+### fd-table allocator shape (2026-12-18, 14.22 ELF) [E]
+
+From `filedesc_grow_table` (`0xffffffff8093acc0`) and `fdalloc` (`0xffffffff809392e0`):
+
+- `fd_ofiles` is one malloc block: `want * 0x30 + 0x18` bytes - **48 bytes per fd entry**
+  plus a 0x18 header whose first dword is the table size.
+- Growth is rounded up to 64 entries and **doubles** on demand (capped by a global max).
+- A separate chunk-pointer array at `fdp+0x20` is reallocated as `want/64` chunks appear.
+- On every growth the new table is allocated with `M_ZERO | M_WAITOK`-style flags, the old
+  entries are memcpy'd over, and **the old table is freed whenever the new size >= 0x80**
+  (`jmp free` at `0xffffffff8093ade1`).
+- Consequence for us: an fd storm such as 800 `dup()` calls produces a sequence of
+  page-allocator-backed allocations/frees up to ~72 KB - the same allocator class our GPU
+  stale PTE reclaims (pipe buffers proved it). This is the target for the fd-table stage.
+- Entry layout, from `fd_table_lookup_ref_entry` (`0xffffffff8093bd70`): table header
+  `{u32 size; ...}` at +0; entry for fd N at `table + 8 + N*0x30`; the `struct file *` is at
+  **entry+0x08**, and the lookup refcounts it at `file+0x28`. The forged-write target is the
+  qword at `table + 8 + N*0x30 + 8`.
+- `dup` identified: sysent slot 41 -> thunk `0xffffffff8046dc28` -> `sys_dup`
+  `0xffffffff80937b40` -> tail-jump to `kern_dup` `0xffffffff80937890`.
+
 **P62g (16 knotes, prewrite): 6/6 RETURNED, `peererr=0`** - all 16 kqueues attached
 (fds 9..24 logged), so the wakeup call is long, yet the close still never lands inside the
 capture->use window: 24 attempts of this shape, 0 hits, 0 crashes. Next lever: `close_spin`/
