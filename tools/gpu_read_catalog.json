@@ -1,5 +1,17 @@
 [
  {
+  "name": "gpu_kq_leak_pipe",
+  "probe": "gpu_stale_read",
+  "spec": {
+   "mode": "full",
+   "warmup": true,
+   "pipe_spray": 16,
+   "kq_spray": 0,
+   "refresh_check": false
+  },
+  "note": "positive control: the proven pipe-marker reclaim arm (no kqueue spray)"
+ },
+ {
   "name": "gpu_va_patch_user",
   "probe": "gpu_stale_read",
   "spec": {
