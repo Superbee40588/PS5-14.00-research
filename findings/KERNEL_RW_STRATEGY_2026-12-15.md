@@ -1875,6 +1875,160 @@ capture->use window: 24 attempts of this shape, 0 hits, 0 crashes. Next lever: `
 window is long but the two threads' relative timing is still not landing in it; the spin
 sweep (P62i/P62j) continues the search. The peer-write oracle itself is solid (P62c).
 
+### 13.60 vs our research - three-way picture (2026-12-18)
+
+13.60 is the oldest image we can read end to end, 14.00 is the console we measure on (no image),
+14.22 is the newest image we can disassemble. The corpus already ran a Ghidra diff 13.60 vs 14.22
+(`V14.00-v14.23-Research-master/findings/kernel/kernel_diff_13.60_vs_14.22.md`): 25,913 vs
+25,991 recovered functions, 25,627 matched pairs, 474 changed functions with a net new
+conditional reviewed. Our job is the middle column - which of those changes were already in by
+14.00 - and only our 14.00 measurements can answer that.
+
+Inputs and coverage:
+
+- 13.60 live dump `C:\ps5-derive\kernel-13.60\kernel-13.60-live.bin` (98.7 MB, text at
+  `0xffffffff9e3f0000` in that capture), 25,611-symbol map
+  (`ps5-firmware-research-main/reports/kernel-13.60-text_symbols.tsv`), sysent (679-entry
+  compat capture / 735-entry native table).
+- 13.60 text dump package `.../PS5-V13.60-Research-main/docs/dumps_13.60/` (15,132,096 B at
+  base `0xffffffff8a9c0000`, plus 4 MiB data sample, complete sysent, 145 x 4 KiB handler
+  windows).
+- Whole-image sweep with our own tooling (2026-12-18, next session): zero analysis of the text
+  blob = 12.5% zeros, longest run 3992 B, **no all-zero 4K page** (no sign of wholesale failed
+  reads); the data sample has 26 all-zero 4K pages but no failmap, so zero-filled vs failed
+  read cannot be distinguished. Seeded with all 25,611 symbols + sysent + in-blob pointers,
+  recursive descent decodes **8,415,710 / 15,132,096 B = 55.6%** of the blob
+  (**62.9% of the .text prefix**). 25,890 `push rbp; mov rbp,rsp` prologues, matching the
+  ~26k function estimate. The read map's "1%" is a different metric (functions read in
+  depth), not machine coverage.
+
+What changed 13.60 -> 14.00 (attributable through our 14.00 evidence):
+
+- **`_aio_multi_wait` (663) Relapse UAF**: 13.60 is the Relapse target, and our 14.00 note
+  says it is patched in 14.00 - so this fix landed between 13.60 and 14.00.
+- **AIO debug 726/727**: the 13.60 write-up claims two 64-bit kernel pointers per record
+  (KASLR defeat) at 727; our 14.00 measurement says they echo the caller's own request fields
+  and are not a kernel-pointer leak. Either the body changed between 13.60 and 14.00 or the
+  13.60 analysis over-read an echo as pointers. Unresolved - the 13.60 decompilation would
+  settle it.
+- The native sysent table went from 735 entries (13.60) to a 677-entry live table at 14.10;
+  where 14.00 sits is unknown, but our console reached 726/727 at 14.00, so 14.00 still had
+  more of the tail than 14.10 does.
+
+Same across all three (stable ground for our primitives):
+
+- **netcontrol notify UAF**: present in 13.60 (verified in our own disasm of RVA `0xace2b0`:
+  `[rbx+0x76]=4`, peer `+0x448`, lock `+0xf0`, **no `+0x28` fhold**), present at 14.00 (corpus
+  ELF + our deterministic crash), fixed at 14.22 (`fhold 0x80cf60dc`). The "14.00-only" label
+  was wrong: it is a three-version-old bug.
+- **Credential capability bit 62** at `cred+0x60`: 13.60 docs find the same gate on 611/613/615
+  that our 14.00/14.22 target analysis uses.
+- **struct socket offsets** (`+0x76`, `+0xf0`, `+0x178`, `+0x448`): identical shape in 13.60
+  notify and 14.22 notify - the layout is stable across three versions.
+
+What changed 14.00 -> 14.22 (from the diff doc, filtered by what we know):
+
+- notify fhold (present 14.00, fixed 14.22).
+- `_aio_multi_delete` generation id: our note places the token guard at 14.20, i.e. after
+  14.00; 14.22 has it.
+- `_get_aio_debug_request_info` index bound: 14.22 adds it; 14.00 state unverified.
+- Plus (unverified at 14.00): dynlib DAG refcount, MSG_PEEK SCM_RIGHTS OOB write, devstat
+  kernel-pointer disclosure, pslink callout drain, unix-domain listen-queue lock, etc. Each
+  is a candidate 14.00 bug until measured - exactly how we found netcontrol.
+
+Caveats: no 14.00 image exists, so the middle column is inference from corpus + console
+measurements + 14.22 static. Absolute addresses differ per capture (KASLR slide), only RVAs
+compare. The compiler changed between 13.60 and 14.22, so many of the 3,289 "logic changes"
+are codegen noise, not security changes.
+
+13.60 sources read (2026-12-18): `dumps_13.60/README`, `rea_13.60/README` + `ANALYSIS` +
+`BROAD_KERNEL_SECURITY_REVIEW_2026-10-14` + `REA_COVERAGE_AND_14.10_TEST_MATRIX`,
+`kernel_diff_13.60_vs_14.22`, `AIO_DEBUG_726_727_13_60`, `CFI_CENSUS_13_60`,
+`KASLR_ENTROPY_ANALYSIS_13_60`, `UMTX_OPS_13_60`, `THR_CREATE_PANIC_PATH_13.60`.
+
+- **Image extent.** Live capture 103,546,880 B = 13,369,344 text at `0x9e3f0000` +
+  90,177,536 at `0x9f0b0000` (RVA `0xcc0000`). Real handler code extends to RVA `0x34f4fe4`
+  (kernel image >= 55 MB), so the full kernel code lives in the live dump's data span, not
+  in the 15 MB text package. 688 data pages (2.8 MB) are zeroed/missing. 13.60 is therefore
+  readable essentially end to end from the live capture, with that one hole.
+- **Function inventory** is heuristic: 25,890 prologue matches (23,512 after a
+  preceding-byte filter), 25,611 in the symbols TSV, 25,913 Ghidra-recovered in the diff -
+  not a validated semantic inventory.
+- **CFI census**: 16,396 indirect call sites; 4,794 (29.2%) have a `ror rax,3` check within
+  0x60 B. The whitelist admits only 8-byte-stride dispatch stubs, so a hijack yields "call
+  another legitimate handler with the hijacked arguments", not arbitrary code - the same
+  constraint our kqueue CFI primitive faces.
+- **KASLR (13.60 era)**: 256 KB alignment (`0x40000`), ~11.9-12.9 bits, fully PIC kernel -
+  no absolute pointers in text/data; dispatch tables are patched at boot. No safe oracle
+  existed then; our PF_ROUTE RTM_GET over-read (14.00) is the improvement on our side.
+- **UMTX (454)**: 27-entry op table, CFI range check in the dispatcher, ops 0/1 are stubs,
+  op 25 is the SHM family. Our bench's umtx_shm arms (P27/P28) touch the same family at 14.00.
+- **thr_create (430)**: missing `SEL_RPL_MASK` in `set_mcontext` -> a zeroed ucontext panics
+  the kernel. 14.10 probe 189a showed CS is forced to user, so it is panic-only (matches our
+  P24/P24d `console_DOWN` arms), not a privilege path.
+- **AIO**: 13.60 wait-side locking observed; no confirmed double-free in the artifact - the
+  older `ANALYSIS.md` claim is disowned by the same project's broad review. The 13.60 project
+  states explicitly that nothing establishes 14.10 applicability; 14.00 remains the
+  unmeasured middle.
+
+More 13.60 material read (2026-12-18, batch 3 - `AIO_FAMILY_13_60_DECODE`,
+`MAGIC_GATE_CENSUS_13_60`, `SYS_601_MDBG_SERVICE_LIMITS_13_60`, `HV-RELAPSE-13.60`):
+
+- **AIO family 13.60**: 661/668 are nosys; 662-670 real. Relapse (fw <= 13.60) raced
+  `aio_multi_wait` (663, node free) against `aio_submit_cmd` (669, spray) - "14.00
+  reportedly closed the race", patch location unknown. `aio_init` (670) accepts zeros
+  (matches 14.10). This is the same family our bench's AIO arms target at 14.00.
+- **Magic-gate census (13.60)**: method = magic compares on argument-derived values that
+  zeroed arguments cannot pass (the 674 calibration). Top hits: sys 605 five-word service
+  whitelist, sys 532 `0x7802xxxx` dispatcher, state gates on `[obj+0x5d8]` for 362/141/547,
+  and the Sony `0xa002xxxx` status switch. Coverage caveat: only 8.2% of function starts are
+  reachable from sysent by direct edges at depth <= 6 - most of the kernel hides behind
+  indirect dispatch even in a fully readable image.
+- **sys 601 mdbg**: a 40-command debugger/service multiplexer. The 40-entry jump table at
+  RVA `0x1a51160` is **not in the 13.60 dump**, so 31 of 40 command bodies have no
+  attributable evidence; the verified commands are paired store/load on `proc+0x568`
+  keyed by `+0x528` bit `0x400`. **Concrete cross-version follow-up: our 14.22 ELF should
+  contain the same 40-entry table - recovering it there fills the 13.60 gap.** Our bench's
+  `P61_mdbg_leak_601` returned (VERDICT 138), so the syscall is live at 14.00.
+- **HV/Relapse context**: Relapse is the kernel stage for 7.00-13.60 and Byepervisor-Reborn
+  the HV stage for 13.60 - that is the other 13.60 console's stack, not our 14.00 bench. It
+  explains why the 13.60 community had full-text access: HV defeat + kernel text dump.
+
+### Prior art: MotoSquid 14.00 Debug Settings unlock (2026-12-18, external)
+
+Public repo `MotoSquid/PS5-14.00-Debug-Menu` + `PS5-14.00-Kernel-Research` README, read
+this session. Verified on retail 14.00: kernel R/W, uid 0 + cap62, PTE remap of the
+`security_flags` page, Debug Settings menu unlocked (temporary per boot). Same entry chain
+as ours (Galberik CSSFontFace UAF -> CFI callback -> ROP -> raw syscalls). Their kernel path:
+
+- **Stale-GPU-PTE, now as a write**: shm pages mapped `PROT_GPU_R`, COW split with
+  `mprotect(R|W|GPU_R)`, then `PROT_GPU_W` makes the still-live GPU PTEs writable, then the
+  backing shm is freed/truncated. The freed physical pages are reclaimed by kernel
+  allocations while the GPU PTEs still point at them - GPU DMA into them is a kernel write.
+- **fd-table forgery**: grow the fd table with `dup()` to 8220 descriptors, reclaim retired
+  fd-table pages, leak a direct-map pointer + KASLR slide, place forged `struct file`
+  objects in a reclaimed page via GPU DMA; swapping fd-table entries gives kernel
+  read/write via ioctl and `fchown`/`fchmod` on shm file ops.
+- **Escalation**: patch `ucred` (uid/euid/gid/egid 0 + capability bit 62), then walk
+  `proc -> vmspace -> pmap -> pml4` with forged-fd reads, find the debug-flag page PTE and
+  remap it to a user copy page (the target physical page is NPT write-protected - direct
+  writes crash - so they remap instead of writing).
+- **Their netcontrol peer UAF verdict**: closed ("needs a 3-thread race; payoff is a 2-byte
+  write") - the lane we parked today.
+
+Why it matters to us:
+
+1. It confirms the GPU stale-PTE primitive can be a kernel **write**, by DMA into a
+   reclaimed *kernel* page whose GPU PTE is still live and made writable. Our "GPU is
+   read-only" conclusion came from write attempts against GPU buffers, not this shape.
+2. The reclaim target is **page-allocator memory** (fd-table pages, page tables), which our
+   own notes say is reclaimable (pipe buffers worked) - it escapes the malloc quarantine
+   that blocks every UAF lane. This is the first route we've seen around that wall.
+3. PTE remap (rather than a physical write) is the trick for NPT-protected pages - relevant
+   to our own `LOAD2`-style targets.
+4. It independently corroborates the 125-deep quarantine model and the EVFILT -15 write
+   thunk lane from our strategy.
+
 
 
 
