@@ -1473,6 +1473,47 @@ no panic). No child-delete return was ever dumped, so the TOCTOU remains
 untested rather than negative. The race probe is unreliable on this bench
 as written; it needs a marker/dumper that survives the child's hang.
 
+### Web research: prior art (2026-12-17)
+
+Public landscape for 14.00: **nothing public exists.** Relapse
+(`aio_multi_wait` UaF + get_aio_debug_request_info leak + osem chain)
+covered 7.00-13.60 and was patched exactly in 14.00. The kqueueex
+`cr_ref` overflow was fixed in 13.00 and the IPV6_2292PKTOPTIONS UaF is
+7.02-era. Private 14.00 kernel exploits are claimed but unpublished. So
+no public shortcut exists for our firmware.
+
+Transferable patterns:
+- **Fill-then-free reclaim** (PS4 ioctl bad-fd spray, kevent changelist):
+  a transient allocation filled with attacker data and then freed leaves
+  the data in the chunk. A later kernel consumer of the freed chunk reads
+  it. This makes the kqueue task race reclaim viable without a persistent
+  320-byte object - the queued task reads ta_func/ta_context from residual
+  changelist bytes.
+- **Same-type reclaim** (pktopts UaF): reclaim with an object of the same
+  type carrying controlled option data.
+- **Relapse pattern** (Jordy, patched): cached array base + cleanup that
+  unlinks by an overwritable node field -> dangling waiter pointers; the
+  waker does a controlled 32-bit write, a lock on a controlled pointer and
+  an arbitrary 32-bit decrement; the freed array is reclaimed by an
+  `osem` object in the same zone to corrupt a refcount at +0x54; a
+  separate syscall (727) leaks kernel addresses to userland.
+- PS4 namedobj/BPF: type confusion (fixed here), UAF -> controlled
+  reclaim -> function pointer -> kROP.
+
+Not transferable: userland fake objects (our target has real SMAP; note
+our ROP chain still runs from user memory, so only kernel *derefs* of user
+pointers are blocked).
+
+### AIO 14.22 audit pass (2026-12-17) [I]
+
+`_aio_multi_wait` (0x805b8fa0-0x805b9d90): the 0x38-byte waiter array is
+per-id (the node pointer advances by 0x38 each iteration), and the copyout
+path is mode-independent - the Relapse shared-node flaw is absent. The
+array is freed at 0x805b9d74 after per-entry releases. `_aio_multi_delete`
+and `_aio_multi_cancel` (2.2-2.5 KB each) are not yet read in full; the
+P9-2 submit_cmd error path still needs a dedicated read.
+
+
 
 
 
