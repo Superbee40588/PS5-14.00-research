@@ -1,13 +1,19 @@
 # PS5 14.00 Userland Bench
 
-Working local bench for the **galberik-userland** WebKit chain on **PS5 firmware 14.00**.
-It reproduces the *userland* half only: sandboxed WebContent code execution, arbitrary
-userland read, a CFI-valid native callback, a ROP pivot, and real syscalls. It does **not**
-give kernel read/write, root, or a jailbreak.
+Working local bench for the **galberik-userland** WebKit chain on **PS5 firmware 14.00**,
+extended into kernel research. The userland half is solid: sandboxed WebContent code
+execution, arbitrary userland read, a CFI-valid native callback, a ROP pivot, and real
+syscalls. The kernel half is active research - see the main [README](README.md) for the
+current checkpoint (kernel read via GPU stale PTE, deterministic KASLR). There is **no
+kernel write, no root, and no jailbreak** yet.
 
 ---
 
-## Status (2026-12-11)
+## Status (2026-12-11, userland baseline)
+
+> Kernel-side progress is tracked in the main [README](README.md) and
+> `findings/KERNEL_RW_STRATEGY_2026-12-15.md`. The table below is the original
+> userland baseline and does not reflect later kernel work.
 
 | Item | State |
 |---|---|
@@ -80,7 +86,7 @@ C:\ps5-derive\research-1400\ # text/code subset of the research repo (outside On
 host/DNS/cert can serve either tree. `run-host.ps1` exposes it as `-DocRoot`.
 
 The 205 MB research ZIP stays at
-`C:\Users\benso\Downloads\V14.00-v14.23-Research-master.zip`; only the small,
+`%USERPROFILE%\Downloads\V14.00-v14.23-Research-master.zip`; only the small,
 high-value directories were extracted so far.
 
 ---
