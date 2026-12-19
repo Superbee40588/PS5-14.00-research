@@ -1888,7 +1888,7 @@ From `filedesc_grow_table` (`0xffffffff8093acc0`) and `fdalloc` (`0xffffffff8093
   `0xffffffff80937b40` -> tail-jump to `kern_dup` `0xffffffff80937890`.
 - Forged-file target map (14.22): `struct file` has `f_data` at +0x00, `f_ops` at +0x08,
   `f_count` at +0x28. The shm fileops table is at `0xffffffff8277fc98` (same address as
-  Moto's 14.00 `P714_SHMOPS`), `fo_close` at +0x38. shm `fo_ioctl` (`0x80a1bb40`): reads
+  the reference's 14.00 `P714_SHMOPS`), `fo_close` at +0x38. shm `fo_ioctl` (`0x80a1bb40`): reads
   `f_data = *(u64*)fp`, cmd `0x4004a101` returns the dword at `f_data+0xbc` to user, cmd
   `0x4004a100` returns `f_data+0xb8 != 0`. That is why the public payload aims fake
   `f_data` at `target - 0xbc` - it turns the shm ioctl into an arbitrary kernel read.
@@ -2061,9 +2061,9 @@ Batch 4 (`EXPLOIT_SURFACE_ANALYSIS_13.60`, `SYSENT_TAIL_677_734_CONTRACTS_13_60`
   from the 14.22 table. (Careful: `0x80eca0dd` is a different mdbg dispatcher with a
   64+-entry table at `0x81c88f0c` - not sys 601.)
 
-### Prior art: MotoSquid 14.00 Debug Settings unlock (2026-12-18, external)
+### Prior art: the reference 14.00 Debug Settings unlock (2026-12-18, external)
 
-Public repo `MotoSquid/PS5-14.00-Debug-Menu` + `PS5-14.00-Kernel-Research` README, read
+Public repo `the reference/PS5-14.00-Debug-Menu` + `PS5-14.00-Kernel-Research` README, read
 this session. Verified on retail 14.00: kernel R/W, uid 0 + cap62, PTE remap of the
 `security_flags` page, Debug Settings menu unlocked (temporary per boot). Same entry chain
 as ours (Galberik CSSFontFace UAF -> CFI callback -> ROP -> raw syscalls). Their kernel path:
@@ -2112,9 +2112,123 @@ P with GPU_R, COW split, freed, reclaimed by 16 pipe buffers filled 0x4d, LATEGP
 (`mprotect` adds GPU_W to the stale PTEs), then a DMA_DATA packet with src = DST (filled
 0x41 by the warm-up read) and dst = P. Result (VERDICT 130): `pk01 = 0x4141...` (the
 marker), all other pipes 0x4d, `p_after = 0x41`. The GPU wrote through the stale PTE into
-kernel memory. This is the write half of the MotoSquid primitive reproduced on our bench,
+kernel memory. This is the write half of the the reference primitive reproduced on our bench,
 with the same quarantine-irrelevant property (page-allocator reclaim, not malloc). Next:
 fd-table growth/reclaim and forged `struct file` placement, then the PTE remap.
+
+### fd-table stage: shmops verified, plan shortened, page-allocator reclaim proven (2026-12-18 late) [E]/[M]
+
+**shm fileops table (14.22 ELF, verified entry by entry).** `0xffffffff8277fc98` really is
+shmops (the symbol map's names for its thunks are misleading). Resolved targets:
+fo_read `0x80a1b9f0`, fo_write `0x80a1ba80`, fo_truncate `0x80a1bb30` (tail-jumps to
+`shm_truncate_object_pages` `0x80a1c540`), fo_ioctl `0x80a1bb40`, fo_poll `0x8093d720`,
+fo_kqfilter `0x8093d730`, fo_stat `0x80a1bb80`, fo_close `0x80a1bc70`,
+fo_chmod(+0x40) `0x80a1bc90`, fo_chown(+0x48) `0x80a1bd10`, seek(+0x58) `0x80a1bdc0`,
+stat2(+0x60) `0x80a1be70`.
+- fo_ioctl re-read: `f_data = *(u64*)file`; cmd `0x4004a101` returns the dword at
+  `f_data+0xbc`, cmd `0x4004a100` returns `f_data+0xb8 != 0`.
+- fo_chmod writes `mode & 0x1ff` as a u16 at `f_data+0x1c` after an ownership check
+  (`0x80755ad0`, compares `cred+4` against `f_data+0x14`).
+- fo_chown writes uid at `f_data+0x14` and gid at `f_data+0x18` (the checks only pass for
+  values equal to our own cred uid/gid, so this is a constrained write).
+- fo_truncate's tail `0x80a1c946` stores the new length at `f_data+0` - a controlled
+  8-byte write, but the path first locks/dereferences `f_data+8` as a vm_object.
+
+**Lean dup encoding was 40 B, not 24.** The `lean` call emitted `pop rax; pop rdi; wrapper`
+(5 qwords). The wrapper is `lk_close+7` (a raw `syscall; ret`), which only clobbers
+rcx/r11 - rdi survives. Added `keep_args` to rop.js: `pop rax; wrapper` = 3 qwords = 24 B.
+The 600-dup plan now fits: measured `ROP_TOO_LONG|36216` with the old encoding vs a
+~26.6 KB chain now (limit 0x7C00 = 31744; the builder raises 0x1800 -> 0x7C00 in the
+served copy; the hard ceiling is `RESULT_OFF` 0xc000, i.e. at most +0x8000).
+
+**Reclaim measured [M] (run 2026-12-18 16:01, 8 victim pages, 600 dups all after the
+free):** `pre0` (DST page 0 read back before the storm) = `0x41...`, proving the warm-up
+DMA and the readback pipe. After the storm every `dpg<i>` = `0x00`. The fd-table growth's
+M_ZERO allocations therefore do reclaim our victim pages (a first: earlier 120/160-dup
+runs read `0x41`), but the *live final* table is not in the dumped windows - each growth
+frees the previous table, so the last allocation reuses those just-freed pages instead
+of ours. First dup returned 12 (fresh process, table 64 -> 1024 across the storm).
+
+**Next design (reference-compatible interleave):** `free_at_dup` pre-grows with 450 dups
+(fd 12 -> 461, table 512), frees the victim pages, then 150 more dups cross the
+512 -> 1024 boundary so the ~48 KB table allocation is the first page-allocator
+consumer after the free.
+
+**filedesc_grow_table decoded (14.22 ELF).** `malloc(want*0x30 + 0x18, type,
+M_WAITOK|M_ZERO)`; the u32 `want` is written at table+0, entries are memcpy'd to
+table+8 from the old table, the bitmap array at fdp+0x20 is malloc(want/8) and
+copied, and the old table is freed when `want >= 0x80`. The fd-table allocation is
+therefore fully M_ZERO - an all-zero window is a plausible table tail, not proof
+of anything by itself.
+
+**dup2 is a one-call table grower - but the sandbox denies it.** sysent[90] ->
+`sys_dup2` `0xffffffff80937810` -> `kern_dup(mode=2)`, and the F_DUP2FD path calls
+`fdalloc(fdp, target, &out)`: on 14.22 `dup2(8, N)` would grow fd_ofiles to cover N
+in a single call. Measured on the console (2026-12-18, ladder arm): `dup2(8, 20)`,
+`(8, 64)`, `(8, 256)`, `(8, 1023)` all returned -1, and `fcntl(8, F_DUPFD, 128/512/2048)`
+all returned -1 as well - both syscalls (or at least these commands) are denied by
+the WebContent sandbox, so the one-call growth route is closed. The plain `dup`
+(41) remains the only fd allocator, and `setrlimit(8, 4096)` also fails (-1), so
+RLIMIT_NOFILE must be measured from the dup storm's last return (the `lastdup`
+result-slot dump).
+
+**Mid-storm snapshots (2026-12-18).** With `pre0` (DST page 0 before the storm)
+proven 0x41, a fresh DMA of P right after the free reads `0x00` when 450 dups ran
+first, but `0x41` in the no-dup control - i.e. the pre-grow changes which
+allocation takes the pages, and the pages are being reused by assorted zeroing
+allocations before the fd table. A no-dup control dump showed the freed pages
+reclaimed by WebKit JS-source strings (UTF-16), random heap data and zeros, so the
+fd table competes with heavy process-local allocation noise.
+
+**Reference payload mechanics confirmed from the extracted source (prior art):** fd-table
+entries match `{file_ptr, 0x20007ffffffffff, 0x4000000001fffff}`; their `kBase` is a
+page-aligned direct-map pointer at +8 of a mostly-zero page; fake files are placed at
+`kBase + 24*0x4000 + offsets`; `shmops+0x40` (fo_chmod) is itself used as a write
+target; `f_data` is aimed at real `struct file` fields with `-0xbc` offsets to turn the
+ioctl into a read of f_count etc.
+
+### Multi-round pivot ported (2026-12-18 late) [M]
+
+The 14.00 Debug-Menu repo (full source drop, `derive/incoming_2026-12-18/`) proves the
+pivot is re-triggerable: its boot re-arms the same fake graph every round, re-captures
+the native frame, rebuilds the chain from the previous round's results, and fires again
+(`POC_ROUNDS`, 72 rounds in the successful run). Our `boot.js` had only the 3-pass
+(capture x2 + pivot) flow; it now has the same round loop (`POC_ROUNDS` global, per-round
+`poc_run()` with `POC_ROUND`/`POC_PREV`, re-capture on rounds > 0, arena reset per round).
+Measured: `gpu_fdtable_r4` ran rounds 0..3 (`PC_PRE pass=2..5`, `STACK_CAPTURED
+c0==c1`, VERDICT 168) - four pivots in one page load, first try. This is the
+infrastructure that makes reference-scale fd storms reachable with a 0x7C00 chain per round.
+
+Other facts from the drop: WebContent runs as **uid 1**; their fd storm reached
+`preEndFd=4013` after 4000 pre dups (so RLIMIT_NOFILE is at least ~4000); the kernel
+debug-flag page is `S = 0xffffffff81c94064 + slide`; the final step rewrites S's PTE to
+the user copy page (`newPteS = copyPhys | original S flags | user`) because the LOAD2
+physical page is NPT write-protected.
+
+### fd-table reclaim CONFIRMED on our bench (2026-12-18 18:50) [M]
+
+`gpu_fdtable_r8` with the real 800-dup storm per round: `dpg0_0` starts with the fd-table
+header `want=0x800` (2048) followed by a `struct file *` (`0xffffa5274356eca0`) and
+`0x20007ffffffffff`; many windows repeat the same file pointer every 0x30 bytes (dense
+dup entries); `dpg4_0` holds `0x20007ffffffffff`/`0x4000000001fffff` back to back. So an
+fd-table generation really does occupy our freed victim pages.
+
+### Forged-file stage design (next, uses round dataflow)
+
+The chain is static, so any address derived from a leak must be computed in JS between
+rounds (this is what POC_ROUNDS exists for):
+
+1. Leak round: free + spray target objects (kqueue slabs, fd-table growth) + DMA P->DST.
+2. Scan round (`poc_run`): read DST back with `read_memory` (works between pivots),
+   find a kqueue page with a self-pointer (`kl_lockarg` +0x88 / `ta_context` +0xe8) ->
+   the page's kernel VA; find an fd-table entry offset. Compute:
+   `fakeVA = kqPageVA + fakeOff`, `shmops = 0xffffffff8277fc98 + slide` (slide from the
+   KASLR reply at REPLY+0x170, readable via stage_view in JS).
+3. Write round: DMA read P->DST; patch DST via the pipe (fake `struct file`:
+   f_data aimed at target-0xbc, f_ops = shmops, f_count >= 1; fd entry file pointer =
+   fakeVA); DMA write DST->P (the proven gpu_dma_write shape); then `ioctl(0x4004a101)`
+   = kernel read and `fchown`/`fchmod` = kernel write on the forged fd.
+4. Final round: read back the ioctl output buffer and beacon it.
 
 
 

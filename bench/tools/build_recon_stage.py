@@ -1,4 +1,4 @@
-﻿#!/usr/bin/env python3
+#!/usr/bin/env python3
 """Build a proven-galberik + single-pivot recon staging tree.
 
 Hard-won constraint on this chain (14.00, galberik userland):
@@ -102,7 +102,7 @@ function poc_run() {
 KASLR_PAYLOAD = r"""/*
  * Single-pivot AF_ROUTE KASLR probe for the PS5 14.00 bench.
  *
- * Reproduces the proven MotoSquid 0x1f0/0x41 layout
+ * Reproduces the proven the reference 0x1f0/0x41 layout
  * (kernel-recon/KASLR_OFFSETS_POINTERS_GUIDE.md section 2a):
  *   rtm_msglen = 0x1f0, rtm_type = RTM_GET, rtm_addrs = 0x41 (DST|AUTHOR)
  *   RTA_DST    at +0x98: sa_len=0x58, AF_INET, 127.0.0.1   <- load-bearing

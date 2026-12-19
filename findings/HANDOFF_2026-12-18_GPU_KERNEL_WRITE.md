@@ -14,7 +14,7 @@ Grades: [M] measured on console, [E] observed in our 14.22 ELF, [I] inferred,
   `pk01 = 0x41...` (our DST marker), every other pipe `0x4d`, `p_after = 0x41`.
   The DMA wrote through a stale GPU PTE into a kernel pipe buffer that had
   reclaimed the freed victim pages. This is the write half of the
-  MotoSquid-style primitive reproduced on our bench.
+  the reference-style primitive reproduced on our bench.
 - **The GPU probe had a latent dump-phase bug, now fixed.** `gpu_stale_read`
   referenced an undefined `oracle`, threw
   `POC_ERR Can't find variable: oracle` at dump time and lost every
@@ -76,7 +76,7 @@ Grades: [M] measured on console, [E] observed in our 14.22 ELF, [I] inferred,
 
 ## 3. The public mechanism to study (prior art, not copied)
 
-Read from `MotoSquid/PS5-14.00-Debug-Menu`'s `payload.probe714.js` (public):
+Read from `the reference/PS5-14.00-Debug-Menu`'s `payload.probe714.js` (public):
 
 - ~8220 `dup()` calls around the victim free grow the fd table onto the
   reclaimed pages; a GPU scan of the pages finds the fd table (constant entry

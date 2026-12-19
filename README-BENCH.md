@@ -300,7 +300,7 @@ its `DST` where the kernel never read it, resolved a default route, and returned
 a clean 272-byte reply (`addrs=0x37`) with **no pointer** — expected, not a
 failure of the technique.
 
-Use the proven MotoSquid **`0x1f0`/`0x41`** request instead
+Use the proven the reference **`0x1f0`/`0x41`** request instead
 (`kernel-recon\KASLR_OFFSETS_POINTERS_GUIDE.md` §2a):
 
 | Field | Value |

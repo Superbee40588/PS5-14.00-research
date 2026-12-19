@@ -43,7 +43,7 @@ ELF, and all findings documents under `findings/`.
 
 **Derived / third-party:** `galberik-userland/` is the WebKit entry harness
 built on the upstream Galberik Userland project (MIT). Background research
-draws on the public PS5 kernel research corpus (MotoSquid's PS5-14.00-Kernel-
+draws on the public PS5 kernel research corpus (the reference's PS5-14.00-Kernel-
 Research, pastawithpesto's PS5-14.10 research) and FreeBSD source knowledge.
 Kernel binaries are not included.
 
