@@ -324,6 +324,28 @@ dump showed a live stack pointer at `o=0x8008` whose value is exactly
 points at. Fix: the stack scanner now records the lowest live offset per
 page (`:m0x..`) and the fake goes below it (`fo=` in FORGE_WRITE).
 
+**Kernel R/W offsets from the public V14.00-v14.23-Research repo (2026-12-19):**
+- `ioctl(fd, 0x4004a101, out)` reads 4 bytes at **`f_data + 0xbc`**.
+- `fchown(fd, lo, hi)` writes one qword at **`f_data + 0x14`** - so the write
+  target is `f_data = target - 0x14`, NOT `-0xbc`.
+- fake `struct file`: `f_data`, `f_ops = shm_ops + slide`, `f_flag =
+  FREAD|FWRITE + per-slot id`, `f_count = 16`; `shm_ops RVA = 0x8277fc98`.
+- fd-table entries are `filedescent` (0x30 bytes): `fde_file` at +8,
+  `fde_caps` after it.
+- their working PM4 DMA packet: `0xc0055002 | 0x8c00c000 | src | dst |
+  0x4000`; `ioctl(gc, 0xC0108102)` works once any PROT_GPU mapping exists.
+- hit fds reported across runs: 1024-8192 (integrated run hit 1024).
+
+**Last run of the night (2026-12-19 01:43, 29-round arm).** The forge round ran:
+`FORGE_WRITE kfake=0xffffff80a18af300|tb=0x8000|s=0x8|stk=0xffffff80a18ac000|fo=0x3300|wantPg=-1|fops=0xffffffffd585fc98|exp=0xd3afbb40`.
+The sweep slots were never dumped (the page died in the same round), so no
+kernel-read proof yet. `wantPg=-1` means the fd-table base page was not in this
+dump, so only the candidate sweep applied. The console was crashing after most
+runs; the loop was stopped. Next session: start from a fresh boot, then
+(a) keep only the candidate sweep, (b) dump `sw*` even when the page dies by
+putting the sweep slots first, (c) once a hit is seen, run the one-fd ioctl read
+(`f_data+0xbc`), then the `fchown` write (`f_data+0x14`).
+
 Next build: the write round. Needs (a) LATEGPUW `mprotect(P, ..., GPU_W)` after
 the free so the stale PTEs are writable, (b) a multi-packet DMA write
 DST->P, (c) an fd-entry patch via pipe writes (2 calls per entry), (d) an
@@ -370,3 +392,58 @@ table** (`c2tails=p167:...` while `tbPg=158`), and `kfake = kBase + 0x60000 +
 off`. That is why a range larger than the table is needed; a 64-page / 1 MB
 multi-packet DMA run crashed the Guide before the scan beacons, so 48 pages
 is still the reliable ceiling.
+
+## 11. NEXT SESSION - start here (2026-12-19 ~04:00)
+
+**Bench.** `$env:PS5_IP='192.168.1.184'`. Host (if nothing listens on 443 -
+that is the white screen): from `ps5-1400-bench\galberik-userland`,
+`python host.py --ip 192.168.1.219 --port 443 --dns-port 53 --doc-root
+C:\ps5-derive\research-1400\web-recon`.
+Run: `python tools/probe_runner.py --catalog tools/gpu_read_catalog.json
+--only gpu_fdtable_r10w56u --once --repeat-all --retries 12`.
+
+**State.** All three reclaim conditions have landed together twice
+(`slide`, `tb`, `stk` in one run). The exact fd-100 entry is located on the
+table base page (`wantPg=0`, `wantEs=0x188` -> fd 100 entry at page offset
+`0x12C8`). `FORGE_WRITE` executes; round 11 then dies after the DMA write,
+so no sweep value has been dumped yet in this build.
+
+**Do in order.**
+1. Run `gpu_fdtable_r10w56u` (`exact_only` + `no_restore`). Read `sw0`.
+   - `0x7b7b7b7a` = fd 100 points at the fake file. Then add, in the same
+     round after the fcntl, `ioctl(100, 0x4004a101, out)` with
+     `f_data = shmops + 0x18 - 0xbc`. Expect
+     `(0x80a1bb40 + slide) & 0xffffffff` = **kernel read**.
+   - anything else = the entry was not live; fall back to the candidate sweep.
+2. If round 11 still dies: shrink it further (only the stack-page fake and
+   the base-page entry, no second write/restore) or split it: round 11 =
+   patch + write, round 12 = fcntl sweep (short chain), round 13 = ioctl on
+   the fd found through `POC_PREV`.
+3. Kernel write once read is proven: same fake file, `f_data = target-0x14`,
+   `fchown(fd, lo, hi)` writes one qword at `f_data+0x14`.
+4. Root: the reference reads the cred pointer from `realFp+0x10/+0x14`
+   (`struct file -> f_cred`), then patches `ucred` with fchmod/fchown:
+   uid/euid/gid/egid 0 and cap bit 62.
+5. Debug page: `S = 0xffffffff81c94064 + slide`. A direct write crashes
+   (NPT). Use the probe714 PTE remap or the probe722 GPU-vmid leaf
+   (`KERNEL_RW_STRATEGY_2026-12-15.md`).
+
+**Known-good facts (do not re-derive).**
+- `shm_ops` RVA `0x8277fc98`; ioctl read at `f_data+0xbc`; fchown write at
+  `f_data+0x14`.
+- `struct file`: `f_data` +0x00, `f_ops` +0x08, `f_flags` +0x24, `f_count` +0x28.
+- fd-table entry 0x30 bytes, `fde_file` at +8, want header at +0, phase 8.
+- Slide from round 0's AF_ROUTE reply, carried through `POC_PREV` in round 1.
+- Stack self-pointer pages from the parked-thread spray; put the fake below
+  the page's lowest live offset (`minOff`).
+- fd 100 entry offset: `wantEs + (100 - (wantEs - 8) / 0x30) * 0x30`.
+
+**Traps already hit (keep in mind).**
+- KASLR block must run only in round 0 (otherwise it closes fd 5).
+- A full call clobbers rdi: reset `rdiValid` after the free.
+- The last lean dup never stores: make the last dup a full call.
+- No LATEGPUW needed for the DMA write; adding the GPU_W mprotect killed runs.
+- ioctl on real fds is unsafe; `fcntl(F_GETFL)` is the safe sweep.
+- The host dies silently (white screen = nothing on 443): restart it.
+- Disk refills fast from logs/session files; the 7.7 GB Windows update cache
+  needs admin. Watch `(Get-PSDrive C).Free`.
