@@ -112,3 +112,261 @@ victim_pages`).
    `ioctl`/`fchown`/`fchmod` on the forged fd (shmops verified at
    `0xffffffff8277fc98`; read `0x80a1bb40`, chmod `0x80a1bc90`, chown
    `0x80a1bd10`).
+
+## 6. Session 2026-12-18 evening: scan fixed; fd plumbing is the open problem
+
+**Hard facts measured (console logs, no interpretation):**
+
+- `POC_R1` = 12 + total dups executed (5612 at 5600 dups, 7212 at 7200,
+  8812 at 8800). The fd base is 12 and the numbers are deterministic.
+- Lean calls have **no result slot** at all (`rop.js`: `if (call.lean) ...
+  continue;` before the store). `POC_PREV[lastSlot]` is null, so the round JS
+  cannot read the fd count through it.
+- `SETUP_RET` (POC_PREV slots 1..60 in round 1): slot 1 = 5 (`shm_open`),
+  2-3 = 0 (ftruncate/mmap), then a long run of `0x4000` (successful fill
+  writes) from slot 19. Slot order does not match the plan order 1:1.
+- Direct stage-slot readback (`meta.probe_bufs` with `{off}`) in a later run:
+  `dupA` (first dup of round 10) = **5**, `dupZ` (last dup) = **0xdeadbeef
+  sentinel** (never stored). fd 5 was free by round 10, i.e. the hardcoded
+  fd constants (shm 5, gc 8, cmd 9, pipe 10) do not describe the process at
+  that point in every run.
+- Whole-range scan is now string-native and works: `PROBE_SCAN_SUM` with
+  `kptrs`, `tails`, `pages` and `wants` is emitted every run. A mostly-zero
+  page with two kernel pointers repeats in almost every run (e.g.
+  `0xffffff8013a98000` / `0xffffff8011154008`); the first pointer is stable
+  across runs, so this page is probably **not** the fd table (a per-process
+  table would move). `wants=p0:0x800` also repeats; no `0x2000`/`0x4000`
+  header has ever been seen.
+
+**Arms:** 48 victim pages + 512 KB DMA returns reliably. 64 victim pages
+(1 MB DMA) crashes the Guide after the stack capture. An 8 MB mlock drain
+before the free changed nothing. The free is placed 4 dups before the 8192
+crossing (`FD_FREE est=8188`) and the crossing is reached, yet no live table
+page has appeared in the victim range since 2026-12-18 18:50.
+
+**Next:** establish the real fd layout inside the run (the fixed fd
+constants are the prime suspect), e.g. by a rounds=1 arm that beacons the
+setup call slots in the same round; then re-derive which fd the shm/gc/cmd/
+pipe actually are before the next reclaim attempt.
+
+**Later same evening (post-reboot):**
+
+- `dupA` (first dup of the DMA round, read directly from the stage) is
+  reproducibly **5**, and `dupZ` (last dup) is the **0xdeadbeef sentinel**:
+  the last call never stores. `dup(8)` returning 5 means fd 5 was free in
+  that round in every measured run, so the hardcoded fd constants cannot be
+  trusted at reclaim time even though `SETUP_RET` shows `shm_open=5` in
+  round 0. `POC_PREV` indexing is still unexplained (slot 1 of the final
+  round does not match either the first or last dup).
+- Geometry filter: the reference's verified formula `kfake = kBase +
+  24*0x4000 + off` requires the tail page to sit at least 0x60000 into the
+  DMA range. Our recurring mostly-zero page always appears at 0x14000-
+  0x1c000, so it is a decoy, not the fd-table tail. `FORGE_PLAN` now only
+  reports `kbase` when that geometry holds.
+- `wants=` repeatedly shows `p0:0x800` (a 2048-entry table header) but never
+  `0x2000`/`0x4000`; no live table page has been seen.
+- 48 victim pages + 512 KB DMA is the largest configuration that returns
+  reliably; 64 pages crashes the Guide after the stack capture (with the
+  1 MB DMA). A `rounds=1` layout arm cannot get through WebKit calibration;
+  the flakiness is per page load, not per arm.
+- Two-round layout run (22:22, returned): `dupA=12` (fd base confirmed),
+  `s16=5` shm_open, `s20=8` gc, `s21=9` cmd, `s19=0x4000` fill write, and
+  `s1=812` (the last dup). The constants are right, but they appear ~15 slots
+  after plan position 1 - `poc_run` carries a prefix of ~15 calls before the
+  probe's own calls, which explains every scrambled slot/POC_PREV reading in
+  this session. Any slot math must account for that prefix.
+- Entry-page matcher is now a faithful port of the reference's
+  `p722FindTablePage` (phase detect, 0x30 walk, >=30 entries, most-common
+  file pointer, candidate fds `(k*0x4000 + s - 8)/0x30` intersected with the
+  measured dup range). It has not matched yet: no live table page has been
+  in the victim range.
+
+## 7. Next session plan (in order)
+
+1. **Read §6 first** - the slot prefix and decoy-tail facts will otherwise
+   burn a day again.
+2. **Nail the slot prefix.** `poc_run` pushes ~15 calls before the probe's
+   own. Dump slots 1..40 in a 2-round run (`dump_setup_slots`) and map each
+   slot to its syscall by value (shm_open=5, gc=8, cmd=9, fill=0x4000).
+   Only then trust any `POC_PREV`/`meta.probe_bufs` index. Do not use
+   `POC_R1` or the last lean dup as an fd measurement - lean calls have no
+   result slot (`rop.js`) and the last call never stores.
+3. **Enable bigger victim ranges via split DMA.** 64 victim pages crash the
+   Guide with a single 1 MB DMA while 512 KB works. Add a second PM4 DMA
+   packet (pattern: `blkCmd2D`/`PM4D` in probes.js) and submit two 512 KB
+   copies in the DMA round, then scan 1 MB in the scan round. This is the
+   single biggest coverage lever: the live table is ~768 KB.
+4. **Port the dual-donor free.** The reference frees BOTH donor shms (P and
+   P2) in the same round immediately before the growth
+   (`derive/incoming_2026-12-18/PS5-14.00-Debug-Menu-main/document/en/ps5/src/poc/payload.probe722.js`,
+   the R9/R10 round logic around lines 470-580, 880-1010).
+5. **Keep retrying `gpu_fdtable_r10w48`** in between: it returns reliably
+   and every returning run now yields wants/tails/tb data. Success looks
+   like `FORGE_PLAN ... tb=<page>|s=0x<off>|cnt>=30|fd=<n>+...` with a
+   `want=0x4000` page in the scan.
+6. **When the table is captured**, implement the write round:
+   - fake `struct file` at `kBase + 24*0x4000 + fakeOff`: `f_data =
+     target-0xbc`, `f_ops = shmops + slide`, `f_count >= 1`, marker in
+     `f_flags`;
+   - broadcast-patch every `0x30` entry slot in the DMA range to the fake
+     file pointer;
+   - write the patch buffer into DST (pipe write/read), DMA-write DST->P
+     (the proven `gpu_dma_write` shape);
+   - sweep candidate fds with `fcntl(F_GETFL)` for the marker, then
+     `ioctl(0x4004a101)` = kernel read and `fchmod`/`fchown` = write.
+7. Then ucred (uid/euid/gid/egid 0, caps high dword `0x60000380`) and the
+   debug-page PTE remap, per §3 of this file and KERNEL_RW_STRATEGY.
+
+Practical: one runner at a time; calibration drift is per page load (retry
+batches of 12, reopen the Guide after a hang/crash); power-cycle when the
+console stops answering; the reference payload still unlocks Debug Settings
+per boot if the practical goal is needed.
+
+Credits for every external contribution are in `PS5-14.00-research/CREDITS.md`.
+
+## 8. Addendum (2026-12-18 late, after §7): slot prefix mapped - KASLR block was closing the victim fd
+
+**Slot prefix is now fully mapped** (22:22 `gpu_fd_layout` log + the
+`AGGRESSIVE_PAYLOAD` source in `tools/build_recon_stage.py`). Slots 1..15 are
+exactly the KASLR block:
+
+| slot | call | value seen |
+|---|---|---|
+| 1 | socket(AF_ROUTE, SOCK_RAW) | 5 |
+| 2 | setsockopt(SO_USELOOPBACK) | 0 |
+| 3 | setsockopt(SO_RCVTIMEO) | 0 |
+| 4 | fcntl(F_SETFL, O_NONBLOCK) | -1 |
+| 5 | write(RTM_GET, 0x1f0) | 0x1f0 |
+| 6 | nanosleep(2 ms) | 0 |
+| 7 | read(reply) | 0x1c8 (456) |
+| 8..14 | read x7 | -1 |
+| 15 | close(5) | 0 |
+
+The probe's own calls start at **slot 16** (shm_open=5, ftruncate=0, mmap,
+fill write=0x4000, gc open=8, cmd=9, pipe=10, first dup=12 at slot 31). So
+`POC_R1`/`POC_PREV` confusion is not a boot artifact: it is this block.
+
+**The bug this exposes.** The KASLR block hardcodes `FD = 5` and runs at the
+top of `poc_run()` in EVERY round. In round 0 that is harmless: fd 5 is free,
+the block closes it, then the victim shm gets fd 5. From round 1 on fd 5 *is
+the victim shm*: the block writes its route request into it, reads it back and
+`close(5)`s it. Consequences (hypothesis, pending the `freeRet` run):
+- every later `ftruncate(SHM_FD, 0)` fails EBADF, so the victim pages are
+  never freed in the free round - consistent with the empty `wants`/`tails`
+  since the 18:50 reclaim;
+- one AF_ROUTE socket leaks per round (close targets 5, not the socket's real
+  fd);
+- the first dup of every later round returns 5 (`dupA=5`), so `FD_EST` was
+  off by -7 and the free-before-8192 placement was wrong.
+
+**Changes made this session** (`ps5-1400-bench`):
+- `tools/build_recon_stage.py`: KASLR block wrapped in
+  `if (!globalThis.POC_ROUND)` - round 0 only.
+- `tools/probes.js`: the victim free records `FREE_SLOT`; the scan round dumps
+  `freeRet` (`0` = free executed, `0xffffffff` = failed).
+- `tools/probes.js`: `dma_split: 2` - second 512 KB DMA packet at `CMD+0x1c`
+  submitted through `IARG3`; `gpu_fdtable_r10w64` now uses it (1 MB in two
+  submits).
+- `tools/gpu_read_catalog.json`: `gpu_fd_layout` dumps slots 1..40; new
+  `gpu_free_check` arm (3 rounds, no dup storm) that just reports `freeRet`.
+
+Queued run: `gpu_fdtable_r10w48` (needs the User's Guide open on the console).
+
+## 10. Later runs and the next direction
+
+Post-fix runs (all returned, `freeRet=0`):
+- 56 pages / 56-packet IB: `dupZ=8611`, table matched (`cnt=342/342`,
+  `file=0xffffcbe448aee920`), but the whole range is table/zero pages - no
+  direct-map pointer.
+- 49 pages (exact 0x4000-entry table size 0xC0018 = 49 pages): table matched,
+  tail page dumped - first 0x40 bytes zero. No kBase.
+- 4096-crossing arm (384 KB table, 56 pages): same, no direct-map pointer.
+
+So the fd table reclaim itself is solved and reproducible; the wall is the
+missing **kernel VA of a page we control**.
+
+New direction from mja00's public writeup (gist f9c4c2d5..., "PS5 14.00 -
+Kernel Memory Read from the WebKit Sandbox"): reclaim the freed pages with
+**parked `thr_new` kernel stacks**, not only the fd table. The leaked
+`select()` frame contains `TD`, saved return addresses and `rbp`/`SP78`
+pointing INTO the stack page (`rbp=ffffff809df6f530`, `SP78=...f550`) - a
+self-pointer that reveals the kernel VA of a page we control. The same frame
+also carries kernel return addresses, so the KASLR slide falls out of it
+(`S - 0xffffffff80e32b24` etc.; shmops = 0xffffffff8277fc98 + slide).
+
+Plan: add a `kstack_spray` to `fdtable_rounds` right after the free (port the
+existing `thr_new` + parked-`select` chain from the full mode), then scan the
+DMA range for a stack frame, derive the page VA from `rbp & ~0x3fff`, place
+the fake `struct file` in that page's unused stack area, patch fd entries to
+point at it, DMA-write DST->P and sweep fds. This replaces the missing
+table-trailer kBase with a self-pointer we can actually force.
+
+**Built and confirmed (2026-12-18 ~23:50).** `kstack_spray` / `kstack_at_fd`
+are in `fdtable_rounds` (8 children parked in select(), sprayed 8 dups after
+the 8192 growth). The scan bucketed kernel-map pointers by 16 KB page base and
+found whole stack pages on consecutive runs, e.g.
+`stk=p45:0xffffff809e16c000:n21;p46:0xffffff809e174000:n21;p47:0xffffff80a0cfc000:n21;...`
+- that is the kernel VA of pages we control, from a self-pointer.
+
+**Slide carry works too.** Round 0's AF_ROUTE reply is read at the start of
+round 1 through `POC_PREV` (the reply is a byte array, so it is normalized to a
+string first). Last run: `slide=0x7f40000` from `g=0xffffffff8ba9c310`
+(len 456 at `0x1000294220`) -> shmops = `0xffffffff8277fc98 + slide` =
+`0xffffffff8a6bfc98` that boot. Slide granularity is 64 KB, matching the
+reference's `0x413f0000`.
+
+**Later (28-round arm, reference-shaped schedule).** `gpu_fdtable_r25w56`
+(28 rounds x 320 dups) reached round 24 and the scan in one returning run:
+`FORGE_WRITE kfake=0xffffff80a6d8c100|tb=0x8000|s=0x8|stk=0xffffff80a6d8c000|fops=0xffffffffd664fc98|exp=0xd48ebb40`.
+The sweep missed (all `sw=2`) and the page crashed to the home screen - the
+dump showed a live stack pointer at `o=0x8008` whose value is exactly
+`stkBase+0x100`, so the fake file had been placed on an address a live frame
+points at. Fix: the stack scanner now records the lowest live offset per
+page (`:m0x..`) and the fake goes below it (`fo=` in FORGE_WRITE).
+
+Next build: the write round. Needs (a) LATEGPUW `mprotect(P, ..., GPU_W)` after
+the free so the stale PTEs are writable, (b) a multi-packet DMA write
+DST->P, (c) an fd-entry patch via pipe writes (2 calls per entry), (d) an
+`ioctl(0x4004a101)` sweep whose result slots identify the hit fd.
+
+**Write round built; first forged fd hit (2026-12-18 23:56).** With 56 pages,
+`forge_write` now: places a fake `struct file` at `stkBase+0x100` (f_data,
+f_ops = shmops+slide, f_count), patches one table entry to that VA via
+`write(pipe); read(pipe, DST+off)`, rewrites CMD with two DMA-write packets and
+re-submits the same IB, then sweeps the 8 candidate fds with `fcntl(F_GETFL)`.
+Result: `sw1=0x7b7b7b7a` - candidate fd 2048 returned the fake file's flags.
+That is a forged fd on our own chain.
+
+Then: `mprotect(P, ..., GPU_W)` (LATEGPUW) turned out NOT to be needed (the DMA
+write landed without it) and every run that added it died before the scan; it
+was dropped. An `ioctl(0x4004a101)` sweep over all candidates also killed the
+page twice (real gc fds), so the sweep stays `fcntl` and the kernel-read ioctl
+must run in a later round on the identified fd only (rounds 13, `use_fd`).
+
+## 9. Same night, continued: FD TABLE CAPTURED
+
+Three more fixes, each verified by a returning run:
+
+1. **KASLR block closed fd 5 every round** (see §8) - wrapped in
+   `if (!globalThis.POC_ROUND)`. After the fix `freeRet=0` (the victim
+   `ftruncate` executes).
+2. **The free's full call clobbers rdi** but `rdiValid` stayed true, so every
+   lean dup after the free called `dup(<slot address>)` and failed EBADF; the
+   last full dup then returned the first free fd (8188). Fixed by resetting
+   `rdiValid = false` right after the free. After the fix `dupZ=0x226b`
+   (8811) - the 8192 generation is really reached.
+3. **The reference's fixed entry payload words are file-specific**; the scan
+   now matches a page whose 0x30 stride repeats one kernel file pointer.
+
+Result of `gpu_fdtable_r10w48` (2026-12-18 23:01):
+`wants=p0:0x4000|pages=KKKK...KKZZZZZZ` - the 16384-entry fd table landed at
+**victim page 0**: 26 pages of populated entries followed by 6 zero tail
+pages. The matcher/forge plan still reports `tb=-1` in that run because the
+run predates the generic matcher.
+
+Reference geometry confirmed from MotoSquid's successful logs: kBase is a
+direct-map self-pointer at +8 of a sparse page in the c2/P2 range **past the
+table** (`c2tails=p167:...` while `tbPg=158`), and `kfake = kBase + 0x60000 +
+off`. That is why a range larger than the table is needed; a 64-page / 1 MB
+multi-packet DMA run crashed the Guide before the scan beacons, so 48 pages
+is still the reliable ceiling.
